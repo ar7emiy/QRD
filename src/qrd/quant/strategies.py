@@ -1,0 +1,74 @@
+"""Strategy families the engine supports. Each maps parameters to target weights
+computed from returns observed up to and including each day (never later).
+
+Parameters are validated here, so a spec cannot smuggle in unsupported behaviour.
+"""
+from __future__ import annotations
+
+from typing import Any, Callable
+
+import numpy as np
+import pandas as pd
+
+TRADING_DAYS = 252
+
+
+def _int(params: dict, key: str, lo: int, hi: int, default: int | None = None) -> int:
+    v = params.get(key, default)
+    if v is None or not isinstance(v, (int, float)) or int(v) != v or not lo <= int(v) <= hi:
+        raise ValueError(f"{key} must be an integer in [{lo}, {hi}], got {v!r}")
+    return int(v)
+
+
+def volatility_managed(mkt: pd.Series, params: dict) -> pd.Series:
+    """Scale exposure down when recent volatility is high (Moreira and Muir 2017, unlevered).
+
+    weight_t = min(1, target_t / realized_vol_t), where realized_vol_t uses the last
+    ``lookback_days`` returns and target_t is the expanding median of realized vol
+    up to day t (at least ``min_history_days`` of history). No full-sample statistic
+    is used, so the rule is implementable in real time.
+    """
+    lookback = _int(params, "lookback_days", 5, 252)
+    min_hist = _int(params, "min_history_days", 252, 2520, 504)
+    rv = mkt.rolling(lookback, min_periods=lookback).std() * np.sqrt(TRADING_DAYS)
+    target = rv.expanding(min_periods=min_hist).median()
+    w = (target / rv).clip(upper=1.0)
+    return w.where(target.notna() & rv.notna())
+
+
+def time_series_momentum(mkt: pd.Series, params: dict) -> pd.Series:
+    """Hold the market when its trailing return is positive, else cash."""
+    lookback = _int(params, "lookback_days", 20, 504)
+    trailing = (1 + mkt).rolling(lookback, min_periods=lookback).apply(np.prod, raw=True) - 1
+    return (trailing > 0).astype(float).where(trailing.notna())
+
+
+def buy_and_hold(mkt: pd.Series, params: dict) -> pd.Series:
+    if params:
+        raise ValueError("buy_and_hold takes no parameters")
+    return pd.Series(1.0, index=mkt.index)
+
+
+FAMILIES: dict[str, Callable[[pd.Series, dict], pd.Series]] = {
+    "volatility_managed": volatility_managed,
+    "time_series_momentum": time_series_momentum,
+    "buy_and_hold": buy_and_hold,
+}
+
+FAMILY_DOCS: dict[str, dict[str, Any]] = {
+    "volatility_managed": {
+        "doc": volatility_managed.__doc__.strip(),
+        "params": {"lookback_days": "int 5-252", "min_history_days": "int 252-2520, default 504"},
+        "warmup_days": "min_history_days + lookback_days"},
+    "time_series_momentum": {
+        "doc": time_series_momentum.__doc__.strip(),
+        "params": {"lookback_days": "int 20-504"}, "warmup_days": "lookback_days"},
+    "buy_and_hold": {"doc": buy_and_hold.__doc__ or "Always fully invested.", "params": {},
+                     "warmup_days": "0"},
+}
+
+
+def weights(family: str, mkt: pd.Series, params: dict) -> pd.Series:
+    if family not in FAMILIES:
+        raise ValueError(f"Unknown family {family!r}")
+    return FAMILIES[family](mkt, params)

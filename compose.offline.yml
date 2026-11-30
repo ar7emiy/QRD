@@ -1,0 +1,13 @@
+# Offline overlay: scripted model replies + synthetic data. No keys, no downloads, $0.
+#   docker compose -f docker-compose.yml -f compose.offline.yml -p qrd-offline up -d --build
+#   docker compose -f docker-compose.yml -f compose.offline.yml -p qrd-offline run --rm desk qrd run ideas/vol-managed-equity.md
+x-offline: &offline
+  QRD_MODEL_MODE: replay
+  QRD_DATA_MODE: synthetic
+  QRD_REPLAY_DIR: /app/recordings/scripted
+
+services:
+  data-mcp: {environment: *offline}
+  backtest-mcp: {environment: *offline}
+  lab: {environment: *offline}
+  desk: {environment: *offline}

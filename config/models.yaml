@@ -1,0 +1,36 @@
+# Model routing and prices. Agents ask for a role; this file decides the model.
+# Prices: USD per 1M tokens, list prices checked 2026-11-28 (Gemini: aistudio.google.com/docs/pricing,
+# OpenAI: developers.openai.com/api/docs/pricing, Claude: Anthropic reference data 2026-11-03).
+# Cost tracking charges every prompt token at the full input price (cache discounts ignored),
+# so recorded cost is an upper bound. Re-check prices before trusting the numbers.
+budget_usd: 10.0            # hard cap across all runs, enforced before every call
+max_output_tokens: 8192     # used to reserve worst-case cost before each call
+
+roles:
+  spec_writer: gemini-3.8-flash
+  skeptic: claude-sonnet-5-5      # provisional; replaced by the cheapest model that passes the eval
+  lab: gemini-3.5-flash-lite
+
+# Candidates compared on the Skeptic test set (evals). Expensive flagships are excluded
+# to stay inside the budget; add them later if no candidate clears the bar.
+skeptic_candidates:
+  - claude-opus-5-5
+  - claude-sonnet-5-5
+  - gpt-6.2-sol
+  - gemini-4-argon
+  - claude-haiku-5-5
+  - gpt-6-luna
+
+models:
+  # Gemini (Gemini API, key in GOOGLE_API_KEY)
+  gemini-3.5-flash-lite: {provider: gemini, input: 0.30, output: 2.50}
+  gemini-3.8-flash:      {provider: gemini, input: 0.75, output: 3.75}   # doubles 2027-01-01
+  gemini-4-argon:        {provider: gemini, input: 2.00, output: 10.00}  # $4 / $20 from 2026-12-01
+  # OpenAI (via LiteLLM, key in OPENAI_API_KEY)
+  gpt-6-luna:            {provider: openai, input: 0.10, output: 0.50}
+  gpt-6.1-terra:         {provider: openai, input: 1.00, output: 5.00}
+  gpt-6.2-sol:           {provider: openai, input: 2.00, output: 10.00}
+  # Anthropic (direct API, key in ANTHROPIC_API_KEY)
+  claude-haiku-5-5:      {provider: anthropic, input: 0.10, output: 0.50}
+  claude-sonnet-5-5:     {provider: anthropic, input: 2.00, output: 10.00}
+  claude-opus-5-5:       {provider: anthropic, input: 4.00, output: 20.00}

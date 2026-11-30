@@ -1,0 +1,12 @@
+# Verdict gate thresholds. Fixed BEFORE the first backtest and committed; changing
+# them after seeing results would be a new study design, recorded as such.
+# Statistics follow Bailey & Lopez de Prado (Deflated Sharpe) and Newey-West HAC t-stats.
+version: 1
+holdout_fraction: 0.25          # final share of the window, never used for selection
+stress_cost_multiplier: 2.0     # costs doubled for the stress test
+min_holdout_years: 3.0          # shorter holdouts give "insufficient_evidence"
+thresholds:
+  min_dsr: 0.95                 # Deflated Sharpe of in-sample excess returns, all trials counted
+  max_pbo: 0.20                 # only when the primary was selected by in-sample results
+  min_alpha_t: 2.0              # factor-adjusted alpha t-stat (Mkt-RF, SMB, HML, Mom)
+  holdout_must_beat_exposure_matched: true   # holdout Sharpe above constant-exposure benchmark

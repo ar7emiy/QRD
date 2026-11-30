@@ -1,0 +1,16 @@
+{
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "scripted-1",
+     "args": {
+      "spec_hash": "df782ffc89eccefd2f3a3aa0061a842be3e7dc6fd4011d1e051bd0f51779dfac"
+     },
+     "name": "run_study"
+    }
+   }
+  ],
+  "role": "model"
+ }
+}

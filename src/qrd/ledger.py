@@ -1,0 +1,136 @@
+"""Append-only trial ledger (SQLite).
+
+Every model call, frozen spec, trial and verdict is recorded, failures included. The
+ledger is the system's memory and the source the report and video must match.
+"""
+from __future__ import annotations
+
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import sqlite3
+from typing import Any, Iterator
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS model_calls (
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, run_id TEXT, agent TEXT NOT NULL,
+  model TEXT NOT NULL, mode TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER,
+  cost_usd REAL NOT NULL, ok INTEGER NOT NULL, note TEXT
+);
+CREATE TABLE IF NOT EXISTS specs (
+  spec_hash TEXT PRIMARY KEY, at TEXT NOT NULL, run_id TEXT, idea_id TEXT NOT NULL,
+  version INTEGER NOT NULL, spec_json TEXT NOT NULL, approval TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS trials (
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, study_id TEXT NOT NULL, spec_hash TEXT NOT NULL,
+  idea_id TEXT NOT NULL, name TEXT NOT NULL, params_json TEXT NOT NULL,
+  sharpe_per_period REAL, is_primary INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS studies (
+  study_id TEXT PRIMARY KEY, at TEXT NOT NULL, spec_hash TEXT NOT NULL, idea_id TEXT NOT NULL,
+  data_mode TEXT NOT NULL, dataset_sha256 TEXT, verdict TEXT NOT NULL, result_path TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, run_id TEXT, kind TEXT NOT NULL, payload TEXT NOT NULL
+);
+"""
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class Ledger:
+    def __init__(self, path: Path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._conn() as c:
+            c.executescript(SCHEMA)
+
+    @contextmanager
+    def _conn(self) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self.path, timeout=30)
+        conn.row_factory = sqlite3.Row
+        try:
+            yield conn
+            conn.commit()
+        finally:
+            conn.close()
+
+    # --- model spend -------------------------------------------------------
+    def record_call(self, *, run_id: str | None, agent: str, model: str, mode: str,
+                    input_tokens: int, output_tokens: int, cost_usd: float, ok: bool,
+                    note: str = "") -> None:
+        with self._conn() as c:
+            c.execute("INSERT INTO model_calls (at, run_id, agent, model, mode, input_tokens,"
+                      " output_tokens, cost_usd, ok, note) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                      (now(), run_id, agent, model, mode, input_tokens, output_tokens,
+                       cost_usd, int(ok), note))
+
+    def total_cost(self) -> float:
+        with self._conn() as c:
+            return float(c.execute("SELECT COALESCE(SUM(cost_usd), 0) FROM model_calls").fetchone()[0])
+
+    def calls(self, run_id: str | None = None) -> list[dict]:
+        with self._conn() as c:
+            q = "SELECT * FROM model_calls" + (" WHERE run_id = ?" if run_id else "") + " ORDER BY id"
+            return [dict(r) for r in c.execute(q, (run_id,) if run_id else ())]
+
+    # --- specs and trials --------------------------------------------------
+    def freeze_spec(self, *, spec_hash: str, run_id: str, idea_id: str, version: int,
+                    spec_json: str, approval: str) -> None:
+        with self._conn() as c:
+            c.execute("INSERT OR IGNORE INTO specs VALUES (?,?,?,?,?,?,?)",
+                      (spec_hash, now(), run_id, idea_id, version, spec_json, approval))
+
+    def get_spec(self, spec_hash: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM specs WHERE spec_hash = ?", (spec_hash,)).fetchone()
+            return dict(row) if row else None
+
+    def prior_trial_sharpes(self, idea_id: str, exclude_spec: str) -> list[float]:
+        """Per-period Sharpes of every earlier trial of this idea: all of them count."""
+        with self._conn() as c:
+            rows = c.execute("SELECT sharpe_per_period FROM trials WHERE idea_id = ? AND spec_hash != ?"
+                             " AND sharpe_per_period IS NOT NULL", (idea_id, exclude_spec))
+            return [float(r[0]) for r in rows]
+
+    def record_study(self, *, study_id: str, spec_hash: str, idea_id: str, data_mode: str,
+                     dataset_sha256: str | None, verdict: str, result_path: str,
+                     trials: list[dict[str, Any]]) -> None:
+        with self._conn() as c:
+            c.execute("INSERT INTO studies VALUES (?,?,?,?,?,?,?,?)",
+                      (study_id, now(), spec_hash, idea_id, data_mode, dataset_sha256, verdict, result_path))
+            for t in trials:
+                c.execute("INSERT INTO trials (at, study_id, spec_hash, idea_id, name, params_json,"
+                          " sharpe_per_period, is_primary) VALUES (?,?,?,?,?,?,?,?)",
+                          (now(), study_id, spec_hash, idea_id, t["name"], json.dumps(t["params"]),
+                           t["sharpe_per_period"], int(t["is_primary"])))
+
+    def study(self, study_id: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM studies WHERE study_id = ?", (study_id,)).fetchone()
+            return dict(row) if row else None
+
+    def latest_study_for_spec(self, spec_hash: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM studies WHERE spec_hash = ? ORDER BY at DESC LIMIT 1",
+                            (spec_hash,)).fetchone()
+            return dict(row) if row else None
+
+    def calls_between(self, start: str, end: str, agent: str) -> list[dict]:
+        """Calls made by a remote service (which cannot see our run id) during a run."""
+        with self._conn() as c:
+            return [dict(r) for r in c.execute(
+                "SELECT * FROM model_calls WHERE agent = ? AND at >= ? AND at <= ? ORDER BY id",
+                (agent, start, end))]
+
+    def log(self, kind: str, payload: dict, run_id: str | None = None) -> None:
+        with self._conn() as c:
+            c.execute("INSERT INTO events (at, run_id, kind, payload) VALUES (?,?,?,?)",
+                      (now(), run_id, kind, json.dumps(payload, default=str)))
+
+    def events(self, run_id: str) -> list[dict]:
+        with self._conn() as c:
+            return [dict(r) for r in c.execute("SELECT * FROM events WHERE run_id = ? ORDER BY id", (run_id,))]

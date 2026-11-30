@@ -1,0 +1,10 @@
+{
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\"decision\":\"approve\",\"issues\":[],\"summary\":\"Scripted review for the offline demo; not a real review.\"}\n```"
+   }
+  ],
+  "role": "model"
+ }
+}

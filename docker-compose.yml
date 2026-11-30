@@ -1,0 +1,52 @@
+# Local stack: two MCP tool servers, the Quant Lab A2A service, and the desk (run on demand).
+#   docker compose up -d --build            start the services
+#   docker compose run --rm desk qrd run ideas/vol-managed-equity.md
+# Keys come from .env (gitignored). All services share the "qrd-data" volume (ledger, data, results).
+x-common: &common
+  image: qrd:local
+  pull_policy: never        # built locally by the data-mcp service below
+  env_file: [{path: .env, required: false}]
+  environment: &env
+    QRD_DATA_MCP_URL: http://data-mcp:8101/mcp
+    QRD_BACKTEST_MCP_URL: http://backtest-mcp:8102/mcp
+    QRD_LAB_CARD_URL: https://lab:8201/.well-known/agent-card.json
+    QRD_LAB_PUBLIC_URL: https://lab:8201
+    QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*"
+    QRD_REPLAY_DIR: ${QRD_REPLAY_DIR:-/app/recordings/scripted}
+  volumes: [qrd-data:/data]
+
+services:
+  data-mcp:
+    <<: *common
+    build: {context: ., dockerfile: docker/Dockerfile}   # one build; every service reuses the image
+    pull_policy: build
+    command: ["python", "-m", "qrd.servers.data_mcp"]
+    ports: ["127.0.0.1:8101:8101"]
+  backtest-mcp:
+    <<: *common
+    command: ["python", "-m", "qrd.servers.backtest_mcp"]
+    ports: ["127.0.0.1:8102:8102"]
+  lab:
+    <<: *common
+    command: ["python", "-m", "qrd.lab.server"]
+    environment:
+      <<: *env
+      QRD_TLS_DIR: /data/tls   # A2A needs HTTPS between services: lab creates a local CA here on first start
+    ports: ["127.0.0.1:8201:8201"]
+    depends_on: [backtest-mcp]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl, urllib.request; urllib.request.urlopen('https://localhost:8201/.well-known/agent-card.json', context=ssl.create_default_context(cafile='/data/tls/ca.pem'))"]
+      interval: 5s
+      retries: 20
+  desk:
+    <<: *common
+    profiles: ["run"]      # not started by `up`; used with `docker compose run`
+    environment:
+      <<: *env
+      SSL_CERT_FILE: /data/tls/bundle.pem   # public roots + the local CA, so the desk trusts the lab
+    depends_on:
+      lab: {condition: service_healthy}
+      data-mcp: {condition: service_started}
+
+volumes:
+  qrd-data:

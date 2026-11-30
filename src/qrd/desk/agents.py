@@ -1,0 +1,209 @@
+"""The research desk: an ADK agent hierarchy.
+
+desk_lead (SequentialAgent)
+├── spec_loop (LoopAgent, at most 3 rounds)
+│   ├── spec_writer   LLM, MCP tools: data catalog, strategy families, validate_spec
+│   ├── spec_check    code: schema + code rules
+│   ├── skeptic       LLM, no tools, sees only the spec (skipped if spec_check failed)
+│   └── review_gate   code: approve (exit loop) or send feedback to the next round
+├── freezer           code: hash the approved spec and write it to the ledger
+├── quant_lab         remote agent over A2A (separate service)
+└── reporter          code: load the study result and write the report
+
+Models write and criticize; code validates, freezes, tests and decides.
+"""
+from __future__ import annotations
+
+from datetime import date
+import json
+import re
+from typing import Any, AsyncGenerator, Optional
+
+from google.adk.agents import BaseAgent, LlmAgent, LoopAgent, SequentialAgent
+from google.adk.agents.callback_context import CallbackContext
+from google.adk.agents.invocation_context import InvocationContext
+from google.adk.agents.readonly_context import ReadonlyContext
+from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+from google.adk.events import Event, EventActions
+from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
+from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
+from google.genai import types
+from pydantic import ValidationError
+
+from qrd.contracts import Critique, StudySpec, code_checks
+from qrd.desk import prompts
+from qrd.desk.parsing import extract_json
+from qrd.hashing import canonical_json, digest
+from qrd.ledger import Ledger
+from qrd.llm import router
+from qrd.settings import Settings
+
+MAX_ROUNDS = 3
+APPROVAL_NOTE = "auto-approved: owner pre-approved the first end-to-end run (2026-11-29)"
+
+
+def _event(agent: BaseAgent, ctx: InvocationContext, text: str | None = None, *,
+           state: dict | None = None, escalate: bool = False) -> Event:
+    return Event(author=agent.name, invocation_id=ctx.invocation_id, branch=ctx.branch,
+                 content=types.Content(role="model", parts=[types.Part(text=text)]) if text else None,
+                 actions=EventActions(state_delta=state or {}, escalate=escalate or None))
+
+
+def _skip_unless(flag: str, message: str):
+    def callback(callback_context: CallbackContext) -> Optional[types.Content]:
+        if not callback_context.state.get(flag):
+            return types.Content(role="model", parts=[types.Part(text=message)])
+        return None
+    return callback
+
+
+# --- LLM agents ------------------------------------------------------------
+
+def _spec_writer_instruction(ctx: ReadonlyContext) -> str:
+    s = ctx.state
+    fb = s.get("feedback")
+    feedback = ("Fix these problems from the previous round:\n" + fb) if fb else "This is the first draft."
+    return prompts.SPEC_WRITER.format(today=s.get("today"), brief=s.get("brief"), round=s.get("round", 0) + 1,
+                                      max_rounds=MAX_ROUNDS, feedback=feedback, schema=prompts.spec_schema())
+
+
+def _skeptic_instruction(ctx: ReadonlyContext) -> str:
+    return prompts.SKEPTIC.format(schema=prompts.critique_schema(), spec=ctx.state.get("spec_pretty", "{}"))
+
+
+def mcp(url: str, tools: list[str]) -> McpToolset:
+    return McpToolset(connection_params=StreamableHTTPConnectionParams(url=url, timeout=30, sse_read_timeout=300),
+                      tool_filter=tools)
+
+
+def build_spec_writer(settings: Settings) -> LlmAgent:
+    return LlmAgent(
+        name="spec_writer", model=router.build(router.model_for_role("spec_writer")),
+        description="Drafts a StudySpec from a research brief.",
+        instruction=_spec_writer_instruction, include_contents="none", output_key="spec_draft",
+        tools=[mcp(settings.data_mcp_url, ["list_datasets", "describe_dataset"]),
+               mcp(settings.backtest_mcp_url, ["list_strategy_families", "validate_spec"])])
+
+
+def build_skeptic(model: str | None = None) -> LlmAgent:
+    return LlmAgent(
+        name="skeptic", model=router.build(model or router.model_for_role("skeptic")),
+        description="Adversarial reviewer of research specs.",
+        instruction=_skeptic_instruction, include_contents="none", output_key="critique_raw",
+        before_agent_callback=_skip_unless("spec_valid", "Skipped review: the spec failed code checks."))
+
+
+# --- code agents -----------------------------------------------------------
+
+class SpecCheck(BaseAgent):
+    """Parse and validate the draft. Code rules cannot be overridden by any reviewer."""
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        raw = ctx.session.state.get("spec_draft", "")
+        errors: list[str] = []
+        spec = None
+        try:
+            spec = StudySpec.model_validate(extract_json(raw))
+            errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
+        except ValidationError as e:
+            errors = [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()][:15]
+        except ValueError as e:
+            errors = [str(e)]
+        if errors or spec is None:
+            yield _event(self, ctx, "Spec failed code checks:\n- " + "\n- ".join(errors),
+                         state={"spec_valid": False, "spec_errors": errors})
+            return
+        yield _event(self, ctx, f"Spec passed code checks (hash {digest(spec)[:12]}).",
+                     state={"spec_valid": True, "spec_errors": [], "spec_json": canonical_json(spec),
+                            "spec_pretty": json.dumps(spec.model_dump(mode="json"), indent=1),
+                            "spec_hash": digest(spec)})
+
+
+class ReviewGate(BaseAgent):
+    """Exit the loop when the spec is valid and has no blocking (or, before the last round, major) issues."""
+    ledger: Any = None
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        st = ctx.session.state
+        rnd = st.get("round", 0) + 1
+        rounds = list(st.get("rounds", []))
+        record: dict[str, Any] = {"round": rnd, "spec_hash": st.get("spec_hash") if st.get("spec_valid") else None}
+        if not st.get("spec_valid"):
+            record.update(outcome="code_errors", errors=st.get("spec_errors"))
+            feedback = "Code checks failed:\n- " + "\n- ".join(st.get("spec_errors", []))
+            approved = False
+        else:
+            try:
+                crit = Critique.model_validate(extract_json(st.get("critique_raw")))
+            except (ValueError, ValidationError) as e:
+                crit = None
+                record.update(outcome="review_unparseable", error=str(e)[:300])
+                feedback = "The review could not be parsed; resubmit the same spec unchanged."
+                approved = False
+            if crit is not None:
+                record.update(outcome=crit.decision, critique=crit.model_dump())
+                approved = not crit.blocking and (not crit.major or rnd == MAX_ROUNDS)
+                feedback = "\n".join(f"- [{i.severity}] {i.category}: {i.description} Fix: {i.fix}"
+                                     for i in crit.issues if i.severity != "minor")
+        rounds.append(record)
+        self.ledger.log("review_round", record, run_id=st.get("run_id"))
+        state = {"round": rnd, "rounds": rounds, "feedback": feedback, "approved": approved}
+        msg = f"Round {rnd}: {'approved' if approved else record['outcome']}."
+        yield _event(self, ctx, msg, state=state, escalate=approved)
+
+
+class Freezer(BaseAgent):
+    """Write the approved spec to the ledger. From here on it can only be run, not edited."""
+    ledger: Any = None
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        st = ctx.session.state
+        if not st.get("approved"):
+            yield _event(self, ctx, f"No spec approved after {MAX_ROUNDS} rounds; nothing will be tested.",
+                         state={"frozen": False, "status": "spec_not_approved"})
+            return
+        spec = StudySpec.model_validate_json(st["spec_json"])
+        self.ledger.freeze_spec(spec_hash=st["spec_hash"], run_id=st.get("run_id"), idea_id=spec.idea_id,
+                                version=spec.version, spec_json=st["spec_json"], approval=APPROVAL_NOTE)
+        self.ledger.log("spec_frozen", {"spec_hash": st["spec_hash"], "approval": APPROVAL_NOTE},
+                        run_id=st.get("run_id"))
+        yield _event(self, ctx, f"Spec frozen.\nspec_hash: {st['spec_hash']}", state={"frozen": True})
+
+
+def _lab_request(ctx: InvocationContext, agent_name: str, converter) -> tuple[list, Optional[str]]:
+    """Send the lab only what it needs: the frozen spec's hash. Nothing else crosses the boundary."""
+    text = f"Run the frozen study.\nspec_hash: {ctx.session.state['spec_hash']}"
+    part = converter(types.Part(text=text))
+    return ([part] if part is not None else []), None
+
+
+class Reporter(BaseAgent):
+    settings: Any = None
+    ledger: Any = None
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        from qrd import report   # local import keeps agent construction light
+        st = ctx.session.state
+        lab_text = ""
+        for ev in reversed(ctx.session.events):
+            if ev.author == "quant_lab" and ev.content and ev.content.parts:
+                lab_text = "\n".join(p.text for p in ev.content.parts if p.text)
+                break
+        m = re.search(r"STUDY\s+(\S+)\s+VERDICT\s+(\S+)", lab_text)
+        path = report.write(self.settings, self.ledger, run_id=st["run_id"], state=dict(st),
+                            lab_text=lab_text, lab_study_id=m.group(1) if m else None,
+                            lab_verdict=m.group(2) if m else None)
+        yield _event(self, ctx, f"Report written: {path}", state={"report_path": str(path)})
+
+
+def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
+    loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
+        build_spec_writer(settings), SpecCheck(name="spec_check"), build_skeptic(),
+        ReviewGate(name="review_gate", ledger=ledger)])
+    lab = RemoteA2aAgent(name="quant_lab", agent_card=settings.lab_card_url,
+                         description="Runs frozen specs through the deterministic backtest.",
+                         context_builder=_lab_request, timeout=900,
+                         before_agent_callback=_skip_unless("frozen", "Lab skipped: no frozen spec."))
+    return SequentialAgent(name="desk_lead", description="Research desk orchestrator.", sub_agents=[
+        loop, Freezer(name="freezer", ledger=ledger), lab,
+        Reporter(name="reporter", settings=settings, ledger=ledger)])

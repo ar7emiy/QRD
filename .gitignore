@@ -1,0 +1,26 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Runtime data: datasets (licensed, downloaded at run time), ledger, results, reports
+/var/
+*.sqlite
+*.sqlite-journal
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local tool settings
+.claude/
+.vscode/
+.idea/
+
+# Private planning notes (mention private projects); never publish
+/private/
