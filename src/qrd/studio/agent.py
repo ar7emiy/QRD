@@ -84,6 +84,17 @@ class ScriptCheck(BaseAgent):
         except (ValueError, ValidationError) as e:
             yield _event(self, ctx, f"{self.fmt} script invalid.", state={f"script_feedback_{self.fmt}": str(e)[:1500]})
             return
+        facts = json.loads(st.get("facts_full", "{}"))
+        unavailable = sorted({s.kind for s in script.scenes} - set(facts.get("available_scenes", [])))
+        if unavailable:
+            yield _event(self, ctx, f"{self.fmt} script uses unavailable scenes.", state={
+                f"script_feedback_{self.fmt}": f"These scene kinds are not available for this run: {unavailable}"})
+            return
+        wrong = factsheet.check_claims(script.texts(), facts)
+        if wrong:
+            yield _event(self, ctx, f"{self.fmt} script misstates the trials.", state={
+                f"script_feedback_{self.fmt}": "Wrong claims: " + "; ".join(wrong)})
+            return
         bad = factsheet.check_script_numbers(script.texts(), st.get("allowed_numbers", []))
         if bad:
             yield _event(self, ctx, f"{self.fmt} script has unsupported numbers: {', '.join(bad)}", state={

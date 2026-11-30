@@ -127,3 +127,12 @@ def test_example_brief_matches_the_repo_copy():
     from qrd.research.scout import EXAMPLE_BRIEF
     repo = Path(__file__).resolve().parents[1] / "ideas" / "vol-managed-equity.md"
     assert EXAMPLE_BRIEF.strip() == repo.read_text(encoding="utf-8").strip()
+
+
+def test_seeded_metadata_lets_a_fresh_cache_replay(tmp_path):
+    seed, cache = tmp_path / "seed", tmp_path / "cache"
+    seed.mkdir()
+    put_paper(seed, "2301.00009", "2023-01-09")
+    ax = Arxiv(cache, mode="cache", seed_dirs=[seed])
+    assert ax.paper("2301.00009").published == "2023-01-09"
+    assert Arxiv.is_open(ax.license("2301.00009"))

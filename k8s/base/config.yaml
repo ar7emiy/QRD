@@ -19,3 +19,4 @@ data:
   QRD_DATA_MODE: french
   QRD_LITERATURE_MODE: live
   QRD_REPLAY_DIR: /data/recordings/k8s
+  QRD_BUDGET_USD: "3"     # this cluster's own cap: each environment keeps its own ledger

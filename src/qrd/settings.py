@@ -38,6 +38,11 @@ class Settings:
         return self.data_dir / "literature"
 
     @property
+    def literature_seeds(self) -> list[Path]:
+        """arXiv metadata shipped with a recording (CC0), read when the cache lacks an entry."""
+        return [self.replay_dir / "literature"]
+
+    @property
     def ideas_dir(self) -> Path:
         return self.data_dir / "ideas"
 

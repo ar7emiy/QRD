@@ -143,3 +143,12 @@ def test_desk_prompts_render():
                                    schema=prompts.spec_schema())
     assert '{"program": {...}}' in w
     prompts.SKEPTIC.format(protocol="p", schema=prompts.critique_schema(), spec="{}")
+
+
+def test_every_module_imports():
+    import importlib, pkgutil
+    import qrd
+    for m in pkgutil.walk_packages(qrd.__path__, "qrd."):
+        if m.name.startswith("qrd.studio.render"):
+            continue                                  # needs Manim, only in the studio image
+        importlib.import_module(m.name)

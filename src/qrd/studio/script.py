@@ -67,6 +67,10 @@ Scene kinds the renderer can draw (it draws charts from the real data; you only 
 - verdict: the verdict and the main reason.
 
 Rules:
+- Use only the scene kinds listed in the fact sheet's available_scenes.
+- The fact sheet is the record of what was run; where the spec's text disagrees (for example the number of
+  trials), the fact sheet wins. trials = trials run in this study; trials_charged = trials counted in the
+  Deflated Sharpe, including earlier versions of the idea.
 - Every number you write (in narration, captions or formulas) must come from the fact sheet or the spec
   below, rounded as shown there or as a percentage of it. Code rejects the script otherwise. Prefer few
   numbers; say "about" only with an allowed number.

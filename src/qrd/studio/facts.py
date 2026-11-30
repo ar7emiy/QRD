@@ -39,7 +39,8 @@ def build(settings: Settings, ledger: Ledger, run_id: str) -> dict[str, Any]:
         "checks": [{"name": c["name"], "value": _r(c.get("value"), 3), "passed": c.get("passed"),
                     "needs": c.get("threshold")} for c in res["checks"]],
         "window": res["design"]["window"], "holdout_start": res["design"]["holdout_start"],
-        "holdout_years": _r(m["holdout_years"], 1), "trials": len(res["trials"]), "primary": prim["name"],
+        "holdout_years": _r(m["holdout_years"], 1), "trials": len(res["trials"]),
+        "trials_charged": m.get("trials_charged", len(res["trials"])), "primary": prim["name"],
         "cost_bps": res["design"]["cost_bps"], "rebalance": res["design"]["rebalance"],
         "sharpe_in_sample": _r(prim["in_sample"]["sharpe_annual"]),
         "sharpe_holdout": _r(prim["holdout"]["sharpe_annual"]),
@@ -54,6 +55,10 @@ def build(settings: Settings, ledger: Ledger, run_id: str) -> dict[str, Any]:
                          "sharpe_after": _r((pub.get("after") or {}).get("sharpe_annual"))} if pub else None),
         "curves": res["curves"],
     }
+    kinds = ["title", "statement", "formula", "curves", "weights", "checks", "verdict"]
+    if not res["curves"].get("primary_weight"):       # results from before weights were stored
+        kinds.remove("weights")
+    facts["available_scenes"] = kinds
     facts["allowed_numbers"] = sorted(allowed_numbers(facts, spec))
     return facts
 
@@ -90,11 +95,48 @@ def allowed_numbers(facts: dict, spec: dict) -> set[float]:
     return out
 
 
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+              "hundred": 100})
+
+
+def _as_number(tok: str) -> float | None:
+    tok = tok.lower().replace(",", "")
+    if tok in WORDS:
+        return float(WORDS[tok])
+    if "-" in tok and all(p in WORDS for p in tok.split("-")):         # twenty-one
+        return float(sum(WORDS[p] for p in tok.split("-")))
+    try:
+        return float(tok)
+    except ValueError:
+        return None
+
+
+def check_claims(texts: list[str], facts: dict) -> list[str]:
+    """Claims code can check exactly. Today: how many trials were run or charged."""
+    ok = {float(facts.get("trials", -1)), float(facts.get("trials_charged", -1))}
+    bad = []
+    for t in texts:
+        words = re.findall(r"[\w.-]+", t or "")
+        for i, w in enumerate(words):
+            v = _as_number(w)
+            ahead = [x.lower().rstrip(".") for x in words[i + 1:i + 5]]
+            if v is not None and any(x in ("trial", "trials") for x in ahead) and v not in ok:
+                bad.append(f"'{' '.join(words[i:i + 5])}' (this study ran {facts.get('trials')} trials and was "
+                           f"charged {facts.get('trials_charged')})")
+    return bad
+
+
 def check_script_numbers(texts: list[str], allowed: set[float] | list[float]) -> list[str]:
-    """Return every number in ``texts`` that the fact sheet does not support."""
+    """Return every number in ``texts`` (digits, or number words above ten) the fact sheet does not support."""
     ok = set(allowed)
     bad = []
     for t in texts:
+        words = [w for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)?", t or "") if (_as_number(w) or 0) > 10]
+        for w in words:
+            if _as_number(w) not in ok:
+                bad.append(w)
         for tok in NUM_RE.findall(t or ""):
             v = float(tok.replace(",", ""))
             if not any(abs(v - a) <= 1e-9 or abs(abs(v) - a) <= 1e-9 for a in ok):

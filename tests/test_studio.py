@@ -68,3 +68,10 @@ def test_script_rules():
         Script(format="short", title="Does it work?", scenes=[scene("title", 60), scene("curves", 60), scene("checks", 60), scene("verdict")])
     with pytest.raises(ValidationError, match="latex"):
         scene("formula", latex=r"\input{/etc/passwd}")
+
+
+def test_trial_claims_and_number_words(run):
+    s, ledger, f, res = run
+    assert fs.check_claims(["We ran three trials and charged three trials."], {**f, "trials": 3, "trials_charged": 3}) == []
+    assert fs.check_claims(["Penalized across nine cumulative research trials."], {**f, "trials": 3, "trials_charged": 3})
+    assert fs.check_script_numbers(["It beat the market by forty percent."], f["allowed_numbers"]) == ["forty"]

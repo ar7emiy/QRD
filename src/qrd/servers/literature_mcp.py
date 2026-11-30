@@ -19,7 +19,7 @@ server = MCPServer(name="qrd-literature", instructions="Search recent quantitati
 
 def _arxiv() -> Arxiv:
     s = load()
-    return Arxiv(s.literature_dir, s.literature_mode)
+    return Arxiv(s.literature_dir, s.literature_mode, seed_dirs=s.literature_seeds)
 
 
 @server.tool()

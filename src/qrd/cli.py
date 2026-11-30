@@ -7,6 +7,7 @@ qrd costs                 total model spend recorded in the ledger
 qrd scout [--want 3]      Scout searches recent papers and queues testable ideas
 qrd research [--target 3] Research Lead scouts and tests until it has that many new verdicts
 qrd queue [--status s]    show the research queue
+qrd video <run_id>        ask the studio for the short video and explainer of a finished run
 """
 from __future__ import annotations
 
@@ -190,6 +191,26 @@ def cmd_queue(args) -> int:
     return 0
 
 
+def cmd_video(args) -> int:
+    """Ask the studio (over A2A) for the videos of a finished run."""
+    from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+    from google.genai import types as gtypes
+    s = load()
+    if not s.studio_card_url:
+        print("QRD_STUDIO_CARD_URL is not set")
+        return 2
+
+    def request(ctx, agent_name, converter):
+        part = converter(gtypes.Part(text=f"Make the videos.\nrun_id: {args.run_id}"))
+        return ([part] if part is not None else []), None
+
+    studio = RemoteA2aAgent(name="studio", agent_card=s.studio_card_url, context_builder=request, timeout=3600,
+                            description="Makes the videos for a finished run.")
+    final = asyncio.run(_run_agent(s, Ledger(s.ledger_path), studio, {"run_id": f"video:{args.run_id}"},
+                                   "Make the videos."))
+    return 0
+
+
 def cmd_make_scripted(args) -> int:
     from qrd.evals.scripted import build
     from qrd.settings import REPO_ROOT
@@ -214,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("scout"); a.add_argument("--want", type=int, default=3); a.set_defaults(fn=cmd_scout)
     a = sub.add_parser("research"); a.add_argument("--target", type=int, default=3); a.set_defaults(fn=cmd_research)
     a = sub.add_parser("queue"); a.add_argument("--status"); a.set_defaults(fn=cmd_queue)
+    a = sub.add_parser("video"); a.add_argument("run_id"); a.set_defaults(fn=cmd_video)
     a = sub.add_parser("make-scripted"); a.set_defaults(fn=cmd_make_scripted)
     args = p.parse_args(argv)
     return args.fn(args)

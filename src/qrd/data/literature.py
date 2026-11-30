@@ -55,17 +55,24 @@ class Arxiv:
     _lock = threading.Lock()
     _last = 0.0
 
-    def __init__(self, cache_dir: Path, mode: str = "live", client: httpx.Client | None = None):
+    def __init__(self, cache_dir: Path, mode: str = "live", client: httpx.Client | None = None,
+                 seed_dirs: list[Path] | None = None):
         self.cache = cache_dir
         self.cache.mkdir(parents=True, exist_ok=True)
         self.mode = mode
         self.client = client
+        # read-only metadata shipped with a recorded run, so its replay works on a fresh volume
+        self.seeds = [d for d in (seed_dirs or []) if d.is_dir()]
 
     # -- transport ----------------------------------------------------------------
     def _get(self, url: str, suffix: str) -> bytes:
-        path = self.cache / f"{hashlib.sha256(url.encode()).hexdigest()[:24]}{suffix}"
+        name = f"{hashlib.sha256(url.encode()).hexdigest()[:24]}{suffix}"
+        path = self.cache / name
         if path.exists():
             return path.read_bytes()
+        for seed in self.seeds:
+            if (seed / name).exists():
+                return (seed / name).read_bytes()
         if self.mode == "cache":
             raise NotCached(f"not in the literature cache: {url}")
         with Arxiv._lock:                      # one request at a time, 3+ seconds apart

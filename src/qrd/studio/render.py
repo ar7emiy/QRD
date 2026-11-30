@@ -90,29 +90,37 @@ def _scene_class(kind: str, scene: Any, facts: dict, fmt: str, seconds: float):
     body_size = 30 if vertical else 28
 
     def caption(text: str, size: int = body_size):
-        return mn.Paragraph(*_wrap(text, 26 if vertical else 48), font_size=size, color=FG,
-                            alignment="center", line_spacing=0.8)
+        # one Text per line, centred: Manim's Paragraph misplaces glyphs when centring
+        lines = [mn.Text(line, font_size=size, color=FG) for line in _wrap(text, 26 if vertical else 48)]
+        return mn.VGroup(*lines).arrange(mn.DOWN, buff=0.18)
 
     class S(mn.Scene):
+        def fit(self, m, wf: float = 0.88, hf: float = 0.85):
+            """Shrink anything wider or taller than the frame (titles, tables on a vertical video)."""
+            if m.width > self.camera.frame_width * wf:
+                m.scale_to_fit_width(self.camera.frame_width * wf)
+            if m.height > self.camera.frame_height * hf:
+                m.scale_to_fit_height(self.camera.frame_height * hf)
+            return m.move_to(mn.ORIGIN)
+
         def construct(self):
             self.camera.background_color = BG
             spent = 0.0
             if kind == "title":
                 t = caption(scene.on_screen or facts["title"], title_size).set_color(FG)
                 sub = mn.Text("A QRD backtest", font_size=body_size - 6, color=BLUE)
-                g = mn.VGroup(t, sub).arrange(mn.DOWN, buff=0.5)
+                self.fit(mn.VGroup(t, sub).arrange(mn.DOWN, buff=0.5))
                 self.play(mn.Write(t), run_time=1.5); self.play(mn.FadeIn(sub), run_time=0.5); spent = 2.0
             elif kind == "statement":
-                t = caption(scene.on_screen or "")
+                t = self.fit(caption(scene.on_screen or ""))
                 self.play(mn.FadeIn(t, shift=mn.UP * 0.3), run_time=1.0); spent = 1.0
             elif kind == "formula":
                 try:
                     f = mn.MathTex(scene.latex, color=FG, font_size=48 if vertical else 44)
                 except Exception:                      # bad LaTeX: show it as plain text
                     f = mn.Text(scene.latex, font_size=26, color=FG)
-                if f.width > self.camera.frame_width * 0.9:
-                    f.scale_to_fit_width(self.camera.frame_width * 0.9)
-                cap = caption(scene.on_screen, body_size - 4).next_to(f, mn.DOWN, buff=0.6) if scene.on_screen else None
+                cap = caption(scene.on_screen, body_size - 4) if scene.on_screen else None
+                self.fit(mn.VGroup(f, cap).arrange(mn.DOWN, buff=0.6) if cap is not None else f)
                 self.play(mn.Write(f), run_time=2.0); spent = 2.0
                 if cap is not None:
                     self.play(mn.FadeIn(cap), run_time=0.5); spent += 0.5
@@ -126,6 +134,7 @@ def _scene_class(kind: str, scene: Any, facts: dict, fmt: str, seconds: float):
                                         font_size=body_size - 4, color=GREEN if ok else RED))
                 g = mn.VGroup(*rows).arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.35)
                 head = mn.Text("Verdict gate", font_size=title_size - 6, color=FG).next_to(g, mn.UP, buff=0.6)
+                self.fit(mn.VGroup(head, g))
                 self.play(mn.FadeIn(head), run_time=0.5)
                 self.play(mn.LaggedStart(*[mn.FadeIn(r, shift=mn.RIGHT * 0.2) for r in rows], lag_ratio=0.3),
                           run_time=2.0); spent = 2.5
@@ -133,10 +142,10 @@ def _scene_class(kind: str, scene: Any, facts: dict, fmt: str, seconds: float):
                 v = facts["verdict"].replace("_", " ").upper()
                 big = mn.Text(v, font_size=96 if vertical else 80, color=GREEN if v == "PASS" else RED, weight=mn.BOLD)
                 why = caption(scene.on_screen or (facts["reasons"][0] if facts["reasons"] else ""), body_size - 4)
-                mn.VGroup(big, why).arrange(mn.DOWN, buff=0.6)
+                self.fit(mn.VGroup(big, why).arrange(mn.DOWN, buff=0.6))
                 self.play(mn.GrowFromCenter(big), run_time=1.0); self.play(mn.FadeIn(why), run_time=0.5); spent = 1.5
             elif kind == "disclaimer":
-                t = caption(DISCLAIMER, body_size - 8).set_color(MUTED)
+                t = self.fit(caption(DISCLAIMER, body_size - 8).set_color(MUTED))
                 self.play(mn.FadeIn(t), run_time=0.5); spent = 0.5
             self.wait(max(seconds - spent, 0.5))
 
@@ -155,8 +164,16 @@ def _scene_class(kind: str, scene: Any, facts: dict, fmt: str, seconds: float):
             xs0, _ = _series(series[0][1])
             ax = mn.Axes(x_range=[math.floor(xs0[0]), math.ceil(xs0[-1]), 5 if vertical else 5],
                          y_range=[y_lo, y_hi, 0.5 if which == "curves" else 0.25], x_length=w, y_length=h,
-                         axis_config={"color": MUTED, "font_size": 18},
+                         axis_config={"color": MUTED, "font_size": 18,
+                                      "decimal_number_config": {"num_decimal_places": 0, "group_with_commas": False}},
                          x_axis_config={"numbers_to_include": list(range(math.ceil(xs0[0] / 10) * 10, int(xs0[-1]) + 1, 10))})
+            ylabels = mn.VGroup()
+            if which == "curves":      # log axis: label whole powers of ten as dollars
+                for k in range(math.ceil(y_lo), math.floor(y_hi) + 1):
+                    ylabels.add(mn.Text(f"${10 ** k:,}", font_size=16, color=MUTED).next_to(ax.c2p(xs0[0], k), mn.LEFT, buff=0.15))
+            else:
+                for v in (0.0, 0.5, 1.0):
+                    ylabels.add(mn.Text(f"{v:.0%}", font_size=16, color=MUTED).next_to(ax.c2p(xs0[0], v), mn.LEFT, buff=0.15))
             hs = date.fromisoformat(facts["holdout_start"])
             x_h = hs.year + (hs.month - 0.5) / 12
             shade = mn.Rectangle(width=ax.c2p(xs0[-1], 0)[0] - ax.c2p(x_h, 0)[0], height=h,
@@ -171,12 +188,13 @@ def _scene_class(kind: str, scene: Any, facts: dict, fmt: str, seconds: float):
                                                 add_vertex_dots=False, stroke_width=3))
                 keys.append(mn.VGroup(mn.Line(mn.ORIGIN, mn.RIGHT * 0.4, color=color, stroke_width=6),
                                       mn.Text(name, font_size=18, color=FG)).arrange(mn.RIGHT, buff=0.15))
-            legend = mn.VGroup(*keys).arrange(mn.DOWN if vertical else mn.RIGHT, aligned_edge=mn.LEFT, buff=0.3)
+            legend = mn.VGroup(*keys).arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.2)
             head = mn.Text(label, font_size=22, color=FG)
             hold = mn.Text("holdout", font_size=16, color=MUTED).next_to(shade, mn.UP, buff=0.05)
-            mn.VGroup(head, mn.VGroup(ax, shade), legend).arrange(mn.DOWN, buff=0.35)
-            hold.next_to(shade, mn.UP, buff=0.05)
-            self.play(mn.FadeIn(head), mn.Create(ax), run_time=1.0)
+            # everything drawn on the axes moves with them
+            plot = mn.VGroup(ax, shade, ylabels, *lines, hold)
+            self.fit(mn.VGroup(head, plot, legend).arrange(mn.DOWN, buff=0.35), hf=0.92)
+            self.play(mn.FadeIn(head), mn.Create(ax), mn.FadeIn(ylabels), run_time=1.0)
             self.play(mn.FadeIn(shade), mn.FadeIn(hold), run_time=0.4)
             self.play(*[mn.Create(l) for l in lines], run_time=2.5)
             self.play(mn.FadeIn(legend), run_time=0.4)

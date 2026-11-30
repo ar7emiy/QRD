@@ -165,7 +165,7 @@ def admit(settings: Settings, ledger: Ledger, raw: str | None) -> dict:
     except (ValueError, ValidationError) as e:
         out["rejected"].append({"reason": f"unparseable scout reply: {str(e)[:200]}"})
         return out
-    ax = Arxiv(settings.literature_dir, settings.literature_mode)
+    ax = Arxiv(settings.literature_dir, settings.literature_mode, seed_dirs=settings.literature_seeds)
     for c in report.candidates:
         try:
             p = ax.paper(c.arxiv_id)
@@ -220,7 +220,7 @@ async def run_scout(settings: Settings, ledger: Ledger, want: int = 3, verbose: 
         ledger.log("scout_admitted", {"queued": 0, "untestable": 0, "rejected": 1}, run_id=run_id)
         return {"queued": [], "untestable": [], "run_id": run_id,
                 "rejected": [{"reason": f"unparseable shortlist: {str(e)[:200]}"}]}
-    ax = Arxiv(settings.literature_dir, settings.literature_mode)
+    ax = Arxiv(settings.literature_dir, settings.literature_mode, seed_dirs=settings.literature_seeds)
     candidates: list[dict] = []
     seen: set[str] = set()
     for k, pick in enumerate(shortlist.shortlist[: want + 4], start=1):
