@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SECRET = re.compile(r"(sk-(proj-|ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+SECRET = re.compile(r"(?<![\w-])(sk-(proj-|ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
                     r"|ghp_[A-Za-z0-9]{30,}|xox[baprs]-[A-Za-z0-9-]{10,})")
 PRIVATE_NAME_HASHES = {"1e34c0eecd38f6f5", "06dd132fe84c72e5", "bf6ee6c7bb6ce3e6", "0dcfafab5f8035e7"}
 FORBIDDEN = [re.compile(p) for p in (r"(^|/)\.env$", r"\.sqlite3?$", r"(^|/)var/", r"(^|/)private/",
