@@ -25,7 +25,7 @@ rounds are drafts, not versions, and trials exist only if they were run.
 Call it a replication only if the engine's rule matches the paper's; otherwise say how it differs.
 Use a fixed family only when it matches the paper's rule exactly. Otherwise use family "composite" and
 write the rule as a program from `building_blocks` (in `list_strategy_families`): each trial is
-{"program": {...}}, built only from the listed operations, with the final node named "weight".
+{{"program": {{...}}}}, built only from the listed operations, with the final node named "weight".
 Set publication_date to when the source first became public, if the brief gives it.
 
 Research brief:

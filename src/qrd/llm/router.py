@@ -56,6 +56,18 @@ def build(model: str) -> BaseLlm:
     raise ValueError(f"Unknown provider {provider}")
 
 
+def generate_config(role: str) -> types.GenerateContentConfig | None:
+    """Output cap and reasoning level for Gemini roles (other providers get theirs in build())."""
+    model = model_for_role(role)
+    if price(model)["provider"] != "gemini":
+        return None
+    cfg = model_config()
+    level = (cfg.get("gemini_thinking") or {}).get(role)
+    return types.GenerateContentConfig(
+        max_output_tokens=int(cfg["max_output_tokens"]),
+        thinking_config=types.ThinkingConfig(thinking_level=level.upper()) if level else None)
+
+
 def missing_keys(models: list[str]) -> list[str]:
     need = {KEY_ENV[price(m)["provider"]] for m in models}
     return sorted(k for k in need if not os.environ.get(k))

@@ -1,0 +1,139 @@
+# Five long-running services. Each: a Deployment (keeps one pod running, replaces it if it dies)
+# and a Service (a stable DNS name, e.g. http://data-mcp:8101, the same name Compose uses).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: data-mcp}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: data-mcp}}
+  template:
+    metadata: {labels: {app: data-mcp}}
+    spec:
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: data-mcp
+          image: qrd
+          command: ["python", "-m", "qrd.servers.data_mcp"]
+          ports: [{containerPort: 8101}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe: {tcpSocket: {port: 8101}, periodSeconds: 5}
+          livenessProbe: {tcpSocket: {port: 8101}, periodSeconds: 20, failureThreshold: 3}
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {cpu: "1", memory: 1Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: data-mcp}
+spec: {selector: {app: data-mcp}, ports: [{port: 8101, targetPort: 8101}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backtest-mcp}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: backtest-mcp}}
+  template:
+    metadata: {labels: {app: backtest-mcp}}
+    spec:
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: backtest-mcp
+          image: qrd
+          command: ["python", "-m", "qrd.servers.backtest_mcp"]
+          ports: [{containerPort: 8102}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe: {tcpSocket: {port: 8102}, periodSeconds: 5}
+          livenessProbe: {tcpSocket: {port: 8102}, periodSeconds: 20, failureThreshold: 3}
+          resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "2", memory: 3Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: backtest-mcp}
+spec: {selector: {app: backtest-mcp}, ports: [{port: 8102, targetPort: 8102}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: literature-mcp}
+spec:
+  replicas: 1          # one replica on purpose: arXiv allows one request every 3 seconds
+  selector: {matchLabels: {app: literature-mcp}}
+  template:
+    metadata: {labels: {app: literature-mcp}}
+    spec:
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: literature-mcp
+          image: qrd
+          command: ["python", "-m", "qrd.servers.literature_mcp"]
+          ports: [{containerPort: 8103}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe: {tcpSocket: {port: 8103}, periodSeconds: 5}
+          livenessProbe: {tcpSocket: {port: 8103}, periodSeconds: 20, failureThreshold: 3}
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {cpu: "1", memory: 1Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: literature-mcp}
+spec: {selector: {app: literature-mcp}, ports: [{port: 8103, targetPort: 8103}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: lab}}
+  template:
+    metadata: {labels: {app: lab}}
+    spec:
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: lab
+          image: qrd
+          command: ["python", "-m", "qrd.lab.server"]
+          ports: [{containerPort: 8201}]
+          env: [{name: QRD_TLS_DIR, value: /data/tls}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          # HTTPS probes: the kubelet does not verify the certificate, it only needs an answer
+          readinessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8201, scheme: HTTPS}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8201, scheme: HTTPS}, periodSeconds: 20}
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {cpu: "1", memory: 1Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: lab}
+spec: {selector: {app: lab}, ports: [{port: 8201, targetPort: 8201}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: studio}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: studio}}
+  template:
+    metadata: {labels: {app: studio}}
+    spec:
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: studio
+          image: qrd-studio
+          command: ["python", "-m", "qrd.studio.server"]
+          ports: [{containerPort: 8202}]
+          env: [{name: QRD_TLS_DIR, value: /data/tls}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8202, scheme: HTTPS}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8202, scheme: HTTPS}, periodSeconds: 20}
+          resources: {requests: {cpu: 250m, memory: 1Gi}, limits: {cpu: "2", memory: 3Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: studio}
+spec: {selector: {app: studio}, ports: [{port: 8202, targetPort: 8202}]}

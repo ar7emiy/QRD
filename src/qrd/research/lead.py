@@ -106,7 +106,7 @@ class Lead:
         return LlmAgent(
             name="research_lead",
             description="Decides what to scout and which queued idea to test next.",
-            model=router.build(router.model_for_role("research_lead")),
+            model=router.build(router.model_for_role("research_lead")), generate_content_config=router.generate_config("research_lead"),
             instruction=INSTRUCTION.format(target=self.target),
             tools=[FunctionTool(self.queue_status), FunctionTool(self.scout_for_ideas),
                    FunctionTool(self.test_idea), FunctionTool(self.skip_idea)],

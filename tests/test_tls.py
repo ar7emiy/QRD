@@ -27,3 +27,13 @@ def test_local_ca_handshake_passes_strict_verification(tmp_path):
             assert s.recv(2) == b"ok"
     t.join(5)
     listener.close()
+
+
+def test_services_share_one_ca_and_get_their_own_certificates(tmp_path):
+    lab = tls.ensure(tmp_path, ["lab", "localhost"], name="lab")
+    ca_before = lab["ca"].read_bytes()
+    studio = tls.ensure(tmp_path, ["studio", "localhost"], name="studio")
+    assert studio["ca"].read_bytes() == ca_before                 # CA created once, then reused
+    assert studio["cert"] != lab["cert"] and lab["cert"].exists() and studio["cert"].exists()
+    again = tls.ensure(tmp_path, ["lab", "localhost"], name="lab")
+    assert again["cert"].read_bytes() == lab["cert"].read_bytes()  # existing valid cert kept

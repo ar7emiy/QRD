@@ -1,0 +1,27 @@
+# A one-off run, created with `kubectl create -f` (generateName gives each run its own name).
+# scripts/k8s.ps1 fills in the command and extra environment; edit `args` to run something else.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: qrd-run-
+  namespace: qrd
+  labels: {app.kubernetes.io/part-of: qrd, app: qrd-run}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 14400
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: {labels: {app: qrd-run}}
+    spec:
+      restartPolicy: Never
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+      containers:
+        - name: run
+          image: qrd:local
+          imagePullPolicy: Never
+          args: ["qrd", "run", "ideas/vol-managed-equity.md"]
+          env: [{name: SSL_CERT_FILE, value: /data/tls/bundle.pem}]
+          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "1", memory: 2Gi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]

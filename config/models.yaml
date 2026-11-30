@@ -4,7 +4,15 @@
 # Cost tracking charges every prompt token at the full input price (cache discounts ignored),
 # so recorded cost is an upper bound. Re-check prices before trusting the numbers.
 budget_usd: 25.0            # hard cap across all runs, enforced before every call
-max_output_tokens: 8192     # used to reserve worst-case cost before each call
+max_output_tokens: 16384    # cap on every call (thinking included) and the worst case the budget reserves
+
+# Gemini reasoning effort per role. Thinking tokens are billed as output, so this is the main cost lever.
+gemini_thinking:
+  spec_writer: medium
+  scout: low
+  research_lead: low
+  scriptwriter: low
+  lab: minimal
 
 roles:
   spec_writer: gemini-3.8-flash
@@ -12,6 +20,7 @@ roles:
   lab: gemini-3.5-flash-lite
   scout: gemini-3.8-flash          # reads abstracts and open papers; long context, low price
   research_lead: gemini-3.8-flash  # chooses among a few tools; cheap is enough
+  scriptwriter: gemini-3.8-flash   # video scripts; every number is checked by code
 
 # Candidates compared on the Skeptic test set (evals). Expensive flagships are excluded
 # to stay inside the budget; add them later if no candidate clears the bar.

@@ -93,3 +93,23 @@ def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = No
     if family == "composite":
         return composite(mkt, params, rf, factors)
     return FAMILIES[family](mkt, params)
+
+
+def trial_problems(family: str, trials: dict) -> list[str]:
+    """Run every trial on synthetic data. A spec whose rules cannot run is never frozen.
+
+    Used by the backtest server's validate_spec tool and by the desk's own code check, so the
+    spec that gets frozen is checked even if the writer changed it after validating.
+    """
+    from qrd.data import datasets
+    probe = datasets.synthetic_market(years=40 if family == "composite" else 3)
+    problems = []
+    for name, params in trials.items():
+        try:
+            w = weights(family, probe["mkt"], params, probe["rf"], probe[["SMB", "HML", "Mom"]])
+        except ValueError as e:
+            problems.append(f"trial {name}: {e}")
+            continue
+        if family == "composite" and w.notna().sum() == 0:
+            problems.append(f"trial {name}: the program never produces a weight on 40 years of test data")
+    return problems

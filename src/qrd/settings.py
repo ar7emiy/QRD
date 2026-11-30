@@ -31,6 +31,7 @@ class Settings:
     budget_usd: float | None  # overrides config/models.yaml when set
     literature_mcp_url: str = "http://localhost:8103/mcp"
     literature_mode: str = "live"   # live | cache (cache: never call arXiv, use what is stored)
+    studio_card_url: str = ""       # empty: no videos (the desk skips the studio step)
 
     @property
     def literature_dir(self) -> Path:
@@ -75,6 +76,7 @@ def load() -> Settings:
         budget_usd=float(budget) if budget else None,
         literature_mcp_url=os.environ.get("QRD_LITERATURE_MCP_URL", "http://localhost:8103/mcp"),
         literature_mode=os.environ.get("QRD_LITERATURE_MODE", "live"),
+        studio_card_url=os.environ.get("QRD_STUDIO_CARD_URL", ""),
     )
     if s.literature_mode not in ("live", "cache"):
         raise ValueError("QRD_LITERATURE_MODE must be live or cache")

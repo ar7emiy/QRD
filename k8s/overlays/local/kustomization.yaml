@@ -1,0 +1,20 @@
+# Docker Desktop's Kubernetes: uses the images built by `docker compose build` (same image store),
+# so nothing is pushed anywhere.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - {name: qrd, newName: qrd, newTag: local}
+  - {name: qrd-studio, newName: qrd-studio, newTag: local}
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+  - target: {kind: CronJob}
+    patch: |-
+      - op: add
+        path: /spec/jobTemplate/spec/template/spec/containers/0/imagePullPolicy
+        value: Never

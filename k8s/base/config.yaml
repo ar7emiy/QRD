@@ -1,0 +1,21 @@
+# Non-secret settings, shared by every pod. Service names match docker-compose.yml, so the URLs
+# are the same in both places. API keys come from the qrd-api-keys Secret (created from .env).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qrd-config
+data:
+  QRD_DATA_DIR: /data
+  QRD_CONFIG_DIR: /app/config
+  QRD_DATA_MCP_URL: http://data-mcp:8101/mcp
+  QRD_BACKTEST_MCP_URL: http://backtest-mcp:8102/mcp
+  QRD_LITERATURE_MCP_URL: http://literature-mcp:8103/mcp
+  QRD_LAB_CARD_URL: https://lab:8201/.well-known/agent-card.json
+  QRD_LAB_PUBLIC_URL: https://lab:8201
+  QRD_STUDIO_CARD_URL: https://studio:8202/.well-known/agent-card.json
+  QRD_STUDIO_PUBLIC_URL: https://studio:8202
+  QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*,literature-mcp:*"
+  QRD_MODEL_MODE: live
+  QRD_DATA_MODE: french
+  QRD_LITERATURE_MODE: live
+  QRD_REPLAY_DIR: /data/recordings/k8s

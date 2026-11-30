@@ -37,7 +37,7 @@ def main() -> None:
     ssl = {}
     if tls_dir := os.environ.get("QRD_TLS_DIR"):
         from qrd import tls
-        paths = tls.ensure(Path(tls_dir), [urlparse(s.lab_public_url).hostname, "localhost"])
+        paths = tls.ensure(Path(tls_dir), [urlparse(s.lab_public_url).hostname, "localhost"], name="lab")
         ssl = {"ssl_certfile": str(paths["cert"]), "ssl_keyfile": str(paths["key"])}
     uvicorn.run(create_app(), host="0.0.0.0", port=int(os.environ.get("PORT", "8201")), **ssl)
 

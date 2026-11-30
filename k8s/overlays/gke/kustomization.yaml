@@ -1,0 +1,26 @@
+# Google Kubernetes Engine (Autopilot). scripts/gke.ps1 replaces REGION and PROJECT below with
+# your values before applying; images are pushed to Artifact Registry by the same script.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - {name: qrd, newName: REGION-docker.pkg.dev/PROJECT/qrd/qrd, newTag: v1}
+  - {name: qrd-studio, newName: REGION-docker.pkg.dev/PROJECT/qrd/qrd-studio, newTag: v1}
+patches:
+  # Autopilot bills per pod request: keep requests small, and the CronJob stays suspended.
+  - target: {kind: PersistentVolumeClaim, name: qrd-data}
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: standard-rwo
+  # Every pod mounts the same ReadWriteOnce disk, so all of them must land on one node.
+  - target: {kind: Deployment}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/affinity
+        value:
+          podAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector: {matchLabels: {app.kubernetes.io/part-of: qrd}}
+                topologyKey: kubernetes.io/hostname

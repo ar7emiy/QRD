@@ -1,0 +1,12 @@
+# One volume for the ledger, data cache, results, reports, videos and the local CA, as in Compose.
+# ReadWriteOnce: every pod runs on the same node (Docker Desktop has one; on GKE a node selector
+# or a Filestore class would be needed for more than one node).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: qrd-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi

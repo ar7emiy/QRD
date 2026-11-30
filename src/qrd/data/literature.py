@@ -2,8 +2,10 @@
 
 - At most one request every 3 seconds, one connection at a time (arXiv's published limit).
 - Metadata (titles, abstracts, dates) is CC0 and may be stored and shared.
-- Full text is read only for papers under an open Creative Commons licence, kept in the data
-  volume for our own research use, and never committed or republished.
+- Full text: arXiv's terms allow retrieving, storing and using e-print content "for your own
+  personal use, or for research purposes", and forbid storing and serving e-prints to others unless
+  the licence allows. So full text is read for our research, kept only in the private data volume,
+  and never committed, published or served. The licence is recorded on every brief.
 - Every response is cached. In ``cache`` mode nothing is fetched, so replays run offline.
 
 Thank you to arXiv for use of its open access interoperability.
@@ -140,16 +142,15 @@ class Arxiv:
 
     # -- full text ----------------------------------------------------------------
     def text(self, arxiv_id: str, max_chars: int = 60_000) -> dict:
+        """Paper text for research use. Never serve or publish what this returns."""
         lic = self.license(arxiv_id)
-        if not self.is_open(lic):
-            return {"arxiv_id": arxiv_id, "license": lic or "arXiv default (no open licence)",
-                    "text": None, "note": "Full text not used: the licence is not an open Creative "
-                                          "Commons licence. Work from the abstract."}
         from pypdf import PdfReader
         reader = PdfReader(io.BytesIO(self._get(PDF.format(id=arxiv_id), ".pdf")))
         text = "\n".join((pg.extract_text() or "") for pg in reader.pages)
         text = re.sub(r"[ \t]+", " ", text)
-        return {"arxiv_id": arxiv_id, "license": lic, "pages": len(reader.pages),
+        return {"arxiv_id": arxiv_id, "license": lic or "arXiv default (non-exclusive distribution)",
+                "open_license": self.is_open(lic), "pages": len(reader.pages),
+                "use": "research use only; do not quote at length or republish",
                 "text": text[:max_chars], "truncated": len(text) > max_chars}
 
 

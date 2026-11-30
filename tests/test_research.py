@@ -61,8 +61,8 @@ def test_licence_rules_and_cache_only_mode(tmp_path):
     with pytest.raises(NotCached):
         ax.paper("2301.99999")
     put_paper(tmp_path, "2301.00002", "2023-01-02", licence="http://arxiv.org/licenses/nonexclusive-distrib/1.0/")
-    out = ax.text("2301.00002")
-    assert out["text"] is None and "abstract" in out["note"]       # closed licence: no full text
+    with pytest.raises(NotCached):                                 # cache mode never downloads a PDF
+        ax.text("2301.00002")
 
 
 def scout_reply(*cands) -> str:
@@ -120,3 +120,10 @@ def test_lead_limits(env, monkeypatch):
     assert row["verdict"] == "reject" and ledger.get_idea("tom-us")["status"] == "tested"
     assert "error" in asyncio.run(lead.test_idea("tom-us"))            # never twice
     assert lead.queue_status()["verdicts_needed"] == 0
+
+
+def test_example_brief_matches_the_repo_copy():
+    from pathlib import Path
+    from qrd.research.scout import EXAMPLE_BRIEF
+    repo = Path(__file__).resolve().parents[1] / "ideas" / "vol-managed-equity.md"
+    assert EXAMPLE_BRIEF.strip() == repo.read_text(encoding="utf-8").strip()

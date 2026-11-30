@@ -12,4 +12,5 @@ services:
   backtest-mcp: {environment: *offline}
   literature-mcp: {environment: *offline}
   lab: {environment: *offline}
+  studio: {environment: *offline}
   desk: {environment: *offline}

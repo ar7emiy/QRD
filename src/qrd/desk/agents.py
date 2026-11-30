@@ -88,11 +88,29 @@ def mcp(url: str, tools: list[str]) -> McpToolset:
 
 def build_spec_writer(settings: Settings) -> LlmAgent:
     return LlmAgent(
-        name="spec_writer", model=router.build(router.model_for_role("spec_writer")),
+        name="spec_writer", model=router.build(router.model_for_role("spec_writer")), generate_content_config=router.generate_config("spec_writer"),
         description="Drafts a StudySpec from a research brief.",
         instruction=_spec_writer_instruction, include_contents="none", output_key="spec_draft",
+        before_tool_callback=_limit_validation,
         tools=[mcp(settings.data_mcp_url, ["list_datasets", "describe_dataset"]),
                mcp(settings.backtest_mcp_url, ["list_strategy_families", "validate_spec"])])
+
+
+MAX_VALIDATIONS = 3
+
+
+def _limit_validation(tool, args, tool_context) -> Optional[dict]:
+    """The prompt asks for at most 3 validate_spec calls per round; this makes it so. Each call
+    sends the whole spec, so unlimited retries were the largest cost in a round."""
+    if getattr(tool, "name", "") != "validate_spec":
+        return None
+    key = f"validations_round_{tool_context.state.get('round', 0)}"
+    n = tool_context.state.get(key, 0) + 1
+    tool_context.state[key] = n
+    if n > MAX_VALIDATIONS:
+        return {"valid": None, "errors": [f"Validation limit ({MAX_VALIDATIONS}) reached for this round. "
+                                          "Reply now with your best spec; code checks it again."]}
+    return None
 
 
 def build_skeptic(model: str | None = None) -> LlmAgent:
@@ -116,6 +134,8 @@ class SpecCheck(BaseAgent):
         try:
             spec = StudySpec.model_validate(extract_json(raw))
             errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
+            from qrd.quant.strategies import trial_problems
+            errors += trial_problems(spec.implementation.family, spec.implementation.trials)
             want = ctx.session.state.get("expected_idea_id")
             if want and spec.idea_id != want:
                 errors.append(f"idea_id: must be {want!r}, the id this idea has in the research queue")
@@ -231,6 +251,30 @@ class Reporter(BaseAgent):
         yield _event(self, ctx, f"Report written: {path}", state=out)
 
 
+def _studio_request(ctx: InvocationContext, agent_name: str, converter) -> tuple[list, Optional[str]]:
+    """The studio gets only the run id; it reads the report from the shared data volume."""
+    part = converter(types.Part(text=f"Make the videos.\nrun_id: {ctx.session.state['run_id']}"))
+    return ([part] if part is not None else []), None
+
+
+class StudioCall(BaseAgent):
+    """Ask the studio (over A2A) for the videos. A studio failure is logged, never fatal: the
+    research result is already in the report."""
+    ledger: Any = None
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        st = ctx.session.state
+        if not st.get("verdict"):
+            yield _event(self, ctx, "Studio skipped: no verdict to explain.")
+            return
+        try:
+            async for ev in self.sub_agents[0].run_async(ctx):
+                yield ev
+        except Exception as e:
+            self.ledger.log("studio_failed", {"error": f"{type(e).__name__}: {str(e)[:300]}"}, run_id=st.get("run_id"))
+            yield _event(self, ctx, f"Studio unavailable: {type(e).__name__}")
+
+
 def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
     loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
         build_spec_writer(settings), SpecCheck(name="spec_check", ledger=ledger), build_skeptic(),
@@ -239,6 +283,10 @@ def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
                          description="Runs frozen specs through the deterministic backtest.",
                          context_builder=_lab_request, timeout=900,
                          before_agent_callback=_skip_unless("frozen", "Lab skipped: no frozen spec."))
-    return SequentialAgent(name="desk_lead", description="Research desk orchestrator.", sub_agents=[
-        loop, Freezer(name="freezer", ledger=ledger), lab,
-        Reporter(name="reporter", settings=settings, ledger=ledger)])
+    steps = [loop, Freezer(name="freezer", ledger=ledger), lab, Reporter(name="reporter", settings=settings, ledger=ledger)]
+    if settings.studio_card_url:
+        studio = RemoteA2aAgent(name="studio", agent_card=settings.studio_card_url,
+                                description="Makes the short video and the explainer for a finished run.",
+                                context_builder=_studio_request, timeout=3600)
+        steps.append(StudioCall(name="studio_call", ledger=ledger, sub_agents=[studio]))
+    return SequentialAgent(name="desk_lead", description="Research desk orchestrator.", sub_agents=steps)

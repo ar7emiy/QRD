@@ -135,3 +135,11 @@ def test_prior_trials_count_each_spec_trial_once(tmp_path):
     assert sorted(ledger.prior_trial_sharpes("idea", "specB", data_mode="french")) == [0.01, 0.02, 0.03]
     assert len(ledger.prior_trial_sharpes("idea", "specB")) == 4
     assert ledger.prior_trial_sharpes("idea", "specA", data_mode="french") == []   # never its own trials
+
+
+def test_desk_prompts_render():
+    from qrd.desk import prompts
+    w = prompts.SPEC_WRITER.format(today="2026-11-30", brief="b", round=1, max_rounds=3, feedback="",
+                                   schema=prompts.spec_schema())
+    assert '{"program": {...}}' in w
+    prompts.SKEPTIC.format(protocol="p", schema=prompts.critique_schema(), spec="{}")

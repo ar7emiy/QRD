@@ -40,7 +40,7 @@ def build(settings: Settings) -> LlmAgent:
     return LlmAgent(
         name="quant_lab",
         description="Runs frozen research specs through the deterministic backtest and verdict gate.",
-        model=router.build(router.model_for_role("lab")),
+        model=router.build(router.model_for_role("lab")), generate_content_config=router.generate_config("lab"),
         instruction=INSTRUCTION,
         before_agent_callback=_scope_by_spec,
         tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(

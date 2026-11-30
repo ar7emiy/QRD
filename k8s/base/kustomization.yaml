@@ -1,0 +1,15 @@
+# QRD on Kubernetes: the same services as docker-compose.yml, as Deployments + Services.
+# Overlays set the image names and storage (local: Docker Desktop; gke: Artifact Registry).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: qrd
+resources:
+  - namespace.yaml
+  - config.yaml
+  - storage.yaml
+  - services.yaml
+  - research-cronjob.yaml
+labels:
+  - pairs: {app.kubernetes.io/part-of: qrd}
+    includeSelectors: false
+    includeTemplates: true

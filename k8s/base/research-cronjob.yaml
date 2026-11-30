@@ -1,0 +1,30 @@
+# Autonomous research on a schedule: the Research Lead scouts and tests until it has new verdicts.
+# Suspended by default, so nothing runs (or spends) until you turn it on:
+#   kubectl -n qrd patch cronjob research -p '{"spec":{"suspend":false}}'
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: research}
+spec:
+  schedule: "0 6 * * 1"            # Mondays 06:00 (cluster time)
+  suspend: true
+  concurrencyPolicy: Forbid          # never two research runs at once (one budget, one ledger)
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0                # a failed run is investigated, not retried blindly
+      activeDeadlineSeconds: 14400
+      template:
+        metadata: {labels: {app: research}}
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsUser: 10001, runAsNonRoot: true, fsGroup: 10001}
+          containers:
+            - name: research
+              image: qrd
+              command: ["qrd", "research", "--target", "3"]
+              env: [{name: SSL_CERT_FILE, value: /data/tls/bundle.pem}]
+              envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+              volumeMounts: [{name: data, mountPath: /data}]
+              resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "1", memory: 2Gi}}
+          volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]

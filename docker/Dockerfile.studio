@@ -1,0 +1,30 @@
+# Studio image: what video needs (Manim, LaTeX for formulas, ffmpeg) plus the QRD code.
+# Heavy system packages come first, so code changes only rebuild the last layers.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONUTF8=1 \
+    PIP_NO_CACHE_DIR=1 \
+    QRD_DATA_DIR=/data \
+    QRD_CONFIG_DIR=/app/config
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ffmpeg libcairo2-dev libpango1.0-dev pkg-config build-essential \
+        texlive-latex-base texlive-latex-extra texlive-fonts-recommended dvisvgm \
+ && pip install manim==0.22.1 \
+ && apt-get purge -y build-essential && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml ./
+RUN mkdir -p src/qrd && touch src/qrd/__init__.py \
+ && pip install . && pip uninstall -y qrd
+
+COPY src ./src
+COPY config ./config
+RUN pip install --no-deps . \
+ && useradd --create-home --uid 10001 qrd && mkdir -p /data && chown qrd /data
+
+USER qrd
+VOLUME ["/data"]
+CMD ["python", "-m", "qrd.studio.server"]
