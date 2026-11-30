@@ -15,7 +15,7 @@ spec:
           image: qrd
           command: ["python", "-m", "qrd.servers.data_mcp"]
           ports: [{containerPort: 8101}]
-          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
           volumeMounts: [{name: data, mountPath: /data}]
           readinessProbe: {tcpSocket: {port: 8101}, periodSeconds: 5}
           livenessProbe: {tcpSocket: {port: 8101}, periodSeconds: 20, failureThreshold: 3}
@@ -42,7 +42,7 @@ spec:
           image: qrd
           command: ["python", "-m", "qrd.servers.backtest_mcp"]
           ports: [{containerPort: 8102}]
-          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
           volumeMounts: [{name: data, mountPath: /data}]
           readinessProbe: {tcpSocket: {port: 8102}, periodSeconds: 5}
           livenessProbe: {tcpSocket: {port: 8102}, periodSeconds: 20, failureThreshold: 3}
@@ -69,7 +69,7 @@ spec:
           image: qrd
           command: ["python", "-m", "qrd.servers.literature_mcp"]
           ports: [{containerPort: 8103}]
-          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
           volumeMounts: [{name: data, mountPath: /data}]
           readinessProbe: {tcpSocket: {port: 8103}, periodSeconds: 5}
           livenessProbe: {tcpSocket: {port: 8103}, periodSeconds: 20, failureThreshold: 3}
@@ -97,7 +97,7 @@ spec:
           command: ["python", "-m", "qrd.lab.server"]
           ports: [{containerPort: 8201}]
           env: [{name: QRD_TLS_DIR, value: /data/tls}]
-          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
           volumeMounts: [{name: data, mountPath: /data}]
           # HTTPS probes: the kubelet does not verify the certificate, it only needs an answer
           readinessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8201, scheme: HTTPS}, periodSeconds: 5}
@@ -126,7 +126,7 @@ spec:
           command: ["python", "-m", "qrd.studio.server"]
           ports: [{containerPort: 8202}]
           env: [{name: QRD_TLS_DIR, value: /data/tls}]
-          envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+          envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
           volumeMounts: [{name: data, mountPath: /data}]
           readinessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8202, scheme: HTTPS}, periodSeconds: 5}
           livenessProbe: {httpGet: {path: /.well-known/agent-card.json, port: 8202, scheme: HTTPS}, periodSeconds: 20}

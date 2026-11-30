@@ -24,7 +24,7 @@ spec:
               image: qrd
               command: ["qrd", "research", "--target", "3"]
               env: [{name: SSL_CERT_FILE, value: /data/tls/bundle.pem}]
-              envFrom: [{configMapRef: {name: qrd-config}}, {secretRef: {name: qrd-api-keys, optional: true}}]
+              envFrom: [{secretRef: {name: qrd-api-keys, optional: true}}, {configMapRef: {name: qrd-config}}]   # ConfigMap last: it wins any clash
               volumeMounts: [{name: data, mountPath: /data}]
               resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "1", memory: 2Gi}}
           volumes: [{name: data, persistentVolumeClaim: {claimName: qrd-data}}]

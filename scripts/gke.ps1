@@ -67,8 +67,12 @@ switch ($Action) {
         $ctx = kubectl config current-context
         Step "Namespace and the API-key Secret (from .env; never stored in git or in a manifest)"
         kubectl --context $ctx apply -f k8s/base/namespace.yaml
-        kubectl --context $ctx -n qrd create secret generic qrd-api-keys --from-env-file=.env --dry-run=client -o yaml |
+        # only keys and the service token: settings in .env (mode, budget) must not override the ConfigMap
+        $keys = New-TemporaryFile
+        Get-Content .env | Where-Object { $_ -match '^([A-Z_]+_API_KEY|QRD_INTERNAL_TOKEN)=' } | Set-Content -Encoding ascii $keys
+        kubectl --context $ctx -n qrd create secret generic qrd-api-keys --from-env-file=$keys --dry-run=client -o yaml |
             kubectl --context $ctx -n qrd apply -f -
+        Remove-Item $keys
         Step "Apply the gke overlay with this project's image names"
         (kubectl kustomize k8s/overlays/gke) -replace "REGION-docker.pkg.dev/PROJECT/qrd/", "$registry/" |
             kubectl --context $ctx apply -f -
