@@ -154,3 +154,12 @@ The scripts now use `Continue` and check exit codes.
 Registry, Autopilot cluster. kubectl could not authenticate until `gke-gcloud-auth-plugin` was installed;
 the winget-installed CLI refuses component installs non-interactively until `CLOUDSDK_PYTHON` points at
 a copy of its bundled Python (`gcloud components copy-bundled-python`).
+
+**GKE replay.** First attempt ran live ($0.12): `gke.ps1 deploy` built the Secret from the whole `.env`,
+whose `QRD_MODEL_MODE=live` overrode the ConfigMap. Fixed twice over (Secret holds only keys; ConfigMap
+listed last in `envFrom`). After a namespace reset the replay reproduced all three verdicts and spec
+hashes on GKE at $0, with both videos per run; the lab pod was deleted on purpose and replaced in 8 s.
+
+**Teardown.** Deleting the cluster left the data volume's disk behind (a billable resource); `verify`
+caught it. `teardown` now deletes the namespace first and removes leftover `pvc-` disks. Final state:
+no clusters, disks or images in the project.

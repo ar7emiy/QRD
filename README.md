@@ -13,6 +13,8 @@ task (Anthropic is supported). The same containers run on Docker Desktop, local 
 > **Research only.** No orders, no broker connection, no investment advice. Most ideas should
 > fail; a rejected idea is a successful run.
 
+**Status (2026-11-30):** one unattended session scouted recent arXiv papers and produced 3 verdicts on real data; [scripts/acceptance.ps1](scripts/acceptance.ps1) passed twice (tests, publication check, offline demo, and replays on fresh Docker Compose and Kubernetes environments reproducing every verdict and spec hash at $0); the same replay ran on GKE and the cluster was torn down. A guided tour of the system is in [docs/guide/qrd-guide.html](docs/guide/qrd-guide.html).
+
 ## How it works
 
 ```mermaid

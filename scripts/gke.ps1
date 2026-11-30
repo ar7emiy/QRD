@@ -82,8 +82,16 @@ switch ($Action) {
         kubectl --context $ctx -n qrd get pods -o wide
     }
     "teardown" {
-        Step "Delete the cluster (pods, disks and load balancers go with it)"
+        Step "Delete the qrd namespace first, so Kubernetes releases (and deletes) the data volume's disk"
+        gcloud container clusters get-credentials $Cluster --region $Region --project $Project 2>$null
+        kubectl delete namespace qrd --wait=true 2>$null
+        Step "Delete the cluster (pods and load balancers go with it)"
         gcloud container clusters delete $Cluster --region $Region --project $Project --quiet
+        Step "Delete any disk a volume left behind (deleting a cluster does not delete them)"
+        foreach ($line in (gcloud compute disks list --project $Project --filter "name~^pvc-" --format "value(name,zone.basename())" 2>$null)) {
+            $n, $z = $line -split "\s+"
+            gcloud compute disks delete $n --zone $z --project $Project --quiet
+        }
         Step "Delete the pushed images"
         foreach ($img in "qrd", "qrd-studio") {
             gcloud artifacts docker images delete "$registry/$img" --delete-tags --quiet 2>$null

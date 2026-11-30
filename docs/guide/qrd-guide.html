@@ -90,7 +90,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
 
 <header class="top"><div class="wrap">
   <div class="dots" aria-hidden="true"><i style="background:#4285F4"></i><i style="background:#EA4335"></i><i style="background:#FBBC05"></i><i style="background:#34A853"></i></div>
-  <div class="kicker">QRD · github.com/ar7emiy/QRD · guide as of 2026-11-30</div>
+  <div class="kicker">QRD · github.com/ar7emiy/QRD · guide as of 2026-11-30 · model spend to date $7.18 of $25</div>
   <h1>QRD System Guide</h1>
   <p class="lede">How the quant research desk is put together, what one autonomous run actually does, and how it was built and debugged, one tab at a time. Every number here comes from a recorded run or the repository.</p>
 </div></header>
@@ -124,8 +124,8 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
     <div><span class="pill ok">done</span><span>Every run leaves a report, a ledger that counts each trial once and prices every model call, recordings that replay at $0, and a short plus an explainer video checked against the study.</span></div>
     <div><span class="pill ok">done</span><span>CI on GitHub: tests, the publication check (secrets, private names, data rights, author emails) and an offline end-to-end run.</span></div>
     <div><span class="pill ok">done</span><span>Docker Desktop and local Kubernetes: all services deployed with probes; a run completes as a Kubernetes Job.</span></div>
-    <div id="crit-gke"><span class="pill warn">in progress</span><span>GKE: project, registry and $10 budget alert created; images and cluster being set up; replay and teardown to follow.</span></div>
-    <div id="crit-acc"><span class="pill warn">in progress</span><span>Repeatability: the acceptance script replays the recorded session on fresh environments and must pass twice.</span></div>
+    <div id="crit-gke"><span class="pill ok">done</span><span>GKE Autopilot (project <code>qrd-desk-ljkr9v</code>, $10 budget alert): the recorded session replayed on Google Cloud with the same 3 verdicts and spec hashes at $0, both videos per run; the lab pod was killed and replaced in 8 s. Then torn down and verified: no clusters, disks or images left.</span></div>
+    <div id="crit-acc"><span class="pill ok">done</span><span>Repeatable: <code>scripts/acceptance.ps1</code> passed all 9 checks twice in a row (tests, publication check, offline demo, and replays on fresh Compose and Kubernetes environments reproducing every verdict and spec hash at $0 with 3 shorts and 3 explainers).</span></div>
     <div><span class="pill info">deferred</span><span>Agent-written strategy code (with sandbox and your approval). Building blocks covered every idea so far; this is the riskier path and waits for your decision.</span></div>
   </div>
 
@@ -420,7 +420,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
   <div class="grid2">
     <div class="card"><h3>Docker and Compose</h3><p>One image for all Python services, with dependencies installed before the code is copied (layer cache). It runs as a non-root user, and ports are bound to loopback. Profiles keep the desk as a job, overlays switch to offline or CI mode, and <code>-p</code> projects give each environment its own volume and ledger.</p></div>
     <div class="card"><h3>Kubernetes</h3><p>Deployments keep each service running: deleting the lab pod brings a replacement up automatically (<code>scripts/k8s.ps1 chaos</code>). The model mode lives in the ConfigMap because every service calls models, and the research loop is a CronJob that stays suspended until you enable it.</p></div>
-    <div class="card"><h3>GKE</h3><p><code>scripts/gke.ps1</code> runs setup (APIs, registry, budget alert), push, cluster, deploy, teardown and verify. Autopilot bills per pod request, so requests are small and the cluster is deleted after verification. Project: <code>qrd-desk-ljkr9v</code>.</p></div>
+    <div class="card"><h3>GKE</h3><p><code>scripts/gke.ps1</code> runs setup (APIs, registry, budget alert), push, cluster, deploy, teardown and verify. Autopilot bills per pod request, so requests are small and the cluster is deleted after verification. Teardown deletes the namespace first: deleting a cluster leaves volume disks behind, and <code>verify</code> caught one.</p></div>
   </div>
   <div class="pager"><a href="#honesty">← Honesty and safety</a><a href="#history">How it was built →</a></div>
 </section>
