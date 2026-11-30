@@ -204,7 +204,9 @@ def cmd_video(args) -> int:
         part = converter(gtypes.Part(text=f"Make the videos.\nrun_id: {args.run_id}"))
         return ([part] if part is not None else []), None
 
+    from qrd.servers.auth import a2a_client
     studio = RemoteA2aAgent(name="studio", agent_card=s.studio_card_url, context_builder=request, timeout=3600,
+                            httpx_client=a2a_client(3600),
                             description="Makes the videos for a finished run.")
     final = asyncio.run(_run_agent(s, Ledger(s.ledger_path), studio, {"run_id": f"video:{args.run_id}"},
                                    "Make the videos."))

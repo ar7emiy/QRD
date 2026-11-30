@@ -1,13 +1,14 @@
 # QRD: Quant Research Desk
 
-A small multi-agent system that takes a published trading idea, writes down how it could fail
-**before** testing it, tests it with deterministic code, and reports an honest verdict.
+A multi-agent research desk that finds recent trading ideas on its own, writes down how each could
+fail **before** testing it, tests it with deterministic code on real market data, reports an honest
+verdict, and turns the result into a short video and a longer explainer of the strategy's math.
 
 Built with Google's [Agent Development Kit (ADK)](https://adk.dev), the
 [Agent2Agent (A2A)](https://a2a-protocol.org) protocol and the
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io), following the ideas in Google
-Cloud's *Deploy Multi-Agent Architectures* skill path. Models from Google, OpenAI and Anthropic are
-mixed per task. Runs locally on Docker Desktop first; Kubernetes and Google Cloud come next.
+Cloud's *Deploy Multi-Agent Architectures* skill path. Models from Google and OpenAI are mixed per
+task (Anthropic is supported). The same containers run on Docker Desktop, local Kubernetes and GKE.
 
 > **Research only.** No orders, no broker connection, no investment advice. Most ideas should
 > fail; a rejected idea is a successful run.
@@ -16,42 +17,60 @@ mixed per task. Runs locally on Docker Desktop first; Kubernetes and Google Clou
 
 ```mermaid
 flowchart TB
-    U([You]) --> LEAD
-    subgraph DESK["desk (ADK)"]
-        LEAD["desk_lead<br/>SequentialAgent"]
+    CRON([CronJob or you]) --> RL
+    subgraph RESEARCH["research loop (ADK)"]
+        RL["research_lead<br/>LLM coordinator"]
+        SCR["scout screener<br/>LLM"]
+        RD["scout reader<br/>LLM, one per paper"]
+        ADM["admit<br/>code: arXiv id, date, duplicates"]
+        RL -- scout_for_ideas --> SCR --> ADM
+        SCR --> RD --> ADM
+    end
+    subgraph DESK["desk (ADK, fixed pipeline)"]
         subgraph LOOP["spec_loop: LoopAgent, max 3 rounds"]
             SW["spec_writer<br/>LLM"]
-            SC["spec_check<br/>code"]
-            SK["skeptic<br/>LLM, different provider"]
+            SC["spec_check<br/>code: schema, dates,<br/>programs run, version"]
+            SK["skeptic<br/>LLM, other provider"]
             RG["review_gate<br/>code"]
             SW --> SC --> SK --> RG
         end
         FR["freezer<br/>code: hash + ledger"]
         REP["reporter<br/>code"]
-        LEAD --> LOOP --> FR
+        LOOP --> FR
     end
-    subgraph LAB["lab service"]
+    RL -- test_idea --> LOOP
+    subgraph LAB["lab service (A2A)"]
         QL["quant_lab<br/>LLM router"]
     end
-    DMCP[("data MCP server")]
-    BMCP["backtest MCP server<br/>engine + verdict gate"]
-    LEDGER[("ledger<br/>SQLite")]
+    subgraph STUDIO["studio service (A2A)"]
+        SWR["scriptwriter<br/>LLM"]
+        CHK["script check<br/>code: numbers, claims"]
+        RND["render<br/>code: Manim, TTS, ffmpeg"]
+        SWR --> CHK --> RND
+    end
+    LMCP[("literature MCP<br/>arXiv")]
+    DMCP[("data MCP<br/>Ken French")]
+    BMCP["backtest MCP<br/>engine, blocks,<br/>look-ahead test, gate"]
+    LEDGER[("ledger<br/>ideas, specs, trials,<br/>studies, costs")]
+    SCR -- MCP --> LMCP
+    RD -- MCP --> LMCP
     SW -- MCP --> DMCP
     SW -- MCP --> BMCP
     FR -- "A2A over HTTPS<br/>spec hash only" --> QL
     QL -- MCP --> BMCP
     BMCP --> LEDGER
+    ADM --> LEDGER
     FR --> LEDGER
-    QL --> REP
     LEDGER --> REP
+    REP -- "A2A over HTTPS<br/>run id only" --> SWR
     classDef agent fill:#4285F4,stroke:#1967D2,color:#fff
     classDef code fill:#34A853,stroke:#137333,color:#fff
     classDef data fill:#FBBC04,stroke:#E37400,color:#202124
     classDef human fill:#EA4335,stroke:#B31412,color:#fff
-    class SW,SK,QL agent
-    class SC,RG,FR,REP,BMCP,LEAD code
-    class DMCP,LEDGER data
-    class U human
+    class RL,SCR,RD,SW,SK,QL,SWR agent
+    class ADM,SC,RG,FR,REP,BMCP,CHK,RND code
+    class LMCP,DMCP,LEDGER data
+    class CRON human
 ```
 
 Ground rules, enforced in code:
@@ -60,9 +79,15 @@ Ground rules, enforced in code:
    ([config/gate.yaml](config/gate.yaml) was committed before the first real run).
 2. **The review loop edits specs, never results.** It finishes before any backtest runs.
 3. **A frozen spec cannot change.** The lab receives only its SHA-256 hash and reads the spec from the ledger.
-4. **Every trial counts.** Earlier studies of the same idea lower the Deflated Sharpe of later ones.
-5. **Every model call is priced and capped.** A plugin reserves the worst-case cost before each call and
-   blocks it if the budget would be exceeded.
+4. **Every trial counts, once.** Earlier studies of the same idea lower the Deflated Sharpe of later ones;
+   replays are not new trials.
+5. **No look-ahead.** Every trial's signals are re-computed with future returns scrambled at three points;
+   a trial whose past signals change is refused.
+6. **Every model call is priced and capped.** A plugin reserves the worst case before each call and blocks it
+   if the cap would be crossed.
+7. **Videos only say what the data say.** Every number in a script must come from the study; trial counts
+   are checked exactly; charts are drawn from the data, not from the script.
+8. **Services authenticate to each other** with a per-environment token; A2A traffic is HTTPS.
 
 ## First result (2026-11-29)
 

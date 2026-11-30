@@ -6,6 +6,7 @@ x-offline: &offline
   QRD_DATA_MODE: synthetic
   QRD_REPLAY_DIR: /app/recordings/scripted
   QRD_LITERATURE_MODE: cache
+  QRD_INTERNAL_TOKEN: offline-demo-token   # not a secret: the offline demo has nothing to protect
 
 services:
   data-mcp: {environment: *offline}

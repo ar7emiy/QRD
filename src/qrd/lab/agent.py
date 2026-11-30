@@ -13,6 +13,7 @@ from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnecti
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 
 from qrd.llm import router
+from qrd.servers.auth import client_headers
 from qrd.settings import Settings
 
 INSTRUCTION = """You are the Quant Lab. Requests contain a line `spec_hash: <64 hex characters>`.
@@ -44,6 +45,6 @@ def build(settings: Settings) -> LlmAgent:
         instruction=INSTRUCTION,
         before_agent_callback=_scope_by_spec,
         tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(
-            url=settings.backtest_mcp_url, timeout=30, sse_read_timeout=900),
+            url=settings.backtest_mcp_url, timeout=30, sse_read_timeout=900, headers=client_headers()),
             tool_filter=["run_study"])],
     )

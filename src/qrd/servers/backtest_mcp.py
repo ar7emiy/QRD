@@ -19,7 +19,7 @@ from qrd.hashing import digest
 from qrd.ledger import Ledger
 from qrd.quant import blocks, strategies, study
 from qrd.quant.gate import load_gate
-from qrd.servers.common import transport_security
+from qrd.servers.common import serve
 from qrd.settings import load
 
 server = MCPServer(name="qrd-backtest", instructions="Deterministic validation and backtests.")
@@ -80,8 +80,7 @@ def run_study(spec_hash: str) -> dict:
 
 
 def main() -> None:
-    server.run("streamable-http", host="0.0.0.0", port=int(os.environ.get("PORT", "8102")),
-               stateless_http=True, json_response=True, transport_security=transport_security())
+    serve(server, 8102)
 
 
 if __name__ == "__main__":

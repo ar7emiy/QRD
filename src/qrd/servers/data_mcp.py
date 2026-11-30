@@ -10,7 +10,7 @@ import os
 from mcp.server.mcpserver import MCPServer
 
 from qrd.data import datasets
-from qrd.servers.common import transport_security
+from qrd.servers.common import serve
 from qrd.settings import load
 
 server = MCPServer(name="qrd-data", instructions="Dataset catalog for the research desk.")
@@ -30,8 +30,7 @@ def describe_dataset(name: str) -> dict:
 
 
 def main() -> None:
-    server.run("streamable-http", host="0.0.0.0", port=int(os.environ.get("PORT", "8101")),
-               stateless_http=True, json_response=True, transport_security=transport_security())
+    serve(server, 8101)
 
 
 if __name__ == "__main__":

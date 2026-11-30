@@ -11,6 +11,8 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 import uvicorn
 
+from qrd.servers.auth import BearerAuth
+
 from qrd.ledger import Ledger
 from qrd.llm.guard import SpendGuard
 from qrd.settings import load
@@ -34,7 +36,7 @@ def main() -> None:
         host = urlparse(os.environ.get("QRD_STUDIO_PUBLIC_URL", "http://localhost:8202")).hostname
         paths = tls.ensure(Path(tls_dir), [host, "localhost"], name="studio")
         ssl = {"ssl_certfile": str(paths["cert"]), "ssl_keyfile": str(paths["key"])}
-    uvicorn.run(create_app(), host="0.0.0.0", port=int(os.environ.get("PORT", "8202")), **ssl)
+    uvicorn.run(BearerAuth(create_app()), host="0.0.0.0", port=int(os.environ.get("PORT", "8202")), **ssl)
 
 
 if __name__ == "__main__":

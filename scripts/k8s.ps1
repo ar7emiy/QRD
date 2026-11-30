@@ -38,7 +38,7 @@ switch ($Action) {
             # Only the API keys go in: settings such as the budget come from the ConfigMap, because
             # each environment has its own ledger and therefore its own cap.
             $keys = New-TemporaryFile
-            Get-Content .env | Where-Object { $_ -match '^[A-Z_]+_API_KEY=' } | Set-Content -Encoding ascii $keys
+            Get-Content .env | Where-Object { $_ -match '^([A-Z_]+_API_KEY|QRD_INTERNAL_TOKEN)=' } | Set-Content -Encoding ascii $keys
             kubectl @k create secret generic qrd-api-keys --from-env-file=$keys --dry-run=client -o yaml |
                 kubectl @k apply -f - | Out-Host
             Remove-Item $keys

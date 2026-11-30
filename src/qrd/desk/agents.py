@@ -82,7 +82,9 @@ def _protocol() -> str:
 
 
 def mcp(url: str, tools: list[str]) -> McpToolset:
-    return McpToolset(connection_params=StreamableHTTPConnectionParams(url=url, timeout=30, sse_read_timeout=300),
+    from qrd.servers.auth import client_headers
+    return McpToolset(connection_params=StreamableHTTPConnectionParams(url=url, timeout=30, sse_read_timeout=300,
+                                                                       headers=client_headers()),
                       tool_filter=tools)
 
 
@@ -279,13 +281,14 @@ def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
     loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
         build_spec_writer(settings), SpecCheck(name="spec_check", ledger=ledger), build_skeptic(),
         ReviewGate(name="review_gate", ledger=ledger)])
-    lab = RemoteA2aAgent(name="quant_lab", agent_card=settings.lab_card_url,
+    from qrd.servers.auth import a2a_client
+    lab = RemoteA2aAgent(name="quant_lab", agent_card=settings.lab_card_url, httpx_client=a2a_client(900),
                          description="Runs frozen specs through the deterministic backtest.",
                          context_builder=_lab_request, timeout=900,
                          before_agent_callback=_skip_unless("frozen", "Lab skipped: no frozen spec."))
     steps = [loop, Freezer(name="freezer", ledger=ledger), lab, Reporter(name="reporter", settings=settings, ledger=ledger)]
     if settings.studio_card_url:
-        studio = RemoteA2aAgent(name="studio", agent_card=settings.studio_card_url,
+        studio = RemoteA2aAgent(name="studio", agent_card=settings.studio_card_url, httpx_client=a2a_client(3600),
                                 description="Makes the short video and the explainer for a finished run.",
                                 context_builder=_studio_request, timeout=3600)
         steps.append(StudioCall(name="studio_call", ledger=ledger, sub_agents=[studio]))
