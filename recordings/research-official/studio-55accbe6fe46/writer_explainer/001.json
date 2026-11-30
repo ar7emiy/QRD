@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"narration\": \"Can normalizing daily returns by volatility improve a trend-following rule on US equities? We test this systematic idea using index returns.\",\n   \"on_screen\": \"EWMA Volatility-Normalized Trend-Following on US Equities\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"The thesis suggests dividing returns by trailing volatility prevents volatile regimes from dominating the trend signal, protecting capital in bear markets.\",\n   \"on_screen\": \"Volatility normalization aims to isolate persistent market drift\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"narration\": \"First, calculate market excess return r excess over the risk-free rate. Then divide by sigma, the 33-day trailing standard deviation of excess returns lagged by one day.\",\n   \"on_screen\": \"Normalized Daily Excess Return\",\n   \"latex\": \"z_t = \\\\frac{r_{excess, t}}{\\\\sigma_{t-1}}\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"narration\": \"The primary signal subtracts the 20-day average of normalized returns from the 250-day average. When positive, it invests 100 percent in equity; otherwise, it holds cash.\",\n   \"on_screen\": \"Trend Signal Calculation\",\n   \"latex\": \"S_t = \\\\text{MA}_{250}(z) - \\\\text{MA}_{20}(z)\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"Signals are formed at day t minus 1 and executed at day t close, accounting for a 5 basis point trading cost. Four total parameter trials were charged.\",\n   \"on_screen\": \"Execution includes 1-day lag and 5 basis points cost\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"narration\": \"Here is the growth of 1 dollar from 1990 through 2025. In the 9-year holdout starting December 2016, the strategy achieved a Sharpe ratio of 0.14.\",\n   \"on_screen\": \"Strategy Sharpe reached 0.14 in the holdout period\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"narration\": \"The strategy held equity about 45 percent of the time, resulting in an annual turnover of 25.93. But did market timing beat a passive mix?\",\n   \"on_screen\": \"Average market exposure was 0.45 over time\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"narration\": \"Three gates failed. Deflated Sharpe ratio is 0.786 against the 0.95 threshold. Four-factor alpha t-statistic is minus 1.17. Holdout performance also lagged the exposure-matched benchmark.\",\n   \"on_screen\": \"Statistical checks fail across three primary criteria\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"narration\": \"We reject the strategy. Under backtest conditions, volatility-normalized EWMA trend filtering failed to deliver significant risk-adjusted outperformance.\",\n   \"on_screen\": \"Verdict: Reject\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3vtRAcbJWa6QOy3RRCgH3TbkY4zC8tWLjKw1uhlutMJXGl1wZI__qab9sxLCjYEeOWY_Z5b4OWg1NpnPwScSiglOuvqHd0owLJ6rJ1-8NcRxhcwNVM8sigiFV6L1Ti_EJ_V2-PC5A1_pKVlB0s43UBAHY-aoXOUf80a0CnVjDyIEBAaDx8jRZXKnaxn3I_-F84PbWtWnMuw"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 770,
+  "prompt_token_count": 4239,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4239
+   }
+  ],
+  "total_token_count": 5009
+ }
+}

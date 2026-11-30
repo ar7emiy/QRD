@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2611.15657\",\n  \"idea_id\": \"kernel-seasonality-equity\",\n  \"testable\": true,\n  \"score\": 0.85,\n  \"reason\": \"The paper provides a fully specified non-parametric Nadaraya-Watson kernel regression model predicting forward returns from calendar day features (day of week, month, quarter, half-year, year) using daily price returns, 40-day volatility scaling, expanding walk-forward annual re-estimation, and next-close execution.\",\n  \"brief_markdown\": \"# Brief: kernel seasonality on US equity market\n\n**Origin:** replication of a published result, adapted to an unlevered cash account.\n\n**Source:** Andrew Butler, Adam Butler, and Maciej Zawadzki, \\\"Global Seasonality Factor Investing\\\", arXiv:2611.15657, 2026.\n\n**Claim to test:** Calendar periodicity (e.g., day-of-year, day-of-month, day-of-quarter) predictably patterns risk-adjusted equity returns due to institutional cash flows, end-of-period rebalancing, and seasonal risk preferences. A non-parametric Nadaraya–Watson kernel regression conditioned on calendar day integers provides out-of-sample directional signals that generate alpha.\n\n**Our constraints:**\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\n- No leverage, no shorting: weight between 0 and 1. The paper tests long/short volatility-targeted futures across 50 global markets. When applied to US equities unlevered, short signals map to cash (weight 0) and positive signals map to equity (weight 1), testing whether seasonality timing beats buy-and-hold without leverage or short alpha.\n- Decisions at a close, trades no earlier than the next close (latency = 2 days as specified in the paper: signal generated at close t-1, executed at close t); trading costs included.\n- A small, predeclared set of lookbacks/periodicities, with the primary fixed before testing.\n- Historical window from 1990 to the end of 2025; the prospective (paper-forward) period starts after today.\n\n**Paper's exact model specification:**\n- Features $X$: integer day index within the calendar period.\n  - Day-of-year: integer day 0 to 365.\n  - Day-of-month: integer day 0 to 30.\n  - Day-of-half-year: integer day 0 to 182.\n  - Day-of-quarter: integer day 0 to 91.\n- Target $y(t)$: forward volatility-adjusted return over forecast horizon $m$, with latency $l=2$:\n  $$y(t) = \\frac{1}{\\sqrt{m}} \\sum_{i=0}^{m-1} \\frac{r(t+i+2)}{\\hat{\\sigma}(t+i)}$$\n  where $\\hat{\\sigma}(t)$ is a 40-day exponential moving average of daily return standard deviation.\n- Target standardization: demeaned by training sample mean drift $\\mu$, yielding $s(t) = y(t) - \\mu$.\n- Prediction model: Nadaraya-Watson kernel regression with Gaussian kernel $\\kappa(u) = \\frac{1}{\\sqrt{2\\pi}} e^{-0.5 u^2}$ and fixed bandwidth $b = 0.50$ (on standardized distance or integer day distance as detailed).\n- Estimation: expanding walk-forward window re-estimated annually, requiring at least 10 years of initial training data, with an embargo of $m+1$ days.\n- Signal smoothing: raw forecast is smoothed with an $m$-day moving average.\n- Long/cash implementation: weight $w_t = 1$ if smoothed seasonality prediction $\\hat{s}_t > 0$, else $w_t = 0$.\n\n**Testing variants:**\n- Trial 1 (Primary): Day-of-year feature with forecast horizon $m = 21$ trading days (approximately 1 month), re-estimated annually.\n- Trial 2: Day-of-year feature with forecast horizon $m = 63$ trading days (quarterly horizon), re-estimated annually.\n- Trial 3: Day-of-half-year feature with forecast horizon $m = 21$ trading days, re-estimated annually.\n- Trial 4: Day-of-month feature with forecast horizon $m = 5$ trading days (weekly horizon), re-estimated annually.\n\n**What would count against it:** no factor-adjusted alpha over market buy-and-hold, underperforming a constant exposure benchmark with equivalent average beta, or returns failing to overcome transaction costs after next-close execution.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3sstNW3psk8t2P2TqdRHUO2VG9OFqMGnTDaZAIb_1tF_A3xHQuJgt-NhMm8QTKlCxgFaBmyPPfwxRkvufy9I1ON2OxPoqwyWGGrV_EOtC6RqAGqvDYz4AG8jsyCAl7ijS1Jp0lzYu88p5h1HUHJC937ifbQssvJaiB0vxBHMK-ZPjUXe3I1LSjy2JtFP9gRVJTCR6yGdITT"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 1072,
+  "prompt_token_count": 15734,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15734
+   }
+  ],
+  "total_token_count": 16806
+ }
+}

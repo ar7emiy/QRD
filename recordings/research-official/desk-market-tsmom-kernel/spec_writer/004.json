@@ -1,0 +1,31 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"idea_id\": \"market-tsmom-kernel\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"Idiosyncratic Nonlinear Time Series Momentum on the US Equity Market\",\n  \"economic_mechanism\": \"Time series momentum generates positive returns from slow information diffusion and behavioral anchoring, but extreme momentum can induce overextension and subsequent mean-reversion. A nonlinear response function or volatility-standardized momentum timing can condition equity exposure to harvest positive drift while mitigating crash risk or overextended reversals, scaling down exposure during excessive volatility or negative trailing returns.\",\n  \"falsification\": [\n    \"Fails to generate positive risk-adjusted alpha against the passive buy-and-hold US equity market index after transaction costs.\",\n    \"Underperforms a standard linear time series momentum strategy (e.g. 12-month trailing return sign) on Sharpe ratio and Deflated Sharpe Ratio.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2611.15646\"\n  ],\n  \"publication_date\": \"2026-11-11\",\n  \"universe\": [\n    \"US Equities (CRSP Value-Weighted Market Index)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"decimal daily returns\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"Compute volatility-standardized trailing momentum over lookback window n (252 days primary, 21 days, 126 days). When normalized trailing return is positive, generate an active equity exposure signal; otherwise allocate to cash.\",\n  \"entry_rule\": \"Enter long US equity exposure when trailing momentum signal is positive (weight > 0) calculated at market close t.\",\n  \"exit_rule\": \"Exit equity to risk-free cash (weight = 0) when trailing momentum turns zero or negative.\",\n  \"sizing_rule\": \"Set equity weight to min(1.0, max(0.0, signal)), scaling exposure between 0.0 (cash) and 1.0 (fully invested). Uninvested capital earns the T-bill rate.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"time_series_momentum\"\n  ],\n  \"primary_metric\": \"Sharpe ratio\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio (DSR) below 0.95\",\n    \"Holdout return does not beat exposure-matched buy-and-hold benchmark\",\n    \"Alpha t-statistic below 2.0 against market factor\"\n  ],\n  \"max_trials\": 4,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"time_series_momentum\",\n    \"trials\": {\n      \"lookback_252d\": {\n        \"lookback_days\": 252\n      },\n      \"lookback_21d\": {\n        \"lookback_days\": 21\n      },\n      \"lookback_126d\": {\n        \"lookback_days\": 126\n      }\n    },\n    \"primary\": \"lookback_252d\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3tNSvOitgVlwEZS3k6b0yGEguX8pPPOw99GhyMMudxhtKiGtXAQMzDJJR8M7rIoVGZGPtXXwpRY6PkKJzmcuUdAy8G3SoyZeCYK7UpjyDom8aNYbZA8mKMY1R0pbAF9TAgaIxUhfwei822yR3yjaXbyW1aOUIqHfX024XdbamlGO_Wg20N5KXiLVscVeInugOp2JKBp4Op1"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4788
+   }
+  ],
+  "cached_content_token_count": 4788,
+  "candidates_token_count": 986,
+  "prompt_token_count": 7922,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 7922
+   }
+  ],
+  "total_token_count": 8908
+ }
+}

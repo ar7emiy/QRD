@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/9345CA7egxk3Wnje4rrArR9XS4M</id>
+  <title>arXiv Query: search_query=&amp;id_list=2510.23150&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T12:54:22Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2510.23150" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2510.23150v2</id>
+    <title>Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy</title>
+    <updated>2025-10-28T07:11:26Z</updated>
+    <link href="https://arxiv.org/abs/2510.23150v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.23150v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent work has emphasized the diversification benefits of combining trend signals across multiple horizons, with the medium-term window-typically six months to one year-long viewed as the "sweet spot" of trend-following. This paper revisits this conventional view by reallocating exposure dynamically across horizons using a Bayesian optimization framework designed to learn the optimal weights assigned to each trend horizon at the asset level. The common practice of equal weighting implicitly assumes that all assets benefit equally from all horizons; we show that this assumption is both theoretically and empirically suboptimal. We first optimize the horizon-level weights at the asset level to maximize the informativeness of trend signals before applying Bayesian graphical models-with sparsity and turnover control-to allocate dynamically across assets. The key finding is that the medium-term band contributes little incremental performance or diversification once short- and long-term components are included. Removing the 125-day layer improves Sharpe ratios and drawdown efficiency while maintaining benchmark correlation. We then rationalize this outcome through a minimum-variance formulation, showing that the medium-term horizon largely overlaps with its neighboring horizons. The resulting "barbell" structure-combining short- and long-term trends-captures most of the performance while reducing model complexity. This result challenges the common belief that more horizons always improve diversification and suggests that some forms of time-scale diversification may conceal unnecessary redundancy in trend premia.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-27T09:26:24Z</published>
+    <arxiv:comment>42 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Alban Etienne</name>
+    </author>
+    <author>
+      <name>Jean-Jacques Ohana</name>
+    </author>
+    <author>
+      <name>Eric Benhamou</name>
+    </author>
+    <author>
+      <name>Béatrice Guez</name>
+    </author>
+    <author>
+      <name>Ethan Setrouk</name>
+    </author>
+    <author>
+      <name>Thomas Jacquot</name>
+    </author>
+  </entry>
+</feed>

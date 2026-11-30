@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-30T04:12:32Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2510.23150" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2510.23150</identifier>
+        <datestamp>2025-10-29</datestamp>
+            <setSpec>q-fin:q-fin:PR</setSpec>
+            <setSpec>q-fin:q-fin:PM</setSpec>
+            <setSpec>q-fin:q-fin:RM</setSpec>
+            <setSpec>q-fin:q-fin:TR</setSpec>
+            <setSpec>stat:stat:ML</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2510.23150</id>
+        <created>2025-10-28</created>
+            <updated>2025-10-29</updated>
+        <authors>
+                <author>
+                    <keyname>Etienne</keyname>
+                        <forenames>Alban</forenames>
+                </author>
+                <author>
+                    <keyname>Ohana</keyname>
+                        <forenames>Jean-Jacques</forenames>
+                </author>
+                <author>
+                    <keyname>Benhamou</keyname>
+                        <forenames>Eric</forenames>
+                </author>
+                <author>
+                    <keyname>Guez</keyname>
+                        <forenames>Béatrice</forenames>
+                </author>
+                <author>
+                    <keyname>Setrouk</keyname>
+                        <forenames>Ethan</forenames>
+                </author>
+                <author>
+                    <keyname>Jacquot</keyname>
+                        <forenames>Thomas</forenames>
+                </author>
+        </authors>
+        <title>Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy</title>
+            <categories>q-fin.PR q-fin.PM q-fin.RM q-fin.TR stat.ML</categories>
+            <comments>42 pages, 5 figures</comments>
+            <license>http://creativecommons.org/licenses/by/4.0/</license>
+            <abstract>Recent work has emphasized the diversification benefits of combining trend signals across multiple horizons, with the medium-term window-typically six months to one year-long viewed as the &#34;sweet spot&#34; of trend-following. This paper revisits this conventional view by reallocating exposure dynamically across horizons using a Bayesian optimization framework designed to learn the optimal weights assigned to each trend horizon at the asset level. The common practice of equal weighting implicitly assumes that all assets benefit equally from all horizons; we show that this assumption is both theoretically and empirically suboptimal. We first optimize the horizon-level weights at the asset level to maximize the informativeness of trend signals before applying Bayesian graphical models-with sparsity and turnover control-to allocate dynamically across assets. The key finding is that the medium-term band contributes little incremental performance or diversification once short- and long-term components are included. Removing the 125-day layer improves Sharpe ratios and drawdown efficiency while maintaining benchmark correlation. We then rationalize this outcome through a minimum-variance formulation, showing that the medium-term horizon largely overlaps with its neighboring horizons. The resulting &#34;barbell&#34; structure-combining short- and long-term trends-captures most of the performance while reducing model complexity. This result challenges the common belief that more horizons always improve diversification and suggests that some forms of time-scale diversification may conceal unnecessary redundancy in trend premia.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-29T15:15:24Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2606.20145" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2606.20145</identifier>
+        <datestamp>2026-11-26</datestamp>
+            <setSpec>q-fin:q-fin:ST</setSpec>
+            <setSpec>physics:cond-mat:stat-mech</setSpec>
+            <setSpec>physics:physics:data-an</setSpec>
+            <setSpec>q-fin:q-fin:MF</setSpec>
+            <setSpec>q-fin:q-fin:RM</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2606.20145</id>
+        <created>2026-11-25</created>
+            <updated>2026-11-26</updated>
+        <authors>
+                <author>
+                    <keyname>Safari</keyname>
+                        <forenames>Sara A.</forenames>
+                </author>
+                <author>
+                    <keyname>Schmidhuber</keyname>
+                        <forenames>Christoph</forenames>
+                </author>
+        </authors>
+        <title>Volatility Forecasts with Market Trends</title>
+            <categories>q-fin.ST cond-mat.stat-mech physics.data-an q-fin.MF q-fin.RM</categories>
+            <comments>Significantly revised version with focus exclusively on volatility forecasting. The empirical analysis has been extended to GARCH- and other models. The key finding about the predictive power of trends remains unchanged. Previous sections on correlations, skewness, and kurtosis have been removed. 32 pages, 5 figures</comments>
+            <license>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</license>
+            <abstract>We show how volatility forecasts for financial markets can be refined by accounting for the current trends in these markets. Empirically, volatilities tend to increase day after day in times of strong up- or down-trends. This effect is particularly pronounced during down-trends. We find that it can accurately be modeled by including quadratic polynomials of the current trend strength as explanatory factors. Such factors can improve the predictive power of a wide range of volatility models, ranging from linear EWMA-based models over GARCH models and range-based models to stochastic volatility models. Our results are based on a robust statistical analysis of three decades of daily futures prices across equity-, bond-, FX- and commodity markets.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

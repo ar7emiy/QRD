@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_3673273702719450250",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"adaptive-vol-feedback-control\",\n  \"version\": 1,\n  \"origin\": \"replication\",\n  \"title\": \"Single-Asset Adaptive Volatility Control via Closed-Loop Feedback on US Equities\",\n  \"economic_mechanism\": \"Conventional volatility targeting scales exposure inversely with trailing realized volatility in an open loop, which systematically under- or over-targets risk during sustained regime shifts or sudden volatility transitions due to estimator lag. Adding a proportional closed-loop feedback controller that penalizes logarithmic realized volatility tracking error adjusts the target allocation dynamically. By reducing tracking error and trimming exposure more aggressively when recent strategy volatility exceeds target (and vice versa within cash bounds), the strategy mitigates tail risk and improves risk-adjusted returns without requiring leverage.\",\n  \"falsification\": [\n    \"No factor-adjusted alpha against the Fama-French 3-factor plus Momentum model after trading costs.\",\n    \"Higher or indistinguishable volatility tracking error relative to the target volatility compared to the open-loop inverse-volatility benchmark (Trial 3).\",\n    \"Failure to achieve a higher Sharpe ratio or Kalmar ratio than the open-loop benchmark (Trial 3) or a constant-exposure buy-and-hold portfolio over the full 1990-2025 period.\",\n    \"Deterioration of risk-adjusted performance or tracking error in the holdout period.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2603.01298\"\n  ],\n  \"publication_date\": \"2026-03-01\",\n  \"universe\": [\n    \"US broad equity market (CRSP value-weighted) versus US 1-month Treasury bills\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"mkt\",\n      \"units\": \"decimal daily total return\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing. Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    },\n    {\n      \"name\": \"rf_daily\",\n      \"units\": \"decimal daily return\",\n      \"availability_rule\": \"Each day's rf value is the 1-month Treasury bill daily return from the Kenneth French data library, published monthly.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"Track asset volatility using standard deviation over trailing window h=126 trading days, annualized. Instantaneous tracking error compares estimated volatility to the target sigma_tar = 15% annualized. The closed-loop feedback controller scales exposure via gain g and smoothing parameter theta, clipped within [-1.0, 1.0].\",\n  \"entry_rule\": \"Allocate capital to equity according to weight w_k = min(exp(kappa_k) * sigma_tar / sigma_k, 1.0) with decisions computed at close t and executed at close t+1.\",\n  \"exit_rule\": \"Rebalance daily to target weight w_k; remaining capital (1 - w_k) earns the risk-free rate. No shorting or leverage permitted.\",\n  \"sizing_rule\": \"w_k = min(exp(kappa_k) * sigma_tar / sigma_k, 1.0), with max_weight clamped at 1.0. For open-loop benchmark, kappa_k = 0 identically.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"open_loop_inverse_vol\"\n  ],\n  \"primary_metric\": \"Sharpe ratio\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio (DSR) < 0.95 against the family of trials.\",\n    \"Fama-French 3-factor + Momentum alpha t-statistic < 2.0.\",\n    \"Realized volatility tracking error not improved over the open-loop Moreira-Muir benchmark (Trial 3).\",\n    \"Holdout Sharpe ratio does not beat exposure-matched buy-and-hold benchmark.\"\n  ],\n  \"max_trials\": 3,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"volatility_managed\",\n    \"trials\": {\n      \"trial_1_primary\": {\n        \"lookback_days\": 126,\n        \"min_history_days\": 504\n      },\n      \"trial_2_fast\": {\n        \"lookback_days\": 63,\n        \"min_history_days\": 504\n      },\n      \"trial_3_slow\": {\n        \"lookback_days\": 252,\n        \"min_history_days\": 504\n      }\n    },\n    \"primary\": \"trial_1_primary\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3sP6JM2KwmcM4Sl8YBX89MWhxVdRQtPZPCEPciUxCBiegFVMs2qr_4TMVM_7QjApxLMZehYoyfH0m3XV5eKjFZF7eG8J0MNDYHOyE52FvGLz5pj0UjUIyhJvs0uIeUIiTW_6dco1fqwhV-VrShrUUh60YmS8S4HV7LIU4upGFO3PJ2qyk8OQYz_2LkrEmc_tVoFzXAbKymU"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4920
+   }
+  ],
+  "cached_content_token_count": 4920,
+  "candidates_token_count": 1388,
+  "prompt_token_count": 8343,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 8343
+   }
+  ],
+  "total_token_count": 9731
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_676049119485403464",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"equity premium\" AND (abs:\"timing\" OR abs:\"predictability\" OR abs:\"forecast\")"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3sTdzTj2DxXjm2mRntF4SRZUUHWtREizyxdIkxticSzpwhnQULHc2HxX9cHc1JGuFyVkX_Cnw1253enwSr3LvsY6g5xw1382NYa5FttxrpR2erQ69e-jkRD0iYZsq-jyNFREPFhhp-2NNT-aYA42R4Upj6M1O62HzYBL0-30_oh3e4RjW9RK4901HRBC--Ccxr8GXFnhHc-"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 13238
+   }
+  ],
+  "cached_content_token_count": 13238,
+  "candidates_token_count": 52,
+  "prompt_token_count": 15776,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15776
+   }
+  ],
+  "total_token_count": 15828
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_11893697759286251087",
+     "args": {
+      "query": "abs:\"equity risk premium\" OR abs:\"stock return predictability\"",
+      "since": "2022-01-01"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3uxxStbBeeMR3YCWNGDx2wJXRUI3WBbyjl5kdlofzi2BOolXprHf0-HfXJ9STMo8hG8Seto3dpygd-QAk4YgY0s4tkM1wE5Vegj1AiuSk2zBNse1Co5RKPeifgL4KKupsjm939mzoAx8Xaj9zmJRyDez0DRnKGwjLyPFGhd1kKqlzD34-1jH9o5Jsak2zbp8KFW6X69kcjI"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 23344
+   }
+  ],
+  "cached_content_token_count": 23344,
+  "candidates_token_count": 43,
+  "prompt_token_count": 26303,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 26303
+   }
+  ],
+  "total_token_count": 26346
+ }
+}

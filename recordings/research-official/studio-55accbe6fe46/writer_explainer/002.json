@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"narration\": \"Can normalizing equity returns by trailing volatility improve classic moving-average trend following? Let us examine the backtest.\",\n   \"on_screen\": \"EWMA Volatility-Normalized Trend-Following on US Equities\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"The paper tests whether scaling excess returns by realized volatility damps clustering and improves switching between equities and cash.\",\n   \"on_screen\": \"Scaling returns by volatility aims to stabilize trend signals\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_t = \\\\frac{r_{\\\\mathrm{excess}, t}}{\\\\sigma_{t-1}}\",\n   \"narration\": \"First, excess market return over cash is divided by its trailing 33-day standard deviation, lagged by 1 day.\",\n   \"on_screen\": \"Volatility-Normalized Excess Return\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"S_t = \\\\mathrm{SMA}_{250}(z_t) - \\\\mathrm{SMA}_{20}(z_t)\",\n   \"narration\": \"The primary signal subtracts a 20-day average of normalized returns from a 250-day average. When positive, allocate to equities. Otherwise, hold cash.\",\n   \"on_screen\": \"Trend Signal Construction\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"The backtest covers 1990 through 2025 using CRSP daily index returns, with 5.0 basis points of transaction cost and a 1-day execution lag.\",\n   \"on_screen\": \"Daily rebalancing from 1990 to 2025 with 5.0 bps cost\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"narration\": \"Here is growth of 1 dollar across 1990 through 2025. In the 9.0-year holdout starting late 2016, the strategy achieved a Sharpe ratio of 0.14, trailing buy-and-hold at 0.7.\",\n   \"on_screen\": \"Strategy lags buy and hold in the holdout period\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"narration\": \"Average equity exposure was 0.45, with annual turnover of 25.93. The strategy spent long stretches in cash during bull markets.\",\n   \"on_screen\": \"Average market weight of 0.45\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"narration\": \"Evaluating the gates: holdout Sharpe was 0.139, but the holdout difference versus an exposure-matched benchmark was -0.556. Annualized alpha t-statistic was -1.17, and deflated Sharpe was 0.786 across 4 trials.\",\n   \"on_screen\": \"Three falsification gates failed\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"narration\": \"The strategy is rejected. Lower exposure failed to deliver positive alpha or beat a static portfolio of equal market weight.\",\n   \"on_screen\": \"Verdict: Reject\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3vZZgsc_gdVnznUuSFBYi05ZVksYIH0-K6fat1gcxspgVNpdmFH2GBtzZCnU8tZYRti0zXBkSuNAALL-XAhiGCeWUqAAn-sy7b4ud2tzNzgVMezeFQRokGT66QijULUlBsZf_tT2DllHG2wF6oiZ1xSDezTiWIAcQU5xs9NBdOsNCrfsUsfCypeZTlvC_q3kWzR5cIQnKVx"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 785,
+  "prompt_token_count": 4278,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4278
+   }
+  ],
+  "total_token_count": 5063
+ }
+}

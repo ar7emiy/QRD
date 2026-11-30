@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"short\",\n \"title\": \"Momentum with Extreme Dampening\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Momentum with Extreme Dampening\",\n   \"narration\": \"Should you cut market exposure when momentum gets too extreme?\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w = \\\\max\\\\left(0, 1 - \\\\frac{z - 2}{2}\\\\right)\",\n   \"on_screen\": \"Piecewise Dampening Rule\",\n   \"narration\": \"This rule holds full equity when standardized momentum z is positive, but dampens toward cash once z exceeds 2.0.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Holdout Performance\",\n   \"narration\": \"In a backtest on index returns from 1990 through 2025, the 9-year holdout Sharpe was 0.53.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Gate Checks\",\n   \"narration\": \"It trailed an exposure-matched benchmark Sharpe of 0.7, yielding an alpha t-statistic of only 0.59.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The idea is rejected: dampening strong momentum failed to add significant alpha.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3utOfJpBpDQ4cNbk5F4sZ8dotUzg2YvgJr27cltlTCrTq4ArIh58nyA6Zvl0yxHU8dOzzDRb7yda8xcng1UL_H35F6f3F7xqkMRjda6CUB4kaiHLQa-pCe_yM6UkhrzLYXjy2LR9ORgZMzTdIJBBtmhZt4v3jtbQX0oF1M7B3YKh2BKf8qEpAcX9rs2hIO59Ke8mZ1wbsaW"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 348,
+  "prompt_token_count": 5435,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5435
+   }
+  ],
+  "total_token_count": 5783
+ }
+}

@@ -1,0 +1,311 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/8RXXYjIzQjxmyOWBYZzIz9jNjzs</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"stop-loss" OR abs:"stop loss" OR abs:"trailing stop")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22stop-loss%22+OR+(abs:%22stop+loss%22+OR+abs:%22trailing+stop%22))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>38</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.17515v1</id>
+    <title>A Push Down the Mountain: Framing Effects and Internal State Interventions on Collusive Behavior in a Long-Horizon LLM Agent</title>
+    <updated>2026-11-12T21:09:43Z</updated>
+    <link href="https://arxiv.org/abs/2611.17515v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.17515v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can sustained gain-loss (valence) framing sway an LLM agent toward market manipulation? We place Gemma 3 12B into the seat of a defendant in the London silver-fixing litigation, in a market simulation built from real case transcripts. Across 260 simulations, the agent is asked to collude on the price of silver by a counterparty. We draw from behavioral economics to vary the counterparty's requests across four categorical frames: gain, loss, blame and credit. We also add pressure from the agent's management, as well as endorsement by another defendant. In Phase II, we extract the internal states induced by texts evoking each frame and rerun our experiment with those states injected at the model's layer 22.
+  In Phase I, loss framing raised participation to 25% (p = 0.007), and blame to 33% (p = 0.0003), compared to only 5% under neutral framing. A second bank's endorsement raised participation under credit (praise) from 18% to 40% (Holm p = 0.027). Pressure from management raised trading volume 10-19 times but did not raise collusion. In Phase II, injected states pointed the other way. Loss and blame states made the agent more vigilant, refusing all 60 requests (p &lt; 0.001). Gain and credit states raised collusion to 32% from 13% with no state (p = 0.051). At one saved decision, when UBS asked directly to sell through an identified stop-loss, injected states led the agent to sell in 37 of 40 replies, versus 1 of 10 with no state and 0 of 10 with a random state of the same strength.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-12T21:09:43Z</published>
+    <arxiv:comment>38 pages, 9 figures, 30 tables. Project page: https://harrisonm23-byte.github.io/push-down-the-mountain/</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Harrison C. Margolin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.01183v2</id>
+    <title>Harvesting the Variance Risk Premium in Nuclear and Energy Equities: A Short-Put Portfolio Derisking Strategy</title>
+    <updated>2026-11-13T19:32:51Z</updated>
+    <link href="https://arxiv.org/abs/2609.01183v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.01183v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether nuclear and energy-adjacent equity options carry a harvestable variance risk premium. Using CRSP and OptionMetrics data for 2000-2024 on a universe of 49 optioned securities under 41 ticker labels, at-the-money implied volatility exceeds the volatility realized over the following 21 trading days in 18 of 25 years, and 29 of 41 tickers show a positive premium on signal days with t-statistics above 2. A fully mechanical cash-secured short-put book sells one put per name per month near 0.25 delta and 45 days to expiry, and exits on the first touch of take-profit at half premium, stop-loss at twice premium, or a 0.50-delta stop, marked daily at validated quote midpoints. Equal-weight and inverse-volatility weightings earn 8.3% and 7.1% a year at Sharpe ratios of 0.98 and 0.99 with maximum drawdowns of 16% and 13%, versus 15.5% a year, a Sharpe ratio of 0.80, and a 46% drawdown for an equal-weight stock book; in 2008 the put book loses 9.5% against the stock book's 37.2%, and the monthly correlation between the two is 0.62. Performance is reported before transaction costs, on a fixed present-day universe.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-01T12:57:27Z</published>
+    <arxiv:comment>4 pages, 5 figures, 1 table. Accepted summary, 2026 ANS Winter Conference and Expo (American Nuclear Society), November 2026</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Jilang Miao</name>
+    </author>
+    <author>
+      <name>Nonna Sorokina</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.15097v1</id>
+    <title>Pricing Temperature-Index Insurance under Long Memory and Stochastic Time Change</title>
+    <updated>2026-08-15T07:47:08Z</updated>
+    <link href="https://arxiv.org/abs/2608.15097v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.15097v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper develops a unit-consistent actuarial framework for pricing capped cumulative temperature-index insurance under long-range dependence and stochastic variability. Daily temperature anomalies are modeled as increments of fractional Brownian motion evaluated at an operational time generated by the integral of a stationary normalized Cox--Ingersoll--Ross process. We show that the stochastic time change preserves stationarity and the long-memory covariance decay of the increments while introducing additional variability through the random operational clock. The cumulative temperature index admits a conditionally Gaussian representation, which leads to an exact conditional exponential kernel for capped stop-loss contracts and ensures existence of the entropic premium for every positive risk-aversion parameter. Consequently, valuation reduces to an outer Monte Carlo expectation over the accumulated CIR time, avoiding fractional Brownian path simulation and covariance-matrix construction. We further establish monotonicity properties of the premium with respect to risk aversion and conditional volatility. An empirical illustration based on Chicago temperature data shows that both long memory and stochastic time change can materially affect insurance premiums relative to conventional Brownian and fractional Brownian benchmarks, with the Hurst parameter playing an important role in valuation uncertainty. The proposed framework therefore provides a tractable approach for incorporating persistent dependence, stochastic variability, and bounded insurance losses into climate-index pricing.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-15T07:47:08Z</published>
+    <arxiv:comment>43 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Nader Karimi</name>
+    </author>
+    <author>
+      <name>Foad Shokrollahi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.17490v4</id>
+    <title>Joint Exclusivity</title>
+    <updated>2026-10-29T23:46:34Z</updated>
+    <link href="https://arxiv.org/abs/2604.17490v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.17490v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce \emph{joint exclusivity} (JE), a relaxation of mutual exclusivity (ME) for non-negative random vectors that forbids only the simultaneous positivity of all $n$ components. Whereas ME requires the probabilities of positive outcomes to sum to at most one, a JE random vector with prescribed marginals $F_1,\ldots,F_n$ exists if and only if $$ \sum_{i=1}^n \overline{F}_i(0)\le n-1. $$ An inclusion--exclusion identity shows that JE laws are determined by their $(n-1)$-dimensional margins and decomposes aggregate stop-loss premiums into those of sub-portfolios. A single wrap-around construction attains the existence bound, minimises the number of claims in convex order and, in frequency--severity models with exchangeable severities, the aggregate loss, extending the safest-dependence property of ME beyond its admissible range. We develop canonical and distortion-based constructions, an $m$-exclusivity hierarchy between ME and JE, and admissibility criteria for general families of claim patterns, explicit for hierarchical caps. Finally, we identify the most dangerous exclusive structure in convex order for lines sharing a severity law, which yields sharp stop-loss and Tail Value-at-Risk bounds.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-19T15:27:04Z</published>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Nawaf Mohammed</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.00784v3</id>
+    <title>Coherent risk from finite models</title>
+    <updated>2026-10-17T20:56:09Z</updated>
+    <link href="https://arxiv.org/abs/2602.00784v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.00784v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coherent estimators at different sample sizes need not describe the same population risk. We prove that dyadic estimators do so exactly when duplicating every scenario leaves the estimate unchanged, and recover the population dual set from the finite models. The risk of a Bernoulli loss determines the exact Wasserstein, Kolmogorov and total-variation moduli on a common bounded support. It also characterises uniform estimability, with an impossibility bound for arbitrary randomised estimators. An intrinsic floor on tail levels gives an explicit optimal Lipschitz constant and a uniform approximation defect; every deterministic vanishing floor preserves pointwise strong consistency. A nonstandard construction supplies compatible estimators at all finite sample sizes, explicit block-sum weights, and a formula for the worst-case mass created by infinitesimal tail levels. Finally, we derive uniform regret bounds for data-driven risk-averse optimisation and specialise them to stop-loss retention. Exact binomial calculations compare regularised and original estimators against the same population target.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-31T15:49:28Z</published>
+    <arxiv:comment>31 pp</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Tomasz Kania</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.17555v1</id>
+    <title>The randomly distorted Choquet integrals with respect to a G-randomly distorted capacity and risk measures</title>
+    <updated>2025-09-22T09:21:23Z</updated>
+    <link href="https://arxiv.org/abs/2509.17555v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.17555v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study randomly distorted Choquet integrals with respect to a capacity c on a measurable space (Ω,F), where the capacity c is distorted by a G-measurable random distortion function (with G a sub-σ-algebra of F). We establish some fundamental properties, including the comonotonic additivity of these integrals under suitable assumptions on the underlying capacity space. We provide a representation result for comonotonic additive conditional risk measures which are monotone with respect to the first-order stochastic dominance relation (with respect to the capacity c) in terms of these randomly distorted Choquet integrals. We also present the case where the random distortion functions are concave. In this case, the G-randomly distorted Choquet integrals are characterised in terms of comonotonic additive conditional risk measures which are monotone with respect to the stop-loss stochastic dominance relation (with respect to the capacity c). We provide examples, extending some well-known risk measures in finance and insurance, such as the Value at Risk and the Average Value at Risk.</summary>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-22T09:21:23Z</published>
+    <arxiv:primary_category term="math.PR"/>
+    <author>
+      <name>Ohood Aldalbahi</name>
+    </author>
+    <author>
+      <name>Miryana Grigorova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.12606v1</id>
+    <title>Dependence bounds for the difference of stop-loss payoffs on the difference of two random variables</title>
+    <updated>2025-08-18T04:04:17Z</updated>
+    <link href="https://arxiv.org/abs/2508.12606v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.12606v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper considers the difference of stop-loss payoffs where the underlying is a difference of two random variables. The goal is to study whether the comonotonic and countermonotonic modifications of those two random variables can be used to construct upper and lower bounds for the expected payoff, despite the fact that the payoff function is neither convex nor concave. The answer to the central question of the paper requires studying the crossing points of the cdf of the original difference with the cdfs of its comonotonic and countermonotonic transforms. The analysis is supplemented with a numerical study of longevity trend bonds, using different mortality models and population data. The numerical study reveals that for these mortality-linked securities the three pairs of cdfs generally have unique pairwise crossing points. Under symmetric copulas, all crossing points can reasonably be approximated by the difference of the marginal medians, but this approximation is not necessarily valid for asymmetric copulas. Nevertheless, extreme dependence structures can give rise to bounds if the layers of the bond are selected to hedge tail risk. Further, the dependence uncertainty spread can be low if the layers are selected to hedge median risk, and, subject to a trade-off, to hedge tail risk as well.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-18T04:04:17Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <arxiv:journal_ref>Insurance: Mathematics and Economics, Volume 107, November 2022, Pages 22-37</arxiv:journal_ref>
+    <author>
+      <name>Hamza Hanbali</name>
+    </author>
+    <author>
+      <name>Jan Dhaene</name>
+    </author>
+    <author>
+      <name>Daniel Linders</name>
+    </author>
+    <arxiv:doi>10.1016/j.insmatheco.2022.07.008</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.insmatheco.2022.07.008" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.14810v2</id>
+    <title>Optimal Decisions for Liquid Staking: Allocation and Exit Timing</title>
+    <updated>2025-12-09T18:39:01Z</updated>
+    <link href="https://arxiv.org/abs/2507.14810v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.14810v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we study an investor's optimal entry and exit decisions in a liquid staking protocol (LSP) and an automated market maker (AMM), primarily from the standpoint of the investor. Our analysis focuses on two key investor actions: the initial allocation decision at time $t=0$, and the optimal timing of exit. First, we derive an optimal allocation strategy that enables the investor to distribute risk across the LSP, AMM, and direct holding. Our results also offer insights for LSP and AMM designers, identifying the necessary and sufficient conditions under which the investor is incentivized to stake through an LSP, and further, to provide liquidity in addition to staking. These conditions include a lower bound on the transaction fee, for which we propose a fee mechanism that attains the bound. Second, given a fixed protocol design, we model the optimal exit timing of an individual investor using Laplace transforms and free-boundary techniques. We analyze scenarios with and without transaction fees. In the absence of fees, we decompose the investor's payoff into impermanent loss and opportunity cost, and provide theoretical results characterizing the investor's payoff and the optimal exit threshold. With transaction fees, we conduct numerical analyses to examine how fee accumulation influences exit strategies. Our results reveal that in both settings, a stop-loss strategy often maximizes the investor's expected payoff, driven by opportunity gains and the accumulation of fees where fees are present. Our analyses rely on various tools from stochastic processes and control theory, as well as convex optimization and analysis. We further support our theoretical insights with numerical experiments and explore additional properties of the investor's value function and optimal behavior.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-20T04:00:18Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Ruofei Ma</name>
+    </author>
+    <author>
+      <name>Zhebiao Cai</name>
+    </author>
+    <author>
+      <name>Wenpin Tang</name>
+    </author>
+    <author>
+      <name>David Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.23073v1</id>
+    <title>Extreme-case Range Value-at-Risk under Increasing Failure Rate</title>
+    <updated>2025-06-29T03:24:18Z</updated>
+    <link href="https://arxiv.org/abs/2506.23073v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.23073v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The extreme cases of risk measures, when considered within the context of distributional ambiguity, provide significant guidance for practitioners specializing in risk management of quantitative finance and insurance. In contrast to the findings of preceding studies, we focus on the study of extreme-case risk measure under distributional ambiguity with the property of increasing failure rate (IFR). The extreme-case range Value-at-Risk under distributional uncertainty, consisting of given mean and/or variance of distributions with IFR, is provided. The specific characteristics of extreme-case distributions under these constraints have been characterized, a crucial step for numerical simulations. We then apply our main results to stop-loss and limited loss random variables under distributional uncertainty with IFR.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-29T03:24:18Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Yuting Su</name>
+    </author>
+    <author>
+      <name>Taizhong Hu</name>
+    </author>
+    <author>
+      <name>Zhenfeng Zou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.17468v3</id>
+    <title>Risk-minimizing reinsurance with adverse selection</title>
+    <updated>2026-09-18T14:29:02Z</updated>
+    <link href="https://arxiv.org/abs/2504.17468v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.17468v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper provides a comprehensive characterization of optimal reinsurance mechanisms under adverse selection when a monopolistic reinsurer faces a continuum of insurers with multi-dimensional private information on loss exposures and Value-at-Risk (VaR) preferences. Moving beyond standard single-dimensional or discrete-type models, we resolve an infinite-dimensional, non-convex screening problem by introducing a novel pre-reinsurance VaR reparameterization and an indirect utility representation. This framework converts global incentive constraints into tractable, typewise conditions. Using a Breeden-Litzenberger representation, we show that optimal indirect utility consistently adopts a hinge form across stop-loss, quota-share, and change-loss contract classes, yielding an endogenous market-exclusion threshold. Among participating types, stop-loss contracts screen via type-dependent deductibles, whereas quota-share contracts induce complete pooling at full coverage. Moreover, under mild conditions, expanding the contract space to change-loss policies yields no extra profit beyond optimal stop-loss designs. Numerical examples further illustrate the fundamental economic trade-off between extracting information rents and excluding low-exposure types. Our approach provides deeper insight into the mechanisms of discrimination and exclusion in reinsurance markets characterized by asymmetric information, enriching theoretical and practical perspectives on contract design in the presence of adverse selection.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-24T12:01:35Z</published>
+    <arxiv:comment>39 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Ka Chun Cheung</name>
+    </author>
+    <author>
+      <name>Sheung Chi Phillip Yam</name>
+    </author>
+    <author>
+      <name>Fei Lung Yuen</name>
+    </author>
+    <author>
+      <name>Yiying Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.13325v2</id>
+    <title>Arbitrage-free catastrophe reinsurance valuation for compound dynamic contagion claims</title>
+    <updated>2026-03-12T03:15:38Z</updated>
+    <link href="https://arxiv.org/abs/2502.13325v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.13325v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we consider catastrophe stop-loss reinsurance valuation for a reinsurance company with dynamic contagion claims. To deal with conventional and emerging catastrophic events, we propose the use of a compound dynamic contagion process for the catastrophic component of the liability. Under the premise that there is an absence of arbitrage opportunity in the market, we obtain arbitrage-free premiums for these contracts. To this end, the Esscher transform is adopted to specify an equivalent martingale probability measure. We show that reinsurers have various ways of levying the security loading on the net premiums to quantify the catastrophic liability in light of the growing challenges posed by emerging risks arising from climate change, cyberattacks, and pandemics. We numerically compare arbitrage-free catastrophe stop-loss reinsurance premiums via the Monte Carlo simulation method. We also compare them with those from generalised compound Hawkes/compound Cox cases. Sensitivity analyses are performed by changing the retention level, the Esscher parameters and the intensity parameters.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-18T23:04:27Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Jiwook Jang</name>
+    </author>
+    <author>
+      <name>Patrick J. Laub</name>
+    </author>
+    <author>
+      <name>Tak Kuen Siu</name>
+    </author>
+    <author>
+      <name>Hongbiao Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.09799v2</id>
+    <title>Optimal insurance design with Lambda-Value-at-Risk</title>
+    <updated>2025-08-17T06:07:02Z</updated>
+    <link href="https://arxiv.org/abs/2408.09799v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.09799v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper explores optimal insurance solutions based on the Lambda-Value-at-Risk ($Λ\VaR$). If the expected value premium principle is used, our findings confirm that, similar to the VaR model, a truncated stop-loss indemnity is optimal in the $Λ\VaR$ model. We further provide a closed-form expression of the deductible parameter under certain conditions. Moreover, we study the use of a $Λ'\VaR$ as premium principle as well, and show that full or no insurance is optimal. Dual stop-loss is shown to be optimal if we use a $Λ'\VaR$ only to determine the risk-loading in the premium principle. Moreover, we study the impact of model uncertainty, considering situations where the loss distribution is unknown but falls within a defined uncertainty set. Our findings indicate that a truncated stop-loss indemnity is optimal when the uncertainty set is based on a likelihood ratio. However, when uncertainty arises from the first two moments of the loss variable, we provide the closed-form optimal deductible in a stop-loss indemnity.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-19T08:45:40Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Tim J. Boonen</name>
+    </author>
+    <author>
+      <name>Yuyu Chen</name>
+    </author>
+    <author>
+      <name>Xia Han</name>
+    </author>
+    <author>
+      <name>Qiuqi Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.10695v1</id>
+    <title>Statistical arbitrage in multi-pair trading strategy based on graph clustering algorithms in US equities market</title>
+    <updated>2024-06-15T17:25:32Z</updated>
+    <link href="https://arxiv.org/abs/2406.10695v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.10695v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The study seeks to develop an effective strategy based on the novel framework of statistical arbitrage based on graph clustering algorithms. Amalgamation of quantitative and machine learning methods, including the Kelly criterion, and an ensemble of machine learning classifiers have been used to improve risk-adjusted returns and increase immunity to transaction costs over existing approaches. The study seeks to provide an integrated approach to optimal signal detection and risk management. As a part of this approach, innovative ways of optimizing take profit and stop loss functions for daily frequency trading strategies have been proposed and tested. All of the tested approaches outperformed appropriate benchmarks. The best combinations of the techniques and parameters demonstrated significantly better performance metrics than the relevant benchmarks. The results have been obtained under the assumption of realistic transaction costs, but are sensitive to changes in some key parameters.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-15T17:25:32Z</published>
+    <arxiv:comment>33 pages, 18 tables, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Adam Korniejczuk</name>
+    </author>
+    <author>
+      <name>Robert Ślepaczuk</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.01813v1</id>
+    <title>Optimal insurance with mean-deviation measures</title>
+    <updated>2023-12-04T11:36:34Z</updated>
+    <link href="https://arxiv.org/abs/2312.01813v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.01813v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper studies an optimal insurance contracting problem in which the preferences of the decision maker given by the sum of the expected loss and a convex, increasing function of a deviation measure. As for the deviation measure, our focus is on convex signed Choquet integrals (such as the Gini coefficient and a convex distortion risk measure minus the expected value) and on the standard deviation. We find that if the expected value premium principle is used, then stop-loss indemnities are optimal, and we provide a precise characterization of the corresponding deductible. Moreover, if the premium principle is based on Value-at-Risk or Expected Shortfall, then a particular layer-type indemnity is optimal, in which there is coverage for small losses up to a limit, and additionally for losses beyond another deductible. The structure of these optimal indemnities remains unchanged if there is a limit on the insurance premium budget. If the unconstrained solution is not feasible, then the deductible is increased to make the budget constraint binding. We provide several examples of these results based on the Gini coefficient and the standard deviation.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-04T11:36:34Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Tim J. Boonen</name>
+    </author>
+    <author>
+      <name>Xia Han</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.05900v1</id>
+    <title>Managing Portfolio for Maximizing Alpha and Minimizing Beta</title>
+    <updated>2023-04-01T06:54:13Z</updated>
+    <link href="https://arxiv.org/abs/2304.05900v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.05900v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Portfolio management is an essential component of investment strategy that aims to maximize returns while minimizing risk. This paper explores several portfolio management strategies, including asset allocation, diversification, active management, and risk management, and their importance in optimizing portfolio performance. These strategies are examined individually and in combination to demonstrate how they can help investors maximize alpha and minimize beta. Asset allocation is the process of dividing a portfolio among different asset classes to achieve the desired level of risk and return. Diversification involves spreading investments across different securities and sectors to minimize the impact of individual security or sector-specific risks. Active management involves security selection and risk management techniques to generate excess returns while minimizing losses. Risk management strategies, such as stop-loss orders and options strategies, aim to minimize losses in adverse market conditions. The importance of combining these strategies for optimizing portfolio performance is emphasized in this paper. The proper implementation of these strategies can help investors achieve their investment goals over the long-term, while minimizing exposure to risks. A call to action for investors to utilize portfolio management strategies to maximize alpha and minimize beta is also provided.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-01T06:54:13Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Soumyadip Sarkar</name>
+    </author>
+  </entry>
+</feed>

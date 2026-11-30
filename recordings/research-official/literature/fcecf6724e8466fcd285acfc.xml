@@ -1,0 +1,351 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/t73qGYot1IjWVzae5HZbdreG16g</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"volatility targeting" OR abs:"volatility timing")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:54:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22volatility+targeting%22+OR+abs:%22volatility+timing%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>30</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.28397v1</id>
+    <title>Market-Informed Valuation of GMMB Riders with Surrender Options under a Heston Stochastic-Local Volatility Model</title>
+    <updated>2026-08-28T14:50:09Z</updated>
+    <link href="https://arxiv.org/abs/2608.28397v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.28397v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a market-informed valuation framework for
+  guaranteed minimum maturity benefit (GMMB) riders with
+  rational surrender under the Heston stochastic-local
+  volatility (SLV) model. The guarantee is written on the
+  fee-deducted account value and is considered both in its
+  terminal-only form and in the presence of early surrender
+  rights. The Heston SLV specification combines stochastic volatility with a leverage function calibrated to a prescribed local-volatility surface. The leverage surface is obtained through a forward Markovian-projection equation so that, at the model level, the SLV dynamics are constrained to the same one-dimensional marginals as the corresponding local-volatility (LV) model. The latter is used only as a one-factor benchmark, allowing us to isolate the effect of stochastic volatility on continuation values and surrender decisions while preserving the same option-calibrated local-volatility target. We derive the associated backward pricing equations and propose a hybrid tree/finite-difference algorithm for the SLV model with a calibrated leverage function. Synthetic experiments and a market-informed case study show that SLV and LV valuations are numerically close for terminal-only guarantees, as expected from the common marginal target, whereas materially larger differences can arise once surrender is allowed. These differences are reflected in guarantee values, fair insurance fees and volatility-dependent surrender regions. The results indicate that matching one-date marginals implied by vanilla-option prices does not eliminate model risk for insurance liabilities whose value depends on conditional continuation dynamics and endogenous surrender decisions.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-28T14:50:09Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Ludovic Goudenege</name>
+    </author>
+    <author>
+      <name>Andrea Molent</name>
+    </author>
+    <author>
+      <name>Xiao Wei</name>
+    </author>
+    <author>
+      <name>Antonino Zanette</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.12099v1</id>
+    <title>Bayesian Dynamic Modeling of Realized Volatility in Financial Asset Price Forecasting</title>
+    <updated>2026-05-12T13:15:09Z</updated>
+    <link href="https://arxiv.org/abs/2605.12099v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.12099v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new class of Bayesian dynamic models for bivariate price-realized volatility time series in financial forecasting. A novel dynamic gamma process model adopted for realized volatility is integrated with traditional Bayesian dynamic linear models (DLMs) for asset price series. This represents reduced-form volatility leverage and feedback effects through use of realized volatility proxies in conditional DLMs for prices or returns, coupled with the synthesis of higher frequency data to track and anticipate volatility fluctuations. Analysis is computationally straightforward, extending conjugate-form Bayesian analyses for sequential filtering and model monitoring with simple and direct simulation for forecasting. A main applied setting is equity return forecasting with daily prices and realized volatility from high-frequency, intraday data. Detailed empirical studies of multiple S&amp;P sector ETFs highlight the improvements achievable in asset price forecasting relative to standard models and deliver contextual insights on the nature and practical relevance of volatility leverage and feedback effects. The analytic structure and negligible extra computational cost will enable scaling to higher dimensions for multivariate price series forecasting for decouple/recouple portfolio construction and risk management applications.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-12T13:15:09Z</published>
+    <arxiv:comment>20 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Patrick Woitschig</name>
+    </author>
+    <author>
+      <name>Mike West</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.19604v6</id>
+    <title>The Cost of a Free Lunch: Evidence from U.S. Derivatives Markets</title>
+    <updated>2026-05-24T10:27:56Z</updated>
+    <link href="https://arxiv.org/abs/2604.19604v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.19604v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Put-call parity is a terminal-payoff identity; quoted residuals against traded futures are near zero. Yet enforcing parity is path-dependent, exposing arbitrageurs to daily settlement, margin, and finite capital. Using minute-level NBBO data on S&amp;P 500 and Russell 2000 options, I extract option-implied discount factors, compare them with the OIS curve, and construct an annualized carry gap. A reduced-form specification centered on a volatility times sqrt(tau) path-risk term links the carry gap to implementation risk, trading frictions, and financial conditions, with coefficient signs stable across leave-one-year-out validation. The carry gap is an implementation wedge invisible in price space but systematic in carry space.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T15:53:44Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Useong Shin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.01820v2</id>
+    <title>How do standard time series forecasting benchmarks translate to finance? A broad study of risk adjusted performance</title>
+    <updated>2026-10-22T22:19:54Z</updated>
+    <link href="https://arxiv.org/abs/2603.01820v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.01820v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Forecasting financial asset returns is challenging due to low signal-to-noise ratios, non-stationarity and heavy-tailed distributions. We benchmark 16 deep learning architectures for time series forecasting, including Transformers, State Space Models (SSMs), xLSTMs and recurrent hybrids, on a 15-year daily futures dataset using an end-to-end volatility-targeted Sharpe ratio optimisation task. Our results challenge prevailing assumptions in the literature. Several widely used 'state-of-the-art' architectures, including generic Transformers and SSMs, underperformed a simple AR(1) benchmark in a realistic financial forecasting task. The strongest results came from comparatively simple hybrid approaches using recurrent structures: a Variable Selection Network combined with an LSTM achieved the highest Sharpe ratio, while xLSTM showed the greatest robustness to transaction costs. These findings suggest that success on standard time-series benchmarks does not reliably transfer to finance, and that architectures tailored to the unique properties of asset returns may remain more effective than generic attention-based approaches for financial forecasting.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-02T12:52:50Z</published>
+    <arxiv:comment>Accepted for publication in the Journal of Forecasting. 47 pages, 30 figures, 12 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Adir Saly-Kaufmann</name>
+    </author>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Jan-Peter Calliess</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <arxiv:doi>10.1002/for.70233</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1002/for.70233" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.01298v2</id>
+    <title>Single-Asset Adaptive Leveraged Volatility Control</title>
+    <updated>2026-03-30T18:55:12Z</updated>
+    <link href="https://arxiv.org/abs/2603.01298v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.01298v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a methodology for constructing a market index composed of a liquid risky asset and a liquid risk-free asset that achieves a fixed target volatility. Existing volatility-targeting strategies typically scale portfolio exposure inversely with a variance forecast, but such open-loop approaches suffer from high turnover, leverage spikes, and sensitivity to estimation error -- issues that limit practical adoption in index construction. We propose a proportional-control approach for setting the index weights that explicitly corrects tracking error through feedback. The method requires only a few interpretable parameters, making it transparent and practical for index construction. We demonstrate in simulation that this approach is more effective at consistently achieving the target volatility than the open-loop alternative.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-01T22:03:27Z</published>
+    <arxiv:comment>16 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Nikhil Devanathan</name>
+    </author>
+    <author>
+      <name>Dylan Rueter</name>
+    </author>
+    <author>
+      <name>Stephen Boyd</name>
+    </author>
+    <author>
+      <name>Emmanuel Candès</name>
+    </author>
+    <author>
+      <name>Trevor Hastie</name>
+    </author>
+    <author>
+      <name>Mykel J. Kochenderfer</name>
+    </author>
+    <author>
+      <name>Arpit Apoorv</name>
+    </author>
+    <author>
+      <name>David Soronow</name>
+    </author>
+    <author>
+      <name>Igor Zamkovsky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.12420v1</id>
+    <title>Deep Hedging with Reinforcement Learning: A Practical Framework for Option Risk Management</title>
+    <updated>2025-12-13T18:18:08Z</updated>
+    <link href="https://arxiv.org/abs/2512.12420v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.12420v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a reinforcement-learning (RL) framework for dynamic hedging of equity index option exposures under realistic transaction costs and position limits. We hedge a normalized option-implied equity exposure (one unit of underlying delta, offset via SPY) by trading the underlying index ETF, using the option surface and macro variables only as state information and not as a direct pricing engine. Building on the "deep hedging" paradigm of Buehler et al. (2019), we design a leak-free environment, a cost-aware reward function, and a lightweight stochastic actor-critic agent trained on daily end-of-day panel data constructed from SPX/SPY implied volatility term structure, skew, realized volatility, and macro rate context. On a fixed train/validation/test split, the learned policy improves risk-adjusted performance versus no-hedge, momentum, and volatility-targeting baselines (higher point-estimate Sharpe); only the GAE policy's test-sample Sharpe is statistically distinguishable from zero, although confidence intervals overlap with a long-SPY benchmark so we stop short of claiming formal dominance. Turnover remains controlled and the policy is robust to doubled transaction costs. The modular codebase, comprising a data pipeline, simulator, and training scripts, is engineered for extensibility to multi-asset overlays, alternative objectives (e.g., drawdown or CVaR), and intraday data. From a portfolio management perspective, the learned overlay is designed to sit on top of an existing SPX or SPY allocation, improving the portfolio's mean-variance trade-off with controlled turnover and drawdowns. We discuss practical implications for portfolio overlays and outline avenues for future work.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-13T18:18:08Z</published>
+    <arxiv:comment>All code, configuration files, and experiment scripts are available at https://github.com/tlucius16/deep-hedging-rl</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Travon Lucius</name>
+    </author>
+    <author>
+      <name>Christian Koch</name>
+    </author>
+    <author>
+      <name>Jacob Starling</name>
+    </author>
+    <author>
+      <name>Julia Zhu</name>
+    </author>
+    <author>
+      <name>Miguel Urena</name>
+    </author>
+    <author>
+      <name>Carrie Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.10584v3</id>
+    <title>Volatility time series modeling by single-qubit quantum circuit learning</title>
+    <updated>2026-06-25T12:37:20Z</updated>
+    <link href="https://arxiv.org/abs/2512.10584v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.10584v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We employ single-qubit quantum circuit learning (QCL) to model the dynamics of volatility time series. To assess its effectiveness, we generate synthetic data using the Rational GARCH model, which is specifically designed to capture volatility asymmetry. Our results show that QCL-based volatility predictions preserve the negative return-volatility correlation, a hallmark of asymmetric volatility dynamics. Moreover, analysis of the Hurst exponent and multifractal characteristics indicates that the predicted series, like the original synthetic data, exhibits anti-persistent behavior and retains its multifractal structure.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-11T12:23:32Z</published>
+    <arxiv:comment>10 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Tetsuya Takaishi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08571v1</id>
+    <title>Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gold Futures (2015-2025)</title>
+    <updated>2025-11-11T18:52:06Z</updated>
+    <link href="https://arxiv.org/abs/2511.08571v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08571v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We test whether simple, interpretable state variables-trend and momentum-can generate durable out-of-sample alpha in one of the world's most liquid assets, gold. Using a rolling 10-year training and 6-month testing walk-forward from 2015 to 2025 (2,793 trading days), we convert a smoothed trend-momentum regime signal into volatility-targeted, friction-aware positions through fractional, impact-adjusted Kelly sizing and ATR-based exits. Out of sample, the strategy delivers a Sharpe ratio of 2.88 and a maximum drawdown of 0.52 percent, net of 0.7 basis-point linear cost and a square-root impact term (gamma = 0.02). A regression on spot-gold returns yields a 43 percent annualized return (CAGR approximately 43 percent) and a 37 percent alpha (Sharpe = 2.88, IR = 2.09) at a 15 percent volatility target with beta approximately 0.03, confirming benchmark-neutral performance. Bootstrap confidence intervals ([2.49, 3.27]) and SPA tests (p = 0.000) confirm statistical significance and robustness to latency, reversal, and cost stress. We conclude that forecast-to-fill engineering-linking transparent signals to executable trades with explicit risk, cost, and impact control-can transform modest predictability into allocator-grade, billion-dollar-scalable alpha.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T18:52:06Z</published>
+    <arxiv:comment>Institutional-grade systematic framework: Sharpe 2.88, $1B capacity, benchmark-neutral. Seeking feedback on live deployment considerations, multi-asset extensions, and operational implementation at scale</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Mainak Singha</name>
+    </author>
+    <author>
+      <name>Jose Aguilera-Toste</name>
+    </author>
+    <author>
+      <name>Vinayak Lahiri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.03314v1</id>
+    <title>Multifractality and sample size influence on Bitcoin volatility patterns</title>
+    <updated>2025-11-05T09:27:44Z</updated>
+    <link href="https://arxiv.org/abs/2511.03314v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.03314v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The finite sample effect on the Hurst exponent (HE) of realized volatility time series is examined using Bitcoin data. This study finds that the HE decreases as the sampling period $Δ$ increases and a simple finite sample ansatz closely fits the HE data. We obtain values of the HE as $Δ\rightarrow 0$, which are smaller than 1/2, indicating rough volatility. The relative error is found to be $1\%$ for the widely used five-minute realized volatility. Performing a multifractal analysis, we find the multifractality in the realized volatility time series, smaller than that of the price-return time series.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-05T09:27:44Z</published>
+    <arxiv:comment>15 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Tetsuya Takaishi</name>
+    </author>
+    <arxiv:doi>10.1016/j.frl.2024.106683</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.frl.2024.106683" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.14353v4</id>
+    <title>Multivariate Rough Volatility</title>
+    <updated>2026-05-18T13:50:03Z</updated>
+    <link href="https://arxiv.org/abs/2412.14353v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.14353v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by empirical evidence from the joint behavior of realized volatility time series, we propose to model the joint dynamics of log-volatilities using a multivariate fractional Ornstein-Uhlenbeck process. This model is a multivariate version of the Rough Fractional Stochastic Volatility model introduced in [Gatheral, Jaisson, and Rosenbaum, Quant. Finance, 2018]. It allows for different Hurst exponents in the different marginal components and non trivial interdependencies.
+  We discuss the main features of the model and propose a Generalized Method of Moments estimator that jointly identifies its parameters. We derive the asymptotic theory of the estimator and perform a simulation study that confirms the asymptotic theory in finite sample.
+  We conduct an extensive empirical investigation of all realized-volatility time series covering the entire span of about two decades in the Oxford-Man realized library, and of a small spot-volatility system. Our analysis shows that these time series are strongly correlated and can exhibit asymmetries in their empirical cross-covariance function, accurately captured by our model. These asymmetries lead to spillover effects, which we derive analytically within our model and compute based on empirical estimates of model parameters. Moreover, in accordance with the existing literature, we observe behaviors close to non-stationarity and rough trajectories.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-18T21:40:36Z</published>
+    <arxiv:comment>39 pages, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Ranieri Dugo</name>
+    </author>
+    <author>
+      <name>Giacomo Giorgio</name>
+    </author>
+    <author>
+      <name>Paolo Pigato</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.10543v1</id>
+    <title>Kullback-Leibler cluster entropy to quantify volatility correlation and risk diversity</title>
+    <updated>2024-09-01T14:16:06Z</updated>
+    <link href="https://arxiv.org/abs/2409.10543v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.10543v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Kullback-Leibler cluster entropy $\mathcal{D_{C}}[P \| Q] $ is evaluated for the empirical and model probability distributions $P$ and $Q$ of the clusters formed in the realized volatility time series of five assets (SP\&amp;500, NASDAQ, DJIA, DAX, FTSEMIB). The Kullback-Leibler functional $\mathcal{D_{C}}[P \| Q] $ provides complementary perspectives about the stochastic volatility process compared to the Shannon functional $\mathcal{S_{C}}[P]$. While $\mathcal{D_{C}}[P \| Q] $ is maximum at the short time scales, $\mathcal{S_{C}}[P]$ is maximum at the large time scales leading to complementary optimization criteria tracing back respectively to the maximum and minimum relative entropy evolution principles. The realized volatility is modelled as a time-dependent fractional stochastic process characterized by power-law decaying distributions with positive correlation ($H&gt;1/2$). As a case study, a multiperiod portfolio built on diversity indexes derived from the Kullback-Leibler entropy measure of the realized volatility. The portfolio is robust and exhibits better performances over the horizon periods. A comparison with the portfolio built either according to the uniform distribution or in the framework of the Markowitz theory is also reported.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-01T14:16:06Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Phys. Rev. E 111, 014311, 2025</arxiv:journal_ref>
+    <author>
+      <name>L. Ponta</name>
+    </author>
+    <author>
+      <name>A. Carbone</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.111.014311</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.111.014311" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.12612v1</id>
+    <title>Detecting Rough Volatility: A Filtering Approach</title>
+    <updated>2023-02-24T13:01:42Z</updated>
+    <link href="https://arxiv.org/abs/2302.12612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.12612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we focus on the estimation of historical volatility of asset prices from high-frequency data. Stochastic volatility models pose a major statistical challenge: since in reality historical volatility is not observable, its current level and, possibly, the parameters governing its dynamics have to be estimated from the observable time series of asset prices. To complicate matters further, recent research has analyzed the rough behavior of volatility time series to challenge the common assumption that the volatility process is a Brownian semimartingale. In order to tackle the arising inferential task efficiently in this setting, we use the fact that a fractional Brownian motion can be represented as a superposition of Markovian semimartingales (Ornstein-Uhlenbeck processes) and we solve the filtering (and parameter estimation) problem by resorting to more standard techniques, such as particle methods.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-24T13:01:42Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Camilla Damian</name>
+    </author>
+    <author>
+      <name>Rüdiger Frey</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.00528v1</id>
+    <title>A novel approach to quantify volatility prediction</title>
+    <updated>2022-11-01T15:31:27Z</updated>
+    <link href="https://arxiv.org/abs/2211.00528v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.00528v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Volatility prediction in the financial market helps to understand the profit and involved risks in investment. However, due to irregularities, high fluctuations, and noise in the time series, predicting volatility poses a challenging task. In the recent Covid-19 pandemic situation, volatility prediction using complex intelligence techniques has attracted enormous attention from researchers worldwide. In this paper, a novel and simple approach based on the robust least squares method in two approaches a) with least absolute residuals (LAR) and b) without LAR, have been applied to the Chicago Board Options Exchange (CBOE) Volatility Index (VIX) for a period of ten years. For a deeper analysis, the volatility time series has been decomposed into long-term trends, and seasonal, and random fluctuations. The data sets have been divided into parts viz. training data set and testing data set. The validation results have been achieved using root mean square error (RMSE) values. It has been found that robust least squares method with LAR approach gives better results for volatility (RMSE = 0.01366) and its components viz. long term trend (RMSE = 0.10087), seasonal (RMSE = 0.010343) and remainder fluctuations (RMSE = 0.014783), respectively. For the first time, generalized prediction equations for volatility and its three components have been presented. Young researchers working in this domain can directly use the presented prediction equations to understand their data sets.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-01T15:31:27Z</published>
+    <arxiv:comment>15 pages, 5 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Suchetana Sadhukhan</name>
+    </author>
+    <author>
+      <name>Shiv Manjaree Gopaliya</name>
+    </author>
+    <author>
+      <name>Pushpdant Jain</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.02757v2</id>
+    <title>Risk budget portfolios with convex Non-negative Matrix Factorization</title>
+    <updated>2023-06-12T11:18:14Z</updated>
+    <link href="https://arxiv.org/abs/2204.02757v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.02757v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a portfolio allocation method based on risk factor budgeting using convex Nonnegative Matrix Factorization (NMF). Unlike classical factor analysis, PCA, or ICA, NMF ensures positive factor loadings to obtain interpretable long-only portfolios. As the NMF factors represent separate sources of risk, they have a quasi-diagonal correlation matrix, promoting diversified portfolio allocations. We evaluate our method in the context of volatility targeting on two long-only global portfolios of cryptocurrencies and traditional assets. Our method outperforms classical portfolio allocations regarding diversification and presents a better risk profile than hierarchical risk parity (HRP). We assess the robustness of our findings using Monte Carlo simulation.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-06T12:02:15Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Bruno Spilak</name>
+    </author>
+    <author>
+      <name>Wolfgang Karl Härdle</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.13820v3</id>
+    <title>Rough volatility: fact or artefact?</title>
+    <updated>2023-07-10T11:53:38Z</updated>
+    <link href="https://arxiv.org/abs/2203.13820v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.13820v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the statistical evidence for the use of `rough' fractional processes with Hurst exponent $H&lt; 0.5$ for the modeling of volatility of financial assets, using a model-free approach. We introduce a non-parametric method for estimating the roughness of a function based on discrete sample, using the concept of normalized $p$-th variation along a sequence of partitions. We investigate the finite sample performance of our estimator for measuring the roughness of sample paths of stochastic processes using detailed numerical experiments based on sample paths of fractional Brownian motion and other fractional processes. We then apply this method to estimate the roughness of realized volatility signals based on high-frequency observations. Detailed numerical experiments based on stochastic volatility models show that, even when the instantaneous volatility has diffusive dynamics with the same roughness as Brownian motion, the realized volatility exhibits rough behaviour corresponding to a Hurst exponent significantly smaller than $0.5$. Comparison of roughness estimates for realized and instantaneous volatility in fractional volatility models with different values of Hurst exponent shows that, irrespective of the roughness of the spot volatility process, realized volatility always exhibits `rough' behaviour with an apparent Hurst index $\hat{H}&lt;0.5$. These results suggest that the origin of the roughness observed in realized volatility time-series lies in the microstructure noise rather than the volatility process itself.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-24T18:59:12Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Rama Cont</name>
+    </author>
+    <author>
+      <name>Purba Das</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Lookback-Straddle Trend Exposure for US Equities\",\n   \"narration\": \"Can synthetic lookback straddles improve market timing? We test this trend-following idea on US equities.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Synthetic straddles measure scale-free trend drift\",\n   \"narration\": \"The model mimics lookback straddles across multiple horizons. It seeks to scale down equities in drops and ride upward trends.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_n = \\\\frac{\\\\prod (1 + r) - 1}{\\\\sigma \\\\sqrt{n}}\",\n   \"on_screen\": \"Normalized drift proxy\",\n   \"narration\": \"For each horizon n, the return over n days is normalized by trailing standard deviation times the square root of n.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_{t+1} = \\\\max\\\\left(0, \\\\min\\\\left(1, \\\\frac{F_t + 1}{2}\\\\right)\\\\right)\",\n   \"on_screen\": \"Target market weight\",\n   \"narration\": \"Horizons are averaged into signal F, then mapped into equity weights between zero and one with no leverage.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Backtest avoids look-ahead with daily execution lag\",\n   \"narration\": \"Using CRSP daily returns from 1990 to 2025, signals form at close and execute next day with a 5 basis point fee.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Equity growth across in-sample and holdout\",\n   \"narration\": \"In the nine-year holdout, the strategy produced a Sharpe of 0.71. But in-sample Sharpe was just 0.28, trailing buy and hold.\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"on_screen\": \"Strategy equity allocation over time\",\n   \"narration\": \"Equity weight averaged 0.65, generating an annual turnover of 15.88 as it shifted between stocks and cash.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Verdict gate checks summary\",\n   \"narration\": \"We tested three trials. The Deflated Sharpe ratio reached 0.839, missing the required 0.95 threshold.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The idea is rejected. The alpha t-statistic was negative 1.12, showing no statistical edge after costs.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3sSQnVQpJX9IlVv91f42Pp4dPca4S0NXpDlsLxzfTnxEYpKLnYqiKPoT2Wn7OR6HmnbCOmHi36kxNL4zW1ptamORstkoYtvOrdQIvyBBRGTVsPIWf1DlCqf6R7mSvxtzkwPL0hGYRlslfSoVfiGe0qQqra-3cGst7L_zoAuExRN5B-m05d7tqa9dusIggUlsFw24mkmSPSy"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 688,
+  "prompt_token_count": 5750,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5750
+   }
+  ],
+  "total_token_count": 6438
+ }
+}

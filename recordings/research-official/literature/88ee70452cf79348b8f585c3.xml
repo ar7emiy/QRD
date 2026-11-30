@@ -1,0 +1,325 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6t3mWJhI7HLuoZI0TB5ZH5Q5w7s</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"moving average" OR abs:"trend following")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:54:48Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22moving+average%22+OR+abs:%22trend+following%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>226</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30982v1</id>
+    <title>Design an Algorithmic Stablecoin based on a Predictive PID Controller</title>
+    <updated>2026-11-23T16:40:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.30982v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30982v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cryptocurrencies issued based on blockchain technology have attracted increasing attention in recent years. However, their high volatility makes it difficult for them to become circulating currencies. This led to the creation of stablecoins. Existing stablecoins can be divided into three main categories: stablecoins pegged to fiat currencies, stablecoins collateralized by crypto assets, and algorithmically controlled stablecoins. Most existing stablecoins are either of the first two types. We design an algorithmic stablecoin controlled only by a predictive Proportional-Integral-Derivative (PID) controller, which uses the price forecasted by Autoregressive Integrated Moving Average (ARIMA) model as part of its input. Simulation experiments show that, under ideal market conditions, the stablecoin can achieve long-term goals that fluctuate within a pre-defined range. Furthermore, it consistently restores prices to the anchor interval in the presence of exogenous disturbances.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T16:40:51Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Yuqiao Zhao</name>
+    </author>
+    <author>
+      <name>Wai-Ki Ching</name>
+    </author>
+    <author>
+      <name>Chi-Wing Wong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29552v1</id>
+    <title>Gated Payoff-Weighted Net Profit Maximization For Online Portfolio Selection With Transaction Costs</title>
+    <updated>2026-11-22T15:30:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.29552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we study online portfolio selection (OLPS) problems. The net profit maximization (NPM) acting upon Adaptive Online Moving Average (AOLMA), namely the AOLNPM strategy in portfolio selection, trades when forecast gain exceeds the transaction cost. In essence, this method relies heavily on calibrated forecasts. Indeed, we show that AOLMA forecasts overstate the realized relative returns. We therefore design a gate that adjusts how strongly an AOLMA forecast is used; for each asset, it learns the recent mixture proportion assigned to AOLMA from predictive likelihoods against a neutral forecast (no change). The proportion therefore estimates the extent to which the forecast is realized. We then feed the resulting forecast into the NPM portfolio rule, where the gate acts as an asset-specific cost threshold. A payoff-weighted fund combines gated NPM experts with fixed decay factors in proportion to their wealth and needs no learning rate. On nine datasets with a transaction cost rate of 0.1%, our method produces 5.9 times the wealth of AOLNPM in geometric mean and sits above AOLNPM on every dataset, with its preponderance growing with the cost rate.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T15:30:01Z</published>
+    <arxiv:comment>16 pages, 1 figure, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Grace Chengrong Xie</name>
+    </author>
+    <author>
+      <name>Alvey Qianli Lin</name>
+    </author>
+    <author>
+      <name>Wai Ki Ching</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04533v1</id>
+    <title>How market volatility responds to a preceding price trend: a lag-resolved measurement in cryptocurrencies and equities</title>
+    <updated>2026-11-03T09:03:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.04533v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04533v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We quantify the response of market volatility to a preceding price trend as a function of lag at minute resolution. The asymmetry of the response is investigated. The sample consists of trades in three of the largest cryptocurrencies on a single exchange and in three large US stocks and the S&amp;P 500 exchange-traded fund between 2020 and 2026. For the cryptocurrencies the asymmetry is positive, matching the sign of the leverage effect. It follows the trend: it is greatest at the first measurable lag, 20 minutes, and weak at negative lags, where the trend follows the volatility. At those lags a scan over window lengths resolves a small component of opposite sign that has not yet been disentangled from what the statistic itself generates. For Bitcoin and Ether the asymmetry decays to one half by a lag of roughly an hour and a half. Decomposition under time reversal divides the asymmetry into a T-even part and a T-odd part. Only the latter carries an arrow of time. For Bitcoin and Ether the T-odd part is detected. At the first lag it is between 0.4 and 0.9 of the T-even part at windows of 10 and 20 minutes. At 20 minutes this is the ratio produced by a purely one-sided response in this statistic: at that window the response is consistent with being wholly one-sided in time. None of the equities exhibits a detectable T-odd part at 20 minutes in the straight-line fit over 2.5 trend scales. This fit is the shared instrument of comparison. The fund's return-variance correlation displays an arrow of time; the cryptocurrencies' asymmetry is independent of the shapes of the fits, and Bitcoin's and Ether's of their ranges. On simulated and shuffled data without coupling, the analysis yields zero with errors of the correct size. It also recovers the time scale of a one-sided response embedded in a simulated market.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T09:03:08Z</published>
+    <arxiv:comment>37 pages, 8 figures, to be submitted to "Physica A: Statistical Mechanics and its Applications"</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Gulsah Bicki</name>
+    </author>
+    <author>
+      <name>Taylan Akdogan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.05196v2</id>
+    <title>Measuring Learned Monotone Temporal Aggregation at Matched Admissibility</title>
+    <updated>2026-10-08T02:04:30Z</updated>
+    <link href="https://arxiv.org/abs/2610.05196v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.05196v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Risk regulation imposes directional constraints on scores; we adopt their strict per-input form -- the score monotone non-decreasing in every exposure input -- as a normative commitment. Deployed pipelines -- monotone hand-crafted aggregates feeding sign-constrained gradient boosting -- already satisfy it by composition, so constrained-versus-unconstrained comparisons price a guarantee the incumbent has for free. We instead hold admissibility fixed on both sides and measure what learning the aggregation is worth. Our instrument is a recurrent network whose state is classical risk statistics (an exponentially weighted moving average and a high-water mark with learned transforms), monotone by construction in every input and per MC-dropout sample. The central finding, by functional regression, is a subsumption boundary: a learned monotone channel reproduces the geometrically weighted separable family of hand-crafted statistics, one channel per member, to Spearman $ρ\ge 0.996$, approximates window statistics with measurable ceilings, and fails at consecutivity ($ρ= 0.924$) and time localization (0.628), both structural, and at the exposure floor (0.829), a learnability boundary. One explicit admissible basis repairs each failure (rank correlation 1.000). In or near the separable family, learned and engineered aggregation are substitutes, and the learned channel is never statistically behind at full sample size and specified capacity. Its advantages are incumbent-specific: a committed grid pays up to 0.019 AUC in decay regions it leaves uncovered (the learned channel stays within 0.004 of the strongest engineered consumer at every swept point); the highest-dimensional comparator degrades fastest with scarce data; and beyond the training support, grid-fed tree-ensemble scores go flat while a strictly increasing head keeps ranking. No single incumbent is dominated on all three axes.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-04T13:09:01Z</published>
+    <arxiv:comment>55 pages. Companion to arXiv:2610.08869</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yew Lee Tan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.08060v1</id>
+    <title>Pre-game paired-comparison modeling of professional League of Legends map outcomes</title>
+    <updated>2026-09-07T23:51:43Z</updated>
+    <link href="https://arxiv.org/abs/2609.08060v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.08060v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We build and evaluate a pre-game win-probability forecaster for individual maps (``games'') in professional \emph{League of Legends} (LoL). The proposed model is a one-stage logistic regression fit end-to-end on the win/loss log-loss: each team's exponentially-weighted moving average of past same-side results, a ridge-shrunk stable strength that is the maximum-a-posteriori estimate of a logistic mixed model, and a first-pick draft covariate, natively calibrated out of sample (walk-forward slope $0.995$). It augments a purely dynamic Bradley--Terry specification with stable team strengths. A second, independently built two-stage composite mixed model under restricted maximum likelihood (REML) and best linear unbiased prediction (BLUP) shrinkage, with Platt calibration, serves as the strongest rival the authors could build. On $5{,}135$ games across six regional leagues and three international events (2024--2026), under paired per-game Diebold--Mariano inference, the two architectures are statistically indistinguishable on every protocol and window (global holdout $0.2230$ vs.\ $0.2257$; walk-forward $0.2207$ vs.\ $0.2215$), so the simpler model is preferred on parsimony, not accuracy; both improve on the classical dynamic benchmark ($0.2351$) by a clear margin and on the static fits ($0.2301$/$0.2268$) more modestly. Against Polymarket on $928$ matched maps, the forecasts are statistically indistinguishable from the market on its own per-game contracts, with a modest market edge concentrated on cross-region Worlds and series-decider maps.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-07T23:51:43Z</published>
+    <arxiv:comment>26 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Min-Ren Guan</name>
+    </author>
+    <author>
+      <name>Shen-Ning Tung</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.23068v1</id>
+    <title>Neural Network-Driven Volatility Drag Mitigation under Aggressive Leverage</title>
+    <updated>2026-07-25T06:32:26Z</updated>
+    <link href="https://arxiv.org/abs/2607.23068v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.23068v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a compact reformulation of a modular end-to-end neural network for global minimum-variance portfolio optimization that decouples model complexity from both look-back window length and universe size. A five-parameter hyperbolic weighted moving average combined with a saturating exponential replaces the original 2,400-parameter lag-transformation layer, and a bidirectional gated-recurrent-unit eigencleaning module together with a streamlined marginal-volatility network reduce total learnable parameters from 39,586 to just 2,175. In out-of-sample tests against state-of-the-art nonlinear-shrinkage and risk-parity benchmarks, the compact network attains the lowest realized portfolio variance without compromising expected return. Under long-only constraints, the variance reduction supports substantially higher leverage while maintaining comparable drawdown control. Validation in a high-fidelity trading simulator that incorporates realistic margin-call dynamics confirms enhanced over-leverage resilience. These findings demonstrate that end-to-end variance-minimization architectures can achieve substantial parameter efficiency and robust capital-efficiency gains without sacrificing risk-adjusted performance.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-25T06:32:26Z</published>
+    <arxiv:comment>7 pages, 2 figures, 1 table. Published in ICAIF '25. Code: https://github.com/bongiornoc/RIEnet</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <arxiv:journal_ref>Proceedings of the 6th ACM International Conference on AI in Finance (ICAIF '25), pp. 449-455, 2025</arxiv:journal_ref>
+    <author>
+      <name>Christian Bongiorno</name>
+    </author>
+    <author>
+      <name>Efstratios Manolakis</name>
+    </author>
+    <author>
+      <name>Rosario Nunzio Mantegna</name>
+    </author>
+    <arxiv:doi>10.1145/3768292.3770370</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3768292.3770370" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.19497v1</id>
+    <title>The Science and Practice of Trend-Following Systems</title>
+    <updated>2026-07-21T18:16:01Z</updated>
+    <link href="https://arxiv.org/abs/2607.19497v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.19497v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a unified approach to designing trend-following (TF) systems and classify them into European, American, and Time Series Momentum categories. For European TF systems, we derive an exact relationship between profit-and-loss, autocorrelation, and drift in volatility-normalized returns. We analyze the expected return under fractional ARFIMA processes and show that TF systems are profitable when the long-term autocorrelation is positive, even under short-term mean reversion. In the frequency domain, the expected return is represented as a Poisson-kernel reading of the analytical or empirical spectrum of the volatility-normalized returns: the system profits at zero drift when the kernel-weighted spectral mass exceeds one, so trend-following alpha is excess spectral mass at low frequencies. Longer lookbacks benefit in addition from the squared drift of the return process. We derive the closed-form Sharpe ratio, with the excess kurtosis of the innovations entering through a single loading, and the net Sharpe ratio and cost-optimal span under trading costs. Under white noise, we derive the closed-form skewness of aggregated TF returns, which is positive at every horizon and peaks near half the filter span. Monte Carlo experiments confirm the analytical results. We show that the positive skewness of TF returns is structural under various model assumptions. Empirically, we evaluate the systems on liquid contracts, and show that all TF systems are strongly correlated and our analytical results can be applied for their performance attribution. Our results enable design, simulation, and performance attribution of TF systems from trend persistence, mean reversion, drift, and skewness.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-21T18:16:01Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Artur Sepp</name>
+    </author>
+    <author>
+      <name>Vladimir Lucic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01705v1</id>
+    <title>Portfolio Optimization under Fast and Slow Latent Mean-Reverting and Momentum Drift</title>
+    <updated>2026-07-02T04:56:40Z</updated>
+    <link href="https://arxiv.org/abs/2607.01705v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01705v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a class of partial-information portfolio optimization problems in which the drift of a risky asset is driven by two latent stochastic factors evolving at distinct time scales. We show that the filtered estimate of the latent mean-reversion level is driven by the difference between fast and slow exponential moving average (EMA)-type processes of the trailing price history, yielding a Moving Average Convergence Divergence (MACD)-type signal, along with a deterministic Volterra correction. Under logarithmic, power, and exponential utility, we derive candidate optimal strategies in explicit feedback form and establish admissibility and verification results. In particular, the results provide a mathematical foundation for the endogenous emergence of MACD-type trading signals as estimators of latent drift information contained in observed price paths.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-02T04:56:40Z</published>
+    <arxiv:comment>24 pages. Presented at Quantitative Finance Conference 2026</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Dannin J. Eccles</name>
+    </author>
+    <author>
+      <name>Roger Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01550v1</id>
+    <title>Is Trend Still Your Friend?: A Microstructural Account of the Demise of Short-Term Trend-Following</title>
+    <updated>2026-07-02T00:16:17Z</updated>
+    <link href="https://arxiv.org/abs/2607.01550v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01550v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Systematic trend following has, on average, been profitable for at least two centuries; yet since approximately 2009, short-term trends have ceased to deliver reliable returns. Using a cross-section of roughly 100 liquid futures contracts spanning 1995-2025, together with an industry-representative CTA proxy, we document the break and characterise its dependence on signal speed and asset class. We evaluate four candidate explanations - capacity constraints, market electronification, a regime change in CTA-versus-order-flow interactions, and a microstructural mechanism - and find that the first three fail on grounds of timing, magnitude, or cross-sectional heterogeneity.
+  Our central empirical finding is that the cross-sectional variable distinguishing degraded from surviving trends is the volatility-normalised tick size: post-2008 trend PnL has collapsed on small-tick contracts across all signal horizons, while remaining essentially intact on large-tick ones. Neither asset class nor liquidity replicates this dichotomy.
+  We interpret this result through a self-fulfilling feedback loop that, in our view, lies at the heart of the trend anomaly itself: trend signals trigger directional trades, whose market impact reinforces the very price moves that generated the signal. Both the profitability and the persistence of trend are sustained by this impact channel, which requires that trend followers can execute aggressively at reasonable cost. We argue that the post-crisis transition to HFT-dominated market making, whose liquidity-withdrawal behaviour in front of predictable directional flow has sharply contrasting consequences for sparse (small-tick) and dense (large-tick) limit order books, has broken this loop on small-tick contracts. On large-tick contracts, residual depth remains sufficient, and the loop continues to operate.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-02T00:16:17Z</published>
+    <arxiv:comment>20 pages, 21 figures, 11 pages of appendices</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Jutta G. Kurth</name>
+    </author>
+    <author>
+      <name>Zoltan Eisler</name>
+    </author>
+    <author>
+      <name>Adam Rej</name>
+    </author>
+    <author>
+      <name>Jean-Philippe Bouchaud</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00883v1</id>
+    <title>Tail Risk Management with Puts and Trend Following: A CVaR Framework for Crashes and Drawdowns</title>
+    <updated>2026-07-01T12:50:52Z</updated>
+    <link href="https://arxiv.org/abs/2607.00883v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00883v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tail-risk management is not only an instrument-selection problem. It is an allocation problem across loss mechanisms: abrupt crash states, volatility repricing, and persistent drawdowns require different forms of protection. This paper develops a continuous-time CVaR framework that places two common protection sleeves -- long out-of-the-money put options and systematic trend-following overlays -- inside one coherent tail-risk mandate. The option sleeve is modeled as a marked-to-market traded asset, so premium drag, diffusion exposure, and jump repricing enter through its physical return process rather than through inconsistent terminal-payoff accounting. The resulting Markov state contains wealth, spot, stochastic variance, and an exponentially weighted log-return signal, and we derive the associated Hamilton--Jacobi--Bellman equation in viscosity form. The main analytical separation is temporal: convex insurance reprices immediately on jump impact, whereas trend following is late on the first shock because its signal must cross zero, but becomes increasingly defensive during persistent drawdowns without requiring fresh option premium. We then give sufficient and local conditions for an interior hybrid allocation, derive a CVaR policy-gradient identity, and introduce a four-axis diagnostic layer separating conditional convexity, tail-event reliability, non-stress carry, and drawdown persistence. Stylized Monte Carlo experiments illustrate the mechanism: fixed equal-weight hybrids and grid-optimized hybrids reduce terminal CVaR relative to either pure sleeve in the reported regimes, while the exact weight location remains calibration-dependent. The contribution is a transparent risk-management framework for deciding how much convex crash protection and how much signal-driven drawdown protection a mandate should hold.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T12:50:52Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Miquel Noguer I Alonso</name>
+    </author>
+    <author>
+      <name>Ali Al Fallouji</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08379v1</id>
+    <title>TT-DAC-PS: Twin-Target Deterministic Actor-Critic with Policy Smoothing for Optimal Trade Execution</title>
+    <updated>2026-06-07T00:20:29Z</updated>
+    <link href="https://arxiv.org/abs/2606.08379v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08379v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study addresses the optimal execution of large stock sell programs by introducing TT-DAC-PS (Twin-Target Deterministic Actor-Critic with Policy Smoothing), a deterministic actor-critic architecture that combines twin exponential-moving-average critic targets with pessimistic min backup, TD3-style target policy smoothing noise, delayed actor updates, and conservative Q regularisation to curb overestimation. Exploration uses Ornstein-Uhlenbeck (OU) noise with a hybrid schedule: deterministic episode-wise decay, variance-guided adjustment based on recent reward dispersion, and a Soft Actor-Critic (SAC)-style temperature that is learned and mapped to the noise scale. The environment integrates Almgren-Chriss (AC) trade impact with Limit Order Book (LOB) prices and volumes, normalised state features, per-step volume participation caps, and a utility-based reward. The trade execution algorithm is applied to LOB data for ten U.S. stocks. Performance is assessed against reinforcement-learning baseline algorithms, including Proximal Policy Optimisation (PPO), Soft Actor-Critic (SAC), and Advantage Actor-Critic (A2C), as well as alternative trade execution algorithms, including Time-Weighted Average Price (TWAP), Volume-Weighted Average Price (VWAP), and AC. The proposed model consistently reduces mean implementation shortfall percentage with competitive variance, outperforming classical baselines and standard reinforcement-learning benchmark models.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-07T00:20:29Z</published>
+    <arxiv:comment>21 pages, 1 figure, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ilia Zaznov</name>
+    </author>
+    <author>
+      <name>Atta Badii</name>
+    </author>
+    <author>
+      <name>Julian Kunkel</name>
+    </author>
+    <author>
+      <name>Alfonso Dufour</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.17275v1</id>
+    <title>A Hybrid Gaussian Process Regression Framework for Stable Volatility-Covariance Estimation: Evidence from Global Equity Indices</title>
+    <updated>2026-05-17T05:52:54Z</updated>
+    <link href="https://arxiv.org/abs/2605.17275v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.17275v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurate forecasting of the Volatility-Covariance Matrix (VCV) is central to regulatory capital adequacy processes such as the Internal Capital Adequacy Assessment Process (ICAAP) and the Comprehensive Capital Analysis and Review (CCAR). Traditional econometric models, including GARCH-family and Exponentially Weighted Moving Average (EWMA) approaches, suffer from parametric rigidity, distributional assumptions, and numerical instability under stress, leading to systematic underestimation of tail risk. This paper proposes and validates a novel Hybrid Gaussian Process Regression-Historical Simulation (GPR-HS) framework for estimating Value-at-Risk (VaR) and Expected Shortfall (ES) across a diversified portfolio of seven major global equity indices. The framework decouples the VCV estimation problem: individual asset volatilities are modelled dynamically using Univariate GPR with a Matern 5/2 kernel, while inter-asset correlations are estimated via stable historical covariance. A key methodological contribution is the Aggressive Noise Initialization (ANI) strategy, which sets the initial White Noise kernel variance equal to the empirical variance of the training returns, ensuring Gram matrix positive-definiteness, regularization, and conservative, regulatory-compliant forecasts. Evaluated using an expanding window forward-chaining cross-validation scheme over June 2020 -June 2025, the GPR-HS framework achieves regulatory compliance in the majority of test splits; including a 100% ES pass rate at the portfolio level, while outperforming the static Historical VaR benchmark in 71.4% of univariate cases by Quadratic Loss and 100% of cases by violation count.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-17T05:52:54Z</published>
+    <arxiv:comment>Working paper. Replication code available at: https://colab.research.google.com/drive/1nrlSqmG10DNerNmEqGIh3EB9CcLWIgH9</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Ujjwala Vadrevu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.06919v1</id>
+    <title>Return Decomposition of Hybrid Strategies in the Brazilian Market: Evidence of Genuine Alpha and Factor Exposure</title>
+    <updated>2026-05-09T19:02:12Z</updated>
+    <link href="https://arxiv.org/abs/2611.06919v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.06919v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper decomposes the return sources of a hybrid portfolio combining a fundamentalist screen - based on P/E, ROE, Net Margin, Current Ratio, and P/BV - with a moving-average crossover system (SMA 9/46), applied to the Brazilian stock exchange (B3) from January 2000 to December 2025 (300 monthly observations). CAPM and Fama-French three- and four-factor models estimated by OLS with heteroskedasticity-robust standard errors identify a positive and statistically significant Jensen alpha of 1.11% per month (p = 0.005) in the three-factor model. In the four-factor model with momentum, alpha remains significant (0.98% p.m.; p = 0.009), while momentum is not significant (p = 0.409). The central - and unexpected - finding is the non-significance of the HML factor (beta_h = 0.1266; p = 0.544): despite explicit value criteria, returns do not load on the value premium, likely because ROE and Net Margin tilt selection toward quality firms. By contrast, the SMB factor is highly significant (beta_s = 0.38; p = 0.000), and the portfolio displays a defensive profile (market beta approximately 0.58). Although the descriptive Sharpe ratio of the portfolio (0.443) exceeds that of the Ibovespa (0.039), the difference is not statistically significant under the Jobson-Korkie test (Z = 1.427; p = 0.154). These findings advance the debate on semi-strong efficiency in the Brazilian market and carry direct implications for active strategy pricing and disclosure.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-09T19:02:12Z</published>
+    <arxiv:comment>300 monthly observations (Jan/2000-Dec/2025). CAPM, Fama-French 3F and Carhart 4F models. OLS with robust standard errors. Jensen alpha: 1.11%/month (p=0.005). HML: p=0.544 (ns); SMB: p=0.000. Market beta approx 0.58. Sharpe difference vs Ibovespa not significant (Jobson-Korkie Z=1.427, p=0.154). Python scripts available</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Francisco Robson do Nascimento de Freitas</name>
+    </author>
+    <author>
+      <name>Felipe Macedo Zumba</name>
+    </author>
+    <author>
+      <name>Lucio Marassi</name>
+    </author>
+    <author>
+      <name>Jian Vingthor Souza Luna de Azevedo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.26063v1</id>
+    <title>A Volume-Price-Adjusted MACD Trading Strategy with Sensitivity Calibration for U.S. Equity Indices</title>
+    <updated>2026-04-28T18:59:42Z</updated>
+    <link href="https://arxiv.org/abs/2604.26063v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.26063v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Traditional moving average convergence divergence (MACD) trading rules are often constrained by signal lag and susceptibility to false signals. To address these limitations, this study develops a volume-price-adjusted MACD (VP-MACD) framework that incorporates volume, volatility, and intraday price structure into the conventional indicator, and introduces a sensitivity parameter to allow earlier trade entry and improve responsiveness to market movements. Using the S&amp;P 500, Nasdaq-100, and Dow Jones Industrial Average as representative U.S. equity indices, the model is calibrated over historical records from 2018 to 2022 and evaluated out of sample over 2023 to February 2026. The results indicate that the proposed framework generally delivers better economic performance than the baseline MACD strategy in terms of profitability, risk-adjusted return, and downside-risk control, while generating fewer but more selective trading signals. These findings suggest that incorporating additional market information into technical trading rules may enhance signal quality in U.S. equity index markets.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-28T18:59:42Z</published>
+    <arxiv:comment>33 pages, 10 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Luyun Lin</name>
+    </author>
+    <author>
+      <name>Lixing Lin</name>
+    </author>
+    <author>
+      <name>Zhen Zhang</name>
+    </author>
+    <author>
+      <name>Moxuan Zheng</name>
+    </author>
+    <author>
+      <name>Yiqing Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00854v1</id>
+    <title>Dynamics of Periodic Bubbles and Crashes: Modeling Market Overheating and Panic Selling via Cubic Momentum</title>
+    <updated>2026-04-21T00:17:00Z</updated>
+    <link href="https://arxiv.org/abs/2605.00854v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00854v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a simple and parsimonious discrete-time simulation model to describe the endogenous formation and periodic collapse of financial bubbles. While existing literature has extensively explored the statistical properties of locally explosive bubble dynamics, capturing the micro-level interplay of investor herd behavior and panic selling within a unified framework remains a challenge. Our model addresses this by introducing a cubic function of market momentum to determine the balance of trading directions. This mechanism drives both trend-following behavior during the bubble phase and sudden market crashes when the momentum exceeds a critical threshold. Furthermore, inspired by the self-exciting nature of the Hawkes process, the model endogenizes``market frenzy" by linking trading frequency directly to the accumulated momentum. Simulation results demonstrate that this minimal setup successfully replicates the complex, nonlinear dynamics of bubbles, including simultaneous surges in liquidity and price, followed by dramatic crashes.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T00:17:00Z</published>
+    <arxiv:comment>12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Naohiro Yoshida</name>
+    </author>
+  </entry>
+</feed>

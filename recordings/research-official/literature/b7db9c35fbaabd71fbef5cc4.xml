@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-30T04:12:20Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2507.15876" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2507.15876</identifier>
+        <datestamp>2025-07-23</datestamp>
+            <setSpec>cs:cs:AI</setSpec>
+            <setSpec>q-fin:q-fin:PR</setSpec>
+            <setSpec>q-fin:q-fin:ST</setSpec>
+            <setSpec>q-fin:q-fin:TR</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2507.15876</id>
+        <created>2025-07-17</created>
+            <updated>2025-07-23</updated>
+        <authors>
+                <author>
+                    <keyname>Benhamou</keyname>
+                        <forenames>Eric</forenames>
+                </author>
+                <author>
+                    <keyname>Ohana</keyname>
+                        <forenames>Jean-Jacques</forenames>
+                </author>
+                <author>
+                    <keyname>Etienne</keyname>
+                        <forenames>Alban</forenames>
+                </author>
+                <author>
+                    <keyname>Guez</keyname>
+                        <forenames>Béatrice</forenames>
+                </author>
+                <author>
+                    <keyname>Setrouk</keyname>
+                        <forenames>Ethan</forenames>
+                </author>
+                <author>
+                    <keyname>Jacquot</keyname>
+                        <forenames>Thomas</forenames>
+                </author>
+        </authors>
+        <title>Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach</title>
+            <categories>cs.AI q-fin.PR q-fin.ST q-fin.TR</categories>
+            <comments>13 pages</comments>
+            <license>http://creativecommons.org/licenses/by/4.0/</license>
+            <abstract>Commodity Trading Advisors (CTAs) have historically relied on trend-following rules that operate on vastly different horizons from long-term breakouts that capture major directional moves to short-term momentum signals that thrive in fast-moving markets. Despite a large body of work on trend following, the relative merits and interactions of short-versus long-term trend systems remain controversial. This paper adds to the debate by (i) dynamically decomposing CTA returns into short-term trend, long-term trend and market beta factors using a Bayesian graphical model, and (ii) showing how the blend of horizons shapes the strategy&#39;s risk-adjusted performance.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

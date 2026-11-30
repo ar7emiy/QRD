@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/P61D4vAJ8gf29zkcHPjSiZGbNI8</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"market timing" AND (abs:"S&amp;P 500" OR abs:"equity" OR abs:"stock") )&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22market+timing%22+AND+(abs:%22S%26P+500%22+OR+(abs:%22equity%22+OR+abs:%22stock%22)))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>16</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.08896v1</id>
+    <title>XGBoost Forecasting of NEPSE Index Log Returns with Walk Forward Validation</title>
+    <updated>2026-01-13T15:22:08Z</updated>
+    <link href="https://arxiv.org/abs/2601.08896v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.08896v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study develops a robust machine learning framework for one-step-ahead forecasting of daily log-returns in the Nepal Stock Exchange (NEPSE) Index using the XGBoost regressor. A comprehensive feature set is engineered, including lagged log-returns (up to 30 days) and established technical indicators such as short- and medium-term rolling volatility measures and the 14-period Relative Strength Index. Hyperparameter optimization is performed using Optuna with time-series cross-validation on the initial training segment. Out-of-sample performance is rigorously assessed via walk-forward validation under both expanding and fixed-length rolling window schemes across multiple lag configurations, simulating real-world deployment and avoiding lookahead bias. Predictive accuracy is evaluated using root mean squared error, mean absolute error, coefficient of determination (R-squared), and directional accuracy on both log-returns and reconstructed closing prices. Empirical results show that the optimal configuration, an expanding window with 20 lags, outperforms tuned ARIMA and Ridge regression benchmarks, achieving the lowest log-return RMSE (0.013450) and MAE (0.009814) alongside a directional accuracy of 65.15%. While the R-squared remains modest, consistent with the noisy nature of financial returns, primary emphasis is placed on relative error reduction and directional prediction. Feature importance analysis and visual inspection further enhance interpretability. These findings demonstrate the effectiveness of gradient boosting ensembles in modeling nonlinear dynamics in volatile emerging market time series and establish a reproducible benchmark for NEPSE Index forecasting.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-13T15:22:08Z</published>
+    <arxiv:comment>9 pages, 4 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sahaj Raj Malla</name>
+    </author>
+    <author>
+      <name>Shreeyash Kayastha</name>
+    </author>
+    <author>
+      <name>Rumi Suwal</name>
+    </author>
+    <author>
+      <name>Harish Chandra Bhandari</name>
+    </author>
+    <author>
+      <name>Rajendra Adhikari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.23619v2</id>
+    <title>Overparametrized models with posterior drift</title>
+    <updated>2026-05-11T19:39:34Z</updated>
+    <link href="https://arxiv.org/abs/2506.23619v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.23619v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper investigates the impact of posterior drift on out-of-sample forecasting accuracy in overparametrized machine learning models. We document the loss in performance when the loadings of the data generating process change between the training and testing samples. This matters crucially in settings in which regime changes are likely to occur, for instance, in financial markets. Applied to equity premium forecasting, our results underline the sensitivity of a market timing strategy to sub-periods and to the bandwidth parameters that control the complexity of the model. For the average investor, we find that focusing on holding periods of 15 years can generate very heterogeneous returns, especially for small bandwidths. Large bandwidths yield much more consistent outcomes, but are far less appealing from a risk-adjusted return standpoint. All in all, our findings tend to recommend cautiousness when resorting to large linear models for stock market predictions.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-30T08:31:15Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Guillaume Coqueret</name>
+    </author>
+    <author>
+      <name>Martial Laguerre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.01843v1</id>
+    <title>Optimizing Time Series Forecasting: A Comparative Study of Adam and Nesterov Accelerated Gradient on LSTM and GRU networks Using Stock Market data</title>
+    <updated>2024-09-28T08:35:19Z</updated>
+    <link href="https://arxiv.org/abs/2410.01843v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.01843v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Several studies have discussed the impact different optimization techniques in the context of time series forecasting across different Neural network architectures. This paper examines the effectiveness of Adam and Nesterov's Accelerated Gradient (NAG) optimization techniques on LSTM and GRU neural networks for time series prediction, specifically stock market time-series. Our study was done by training LSTM and GRU models with two different optimization techniques - Adam and Nesterov Accelerated Gradient (NAG), comparing and evaluating their performance on Apple Inc's closing price data over the last decade. The GRU model optimized with Adam produced the lowest RMSE, outperforming the other model-optimizer combinations in both accuracy and convergence speed. The GRU models with both optimizers outperformed the LSTM models, whilst the Adam optimizer outperformed the NAG optimizer for both model architectures. The results suggest that GRU models optimized with Adam are well-suited for practitioners in time-series prediction, more specifically stock price time series prediction producing accurate and computationally efficient models. The code for the experiments in this project can be found at https://github.com/AhmadMak/Time-Series-Optimization-Research Keywords: Time-series Forecasting, Neural Network, LSTM, GRU, Adam Optimizer, Nesterov Accelerated Gradient (NAG) Optimizer</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-28T08:35:19Z</published>
+    <arxiv:comment>12 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Ahmad Makinde</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.14063v1</id>
+    <title>DiffSTOCK: Probabilistic relational Stock Market Predictions using Diffusion Models</title>
+    <updated>2024-03-21T01:20:32Z</updated>
+    <link href="https://arxiv.org/abs/2403.14063v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.14063v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we propose an approach to generalize denoising diffusion probabilistic models for stock market predictions and portfolio management. Present works have demonstrated the efficacy of modeling interstock relations for market time-series forecasting and utilized Graph-based learning models for value prediction and portfolio management. Though convincing, these deterministic approaches still fall short of handling uncertainties i.e., due to the low signal-to-noise ratio of the financial data, it is quite challenging to learn effective deterministic models. Since the probabilistic methods have shown to effectively emulate higher uncertainties for time-series predictions. To this end, we showcase effective utilisation of Denoising Diffusion Probabilistic Models (DDPM), to develop an architecture for providing better market predictions conditioned on the historical financial indicators and inter-stock relations. Additionally, we also provide a novel deterministic architecture MaTCHS which uses Masked Relational Transformer(MRT) to exploit inter-stock relations along with historical stock features. We demonstrate that our model achieves SOTA performance for movement predication and Portfolio management.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-21T01:20:32Z</published>
+    <arxiv:comment>Accepted for presentation to the 2024 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP 2024), Seoul, Korea</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Divyanshu Daiya</name>
+    </author>
+    <author>
+      <name>Monika Yadav</name>
+    </author>
+    <author>
+      <name>Harshit Singh Rao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.15247v1</id>
+    <title>Information Content of Financial Youtube Channel: Case Study of 3PROTV and Korean Stock Market</title>
+    <updated>2023-11-26T09:33:14Z</updated>
+    <link href="https://arxiv.org/abs/2311.15247v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.15247v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the information content of 3PROTV, a south Korean financial youtube channel. In our sample we found evidence for the hypothesis that the channel have information content on stock selection, but only on negative sentiment. Positively mentioned stock had pre-announcement spike followed by steep fall in stock price around announcement period. Negatively mentioned stock started underperforming around the announcement period, with underreaction dynamics in post-announcement period. In the area of market timing, we found that change of sentimental tone of 3PROTV than its historical average predicts the lead value of Korean market portfolio return. Its predictive power cannot be explained by future change in news sentiment, future short term interest rate, and future liquidity risk.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-26T09:33:14Z</published>
+    <arxiv:comment>9 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>HyeonJun Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.01642v1</id>
+    <title>Construct sparse portfolio with mutual fund's favourite stocks in China A share market</title>
+    <updated>2023-04-24T09:40:44Z</updated>
+    <link href="https://arxiv.org/abs/2305.01642v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.01642v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Unlike developed market, some emerging markets are dominated by retail and unprofessional trading. China A share market is a good and fitting example in last 20 years. Meanwhile, lots of research show professional investor in China A share market continuously generate excess return compare with total market index. Specifically, this excess return mostly come from stock selectivity ability instead of market timing. However for some reason such as fund capacity limit, fund manager change or market regional switch, it is very hard to find a fund could continuously beat market. Therefore, in order to get excess return from mutual fund industry, we use quantitative way to build the sparse portfolio that take advantage of favorite stocks by mutual fund in China A market. Firstly we do the analysis about favourite stocks by mutual fund and compare the different method to construct our portfolio. Then we build a sparse stock portfolio with constraint on both individual stock and industry exposure using portfolio optimizer to closely track the partial equity funds index 930950.CSI with median 0.985 correlation. This problem is much more difficult than tracking full information index or traditional ETF as higher turnover of mutual fund, just first 10 holding of mutual fund available and fund report updated quarterly with 15 days delay. Finally we build another low risk and balanced sparse portfolio that consistently outperform benchmark 930950.CSI.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-24T09:40:44Z</published>
+    <arxiv:comment>Portfolio construction, Sparsity, Index tracking, Mutual fund, China A share market</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Ke Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.10244v1</id>
+    <title>Effect of Share Capital on Financial Growth of Non-Financial Firms Listed at the Nairobi Securities Exchange</title>
+    <updated>2021-08-23T15:34:22Z</updated>
+    <link href="https://arxiv.org/abs/2108.10244v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.10244v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Purpose: A significant number of the non-financial firms listed at the Nairobi Securities Exchange (NSE) have been experiencing declining financial performance which deters investors from investing in such firms. The lenders are also not willing to lend to such firms. As such, the firms struggle to raise funds for their operations. Prudent financing decisions can lead to financial growth of the firm. The purpose of this study is to assess the effect of Share capital on financial growth of Non-financial firms listed at the Nairobi Securities Exchange. Financial firms were excluded because of their specific sector characteristics and stringent regulatory framework. The study is guided by Market Timing Theory and Theory of Growth of the Firm. Methodology: Explanatory research design was adopted. The target population of the study comprised of 45 non-financial firms listed at NSE for a period of ten years from 2008 to 2017. The study conducted both descriptive statistics analysis and panel data analysis. Findings: The result indicates that, share capital explains 32.73% and 11.62% of variations in financial growth as measure by growth in earnings per share and growth in market capitalization respectively. Share capital positively and significantly influences financial growth as measured by both growth in earnings per share and growth in market capitalization. Implications: The study recommends for the Non-financial firms to utilize equity financing as a way of raising capital for major expansions, asset growth or acquisitions which may require heavy funding. In this way, firms will be assured of improved performance as well as high financial growth. The study also recommends for substantial firm financing through equity. Value: Equity financing is important to any firm, if the proceeds are used to invest in projects which eventually bring growth to the firm.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-23T15:34:22Z</published>
+    <arxiv:comment>20 pages. arXiv admin note: substantial text overlap with arXiv:2011.03339, arXiv:2010.12596</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <arxiv:journal_ref>ISSN 2522-3186 2021</arxiv:journal_ref>
+    <author>
+      <name>David Haritone Shikumo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.06659v1</id>
+    <title>Financial Return Distributions: Past, Present, and COVID-19</title>
+    <updated>2021-07-14T12:49:00Z</updated>
+    <link href="https://arxiv.org/abs/2107.06659v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.06659v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyze the price return distributions of currency exchange rates, cryptocurrencies, and contracts for differences (CFDs) representing stock indices, stock shares, and commodities. Based on recent data from the years 2017--2020, we model tails of the return distributions at different time scales by using power-law, stretched exponential, and $q$-Gaussian functions. We focus on the fitted function parameters and how they change over the years by comparing our results with those from earlier studies and find that, on the time horizons of up to a few minutes, the so-called "inverse-cubic power-law" still constitutes an appropriate global reference. However, we no longer observe the hypothesized universal constant acceleration of the market time flow that was manifested before in an ever faster convergence of empirical return distributions towards the normal distribution. Our results do not exclude such a scenario but, rather, suggest that some other short-term processes related to a current market situation alter market dynamics and may mask this scenario. Real market dynamics is associated with a continuous alternation of different regimes with different statistical properties. An example is the COVID-19 pandemic outburst, which had an enormous yet short-time impact on financial markets. We also point out that two factors -- speed of the market time flow and the asset cross-correlation magnitude -- while related (the larger the speed, the larger the cross-correlations on a given time scale), act in opposite directions with regard to the return distribution tails, which can affect the expected distribution convergence to the normal distribution.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-14T12:49:00Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Entropy 2021, 23(7), 884</arxiv:journal_ref>
+    <author>
+      <name>Marcin Wątorek</name>
+    </author>
+    <author>
+      <name>Jarosław Kwapień</name>
+    </author>
+    <author>
+      <name>Stanisław Drożdż</name>
+    </author>
+    <arxiv:doi>10.3390/e23070884</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3390/e23070884" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2012.15410v1</id>
+    <title>Algorithms for Learning Graphs in Financial Markets</title>
+    <updated>2020-12-31T02:48:35Z</updated>
+    <link href="https://arxiv.org/abs/2012.15410v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2012.15410v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the past two decades, the field of applied finance has tremendously benefited from graph theory. As a result, novel methods ranging from asset network estimation to hierarchical asset selection and portfolio allocation are now part of practitioners' toolboxes. In this paper, we investigate the fundamental problem of learning undirected graphical models under Laplacian structural constraints from the point of view of financial market times series data. In particular, we present natural justifications, supported by empirical evidence, for the usage of the Laplacian matrix as a model for the precision matrix of financial assets, while also establishing a direct link that reveals how Laplacian constraints are coupled to meaningful physical interpretations related to the market index factor and to conditional correlations between stocks. Those interpretations lead to a set of guidelines that practitioners should be aware of when estimating graphs in financial markets. In addition, we design numerical algorithms based on the alternating direction method of multipliers to learn undirected, weighted graphs that take into account stylized facts that are intrinsic to financial data such as heavy tails and modularity. We illustrate how to leverage the learned graphs into practical scenarios such as stock time series clustering and foreign exchange network estimation. The proposed graph learning algorithms outperform the state-of-the-art methods in an extensive set of practical experiments. Furthermore, we obtain theoretical and empirical convergence results for the proposed algorithms. Along with the developed methodologies for graph learning in financial markets, we release an R package, called fingraph, accommodating the code and data to obtain all the experimental results.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-12-31T02:48:35Z</published>
+    <arxiv:comment>62 pages, 25 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>José Vinícius de Miranda Cardoso</name>
+    </author>
+    <author>
+      <name>Jiaxi Ying</name>
+    </author>
+    <author>
+      <name>Daniel Perez Palomar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1805.00268v1</id>
+    <title>Quantifying macroeconomic expectations in stock markets using Google Trends</title>
+    <updated>2018-05-01T10:35:26Z</updated>
+    <link href="https://arxiv.org/abs/1805.00268v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.00268v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Among other macroeconomic indicators, the monthly release of U.S. unemployment rate figures in the Employment Situation report by the U.S. Bureau of Labour Statistics gets a lot of media attention and strongly affects the stock markets. I investigate whether a profitable investment strategy can be constructed by predicting the likely changes in U.S. unemployment before the official news release using Google query volumes for related search terms. I find that massive new data sources of human interaction with the Internet not only improves U.S. unemployment rate predictability, but can also enhance market timing of trading strategies when considered jointly with macroeconomic data. My results illustrate the potential of combining extensive behavioural data sets with economic data to anticipate investor expectations and stock market moves.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-01T10:35:26Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Johannes Bock</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.05031v1</id>
+    <title>The Mathematics of Market Timing</title>
+    <updated>2017-12-13T22:24:36Z</updated>
+    <link href="https://arxiv.org/abs/1712.05031v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.05031v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Market timing is an investment technique that tries to continuously switch investment into assets forecast to have better returns. What is the likelihood of having a successful market timing strategy? With an emphasis on modeling simplicity, I calculate the feasible set of market timing portfolios using index mutual fund data for perfectly timed (by hindsight) all or nothing quarterly switching between two asset classes, US stocks and bonds over the time period 1993--2017. The historical optimal timing path of switches is shown to be indistinguishable from a random sequence. The key result is that the probability distribution function of market timing returns is asymetric, that the highest probability outcome for market timing is a below median return. Put another way, simple math says market timing is more likely to lose than to win---even before accounting for costs. The median of the market timing return probability distribution can be directly calculated as a weighted average of the returns of the model assets with the weights given by the fraction of time each asset has a higher return than the other. For the time period of the data the median return was close to, but not identical with, the return of a static 60:40 stock:bond portfolio. These results are illustrated through Monte Carlo sampling of timing paths within the feasible set and by the observed return paths of several market timing mutual funds.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-13T22:24:36Z</published>
+    <arxiv:comment>18 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <arxiv:journal_ref>Metcalfe G (2018) The mathematics of market timing. PLoS ONE 13(7): e0200561</arxiv:journal_ref>
+    <author>
+      <name>Guy Metcalfe</name>
+    </author>
+    <arxiv:doi>10.1371/journal.pone.0200561</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1371/journal.pone.0200561" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.07821v1</id>
+    <title>An Investigation of the Structural Characteristics of the Indian IT Sector and the Capital Goods Sector: An Application of the R Programming in Time Series Decomposition and Forecasting</title>
+    <updated>2017-05-14T12:27:41Z</updated>
+    <link href="https://arxiv.org/abs/1706.07821v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.07821v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series analysis and forecasting of stock market prices has been a very active area of research over the last two decades. Availability of extremely fast and parallel architecture of computing and sophisticated algorithms has made it possible to extract, store, process and analyze high volume stock market time series data very efficiently. In this paper, we have used time series data of the two sectors of the Indian economy: Information Technology and Capital Goods for the period January 2009 till April 2016 and have studied the relationships of these two time series with the time series of DJIA index, NIFTY index and the US Dollar to Indian Rupee exchange rate. We establish by graphical and statistical tests that while the IT sector of India has a strong association with DJIA index and the Dollar to Rupee exchange rate, the Indian CG sector exhibits a strong association with the NIFTY index. We contend that these observations corroborate our hypotheses that the Indian IT sector is strongly coupled with the world economy whereas the CG sector of India reflects internal economic growth of India. We also present several models of regression between the time series which exhibit strong association among them. The effectiveness of these models have been demonstrated by very low values of their forecasting errors.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-14T12:27:41Z</published>
+    <arxiv:comment>64 pages, 34 figures, 33 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Journal of Insurance and Financial Management, Vol 1, Issue 4 (2016), pp. 68 - 132</arxiv:journal_ref>
+    <author>
+      <name>Jaydip Sen</name>
+    </author>
+    <author>
+      <name>Tamal Datta Chaudhuri</name>
+    </author>
+    <arxiv:doi>10.36227/techrxiv.16640227.v1</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.36227/techrxiv.16640227.v1" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1106.5913v3</id>
+    <title>Renyi's information transfer between financial time series</title>
+    <updated>2012-01-27T08:58:09Z</updated>
+    <link href="https://arxiv.org/abs/1106.5913v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1106.5913v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we quantify the statistical coherence between financial time series by means of the Renyi entropy. With the help of Campbell's coding theorem we show that the Renyi entropy selectively emphasizes only certain sectors of the underlying empirical distribution while strongly suppressing others. This accentuation is controlled with Renyi's parameter q. To tackle the issue of the information flow between time series we formulate the concept of Renyi's transfer entropy as a measure of information that is transferred only between certain parts of underlying distributions. This is particularly pertinent in financial time series where the knowledge of marginal events such as spikes or sudden jumps is of a crucial importance. We apply the Renyian information flow to stock market time series from 11 world stock indices as sampled at a daily rate in the time period 02.01.1990 - 31.12.2009. Corresponding heat maps and net information flows are represented graphically. A detailed discussion of the transfer entropy between the DAX and S&amp;P500 indices based on minute tick data gathered in the period from 02.04.2008 to 11.09.2009 is also provided. Our analysis shows that the bivariate information flow between world markets is strongly asymmetric with a distinct information surplus flowing from the Asia-Pacific region to both European and US markets. An important yet less dramatic excess of information also flows from Europe to the US. This is particularly clearly seen from a careful analysis of Renyi information flow between the DAX and S&amp;P500 indices.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-06-29T11:45:57Z</published>
+    <arxiv:comment>35 pages, 16 figure, RevTeX4, revised version with minor changes, accepted to Physica A</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Physica A 391 (2012) 2971-2989</arxiv:journal_ref>
+    <author>
+      <name>Petr Jizba</name>
+    </author>
+    <author>
+      <name>Hagen Kleinert</name>
+    </author>
+    <author>
+      <name>Mohammad Shefaat</name>
+    </author>
+    <arxiv:doi>10.1016/j.physa.2011.12.064</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physa.2011.12.064" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0311372v2</id>
+    <title>Stochastic Cellular Automata Model for Stock Market Dynamics</title>
+    <updated>2005-11-24T01:19:29Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0311372v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0311372v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In the present work we introduce a stochastic cellular automata model in order to simulate the dynamics of the stock market. A direct percolation method is used to create a hierarchy of clusters of active traders on a two dimensional grid. Active traders are characterised by the decision to buy, (+1), or sell, (-1), a stock at a certain discrete time step. The remaining cells are inactive,(0). The trading dynamics is then determined by the stochastic interaction between traders belonging to the same cluster. Most of the stylized aspects of the financial market time series are reproduced by the model.</summary>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-11-17T06:54:44Z</published>
+    <arxiv:comment>17 pages and 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.dis-nn"/>
+    <author>
+      <name>M. Bartolozzi</name>
+    </author>
+    <author>
+      <name>A. W. Thomas</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.69.046112</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.69.046112" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/9803059v1</id>
+    <title>Fixed Points in Self-Similar Analysis of Time Series</title>
+    <updated>1998-03-05T16:30:38Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/9803059v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/9803059v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Two possible definitions of fixed points in the self-similar analysis of time series are considered. One definition is based on the minimal-difference condition and another, on a simple averaging. From studying stock market time series, one may conclude that these two definitions are practically equivalent. A forecast is made for the stock market indices for the end of March 1998.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1998-03-05T16:30:38Z</published>
+    <arxiv:comment>1 file, 6 pages, LaTex</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>S. Gluzman</name>
+    </author>
+    <author>
+      <name>V. I. Yukalov</name>
+    </author>
+  </entry>
+</feed>

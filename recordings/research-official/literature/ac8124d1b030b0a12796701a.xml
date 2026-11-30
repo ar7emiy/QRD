@@ -1,0 +1,316 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Ow9qp1k7ikME6YPIHzvF1/sNcoM</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"turn of the month" OR abs:"calendar anomaly" OR abs:"seasonal" OR abs:"day of the week")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:00Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22turn+of+the+month%22+OR+(abs:%22calendar+anomaly%22+OR+(abs:%22seasonal%22+OR+abs:%22day+of+the+week%22)))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>105</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15657v1</id>
+    <title>Global Seasonality Factor Investing</title>
+    <updated>2026-11-11T16:06:34Z</updated>
+    <link href="https://arxiv.org/abs/2611.15657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study seasonality as a factor for predicting risk-adjusted returns across global futures markets. We document five seasonality anomalies that, in aggregate, are pervasive across bond, commodity and equity markets. We demonstrate that each seasonality factor produces excess returns that are not reasonably explained by established global time series carry, momentum and skewness factors. We apply recent innovations in statistical learning and fit nonlinear seasonality models at the individual market level, thereby allowing each feature-market pair to express its unique seasonal prediction pattern. We discuss candidate economic rationales for the existence and persistence of each seasonality anomaly. Walk-forward out-of-sample testing demonstrates that fast-moving seasonal patterns, such as day-of-week and day-of-month, produce strong gross performance but with extremely high turnover, resulting in negative performance net of transaction costs. In contrast, slower-moving seasonal patterns, such as day-of-quarter, day-of-half-year and day-of-year, produce positive gross performance and, with the exception of day-of-quarter, positive net performance. An equal-weight ensemble of seasonality models produces an out-of-sample Sharpe ratio that is competitive with, and uncorrelated to, established global time series factor portfolios. Empirical results demonstrate that adding seasonality to a global factor portfolio increases the out-of-sample Sharpe ratio by approximately $30\%$ over the full evaluation period.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T16:06:34Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.23619v1</id>
+    <title>Cross-product Modelling in Continuous Intraday Electricity Markets via Hawkes Processes</title>
+    <updated>2026-10-16T15:30:01Z</updated>
+    <link href="https://arxiv.org/abs/2610.23619v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.23619v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As renewable energy integration accelerates, intraday continuous (IDC) electricity markets have become essential for short-term balancing. However, the simultaneous trading of overlapping contracts with varying granularities creates complex, hidden liquidity dependencies that are critical to market stability but remain poorly understood. This paper proposes a multivariate State-Dependent Hawkes Process (SDHP) to model cross-product liquidity dynamics between Quarter-Hourly and Hourly IDC contracts. To determine how cross-product effects vary under different market conditions, we classify the trading sessions into two distinct regimes: 'Normal' and 'Stressed', based on a composite metric of the bid-ask spread, mid-price volatility and queue imbalance. The model is calibrated on the first month of each quarter of 2024 using level 3 limit order book (LOB) data from the Dutch EPEX SPOT IDC market. We find that order flow is overwhelmingly self-driven, with roughly 95\% of orders arriving in reaction to earlier orders in both regimes. Cross-excitation runs mainly from the Quarter-Hourly to the Hourly contract, but this leadership weakens under stress: the ratio of cumulative cross-excitation falls from 2.8 to 1.5, so the two contracts influence each other almost equally. Stress also makes the Quarter-Hourly to Hourly channel much faster, cutting its mean lag from 6.05 to 0.93 seconds. The strong seasonal variation found in calm periods largely disappears under stress, where all four months converge to the same structure.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T15:30:01Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Ayoub Jhabli</name>
+    </author>
+    <author>
+      <name>Tarek Alskaif</name>
+    </author>
+    <author>
+      <name>Kwabena E. Bennin</name>
+    </author>
+    <author>
+      <name>Bedir Tekinerdogan</name>
+    </author>
+    <author>
+      <name>Joost M. E. Pennings</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.21145v1</id>
+    <title>Pricing American Commodity Options Under the Schwartz Two-Factor Model Using the Alternating Direction Explicit (ADE) Method</title>
+    <updated>2026-10-15T03:00:50Z</updated>
+    <link href="https://arxiv.org/abs/2610.21145v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.21145v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This project investigates the valuation of American commodity options using the Schwartz two-factor model. We employ the double-sweep Alternating Direction Explicit (ADE) method, an unconditionally stable (for diffusion) finite difference scheme that provides the efficiency of explicit marching with the stability typically reserved for implicit methods, and compare it with the single-sweep alternating variant of Saul'yev. We derive the governing partial differential equation (PDE) and transform the semi-infinite domain into a rectangular computational domain. Furthermore, we apply Fichera theory to determine boundary conditions at the limits of the spot price. Finally, we implement the solver in C++, validating the results first against the closed-form solution of the PDE and Monte Carlo as a European option, then apply the American early exercise constraint and benchmark against Longstaff-Schwartz Monte Carlo to analyze numerical accuracy and convergence. The framework is then extended, following feedback from a commodities trader to exercise on futures prices and use seasonal parameters.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-15T03:00:50Z</published>
+    <arxiv:comment>46 pages, 5 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Sanjith Prabhu</name>
+    </author>
+    <author>
+      <name>Daniel J. Duffy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.18435v1</id>
+    <title>How Well Do LLMs Perform in Peer Review? Evidence from Finance and Accounting</title>
+    <updated>2026-10-13T14:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.18435v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.18435v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Referees increasingly use large language models (LLMs), while finance and accounting journals disagree about whether to allow it. We ask which part of a referee's job the models can do. GPT-4o, whose training data end before the 2024 conference season, referees the papers presented at the 2024 AFA and NBER finance meetings, and we compare its verdicts with publication in the top-three finance journals over the next two years. Papers the model scores one standard deviation higher are 44\% more likely to be published, net of author reputation. The result is not driven by look-ahead bias, as the model does not recall the outcomes. The information comes from its judgements of correctness and exposition. Its judgements of originality and significance carry none, and a referee guide that stresses importance does not help. The split between correctness and contribution holds for accounting papers and for a newer model, GPT-5. LLMs can check whether research is right, but not whether it matters. The technical check can go to the model, while the judgement of contribution stays with people.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T14:11:35Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Hai Lu</name>
+    </author>
+    <author>
+      <name>Yichen Luo</name>
+    </author>
+    <author>
+      <name>Luping Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.12227v1</id>
+    <title>Seasonal Trading in Commodity Futures: Evidence from Regression and Singular Spectrum Signals</title>
+    <updated>2026-09-10T21:36:48Z</updated>
+    <link href="https://arxiv.org/abs/2609.12227v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.12227v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Commodity futures are shaped by harvest cycles, weather shocks, storage conditions, and seasonal demand, but it remains unclear whether recurring patterns yield robust out-of-sample trading profits. Existing research documents return seasonality in commodity futures as well as more complex seasonal structure, while leaving less evidence on how alternative seasonal models compare under common implementation constraints. This article compares dummy-variable regression (DVR), Singular Spectrum Analysis (SSA), and robust low-rank SSA (RLSSA) within a unified trading framework, including a volatility-normalised specification. Using monthly delivery-avoidance returns for 15 liquid commodity futures, the models are estimated on rolling ten-year windows and evaluated from 2016 to 2024 with transaction costs, an equal-weight long benchmark, and Maximum Entropy Bootstrap (MEB) assessment. Across 500 MEB paths, the benchmark has the strongest average full-period profile, with a cumulative return of 16.81%, a Sharpe ratio of 0.191, and a maximum drawdown of -0.414. Classical SSA has the strongest average model outcomes, but negative median cumulative returns and deep drawdowns indicate substantial path sensitivity. Volatility normalisation reduces the average DVR short loss but generally weakens SSA-based portfolios. None of the 18 approximate paired MEB Sharpe tests rejects after within-family Holm adjustment. Because MEB preserves each contract's temporal rank ordering, the assessment is conditional on observed timing rather than a timing-randomised seasonal null. The evidence does not establish robust benchmark outperformance and shows that model performance varies materially across market subperiods.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-10T21:36:48Z</published>
+    <arxiv:comment>24 pages, 2 figures, 10 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Ralph Kosch</name>
+    </author>
+    <author>
+      <name>Robin Forsberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.11505v1</id>
+    <title>Does a Structural Model Add Anything to the Closing Price? Calibrated forecasting, incremental information, and match leverage in the Italian Serie A</title>
+    <updated>2026-08-11T23:40:06Z</updated>
+    <link href="https://arxiv.org/abs/2608.11505v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.11505v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Studies of association-football forecasting routinely report three-way accuracy in the low fifties and present it as competitive with the betting market. Accuracy against a uniform benchmark answers the wrong question; the question worth asking is whether a model carries information a margin-free closing price has not already absorbed. We formalise that test as the fitted weight in a logarithmic opinion pool and apply it to nineteen complete Serie A seasons (7,220 matches).
+  The answer is negative and stable. A Dixon-Coles model with tuned exponential decay attains 53.4% accuracy and a Ranked Probability Score of 0.1972 against the market's 0.1905; the paired difference is +0.0067 (95% CI [0.0046, 0.0088]) and the market wins in all seven test seasons. The fitted pooling weight on the structural model is 0.000, and the log-loss profile is monotone increasing in that weight on validation and test alike, so this is a boundary solution, not an optimisation artefact. Refitting the same machinery to shots on target yields a variant earning weight 0.35 against the goals model -- it carries information the goals model lacks -- and 0.000 against the market. Two structural signals, each informative about the other, both priced.
+  The structural model is better calibrated than the market on the home-win margin (slope 0.995 versus 1.103) while clearly less sharp: the market's advantage is discrimination rather than honesty, which accuracy alone cannot distinguish.
+  Value lies not in a better forecast but in what is built on a calibrated one. We define match leverage, the change in a club's probability of achieving a season objective between winning and losing a fixture, and compute it for ACF Fiorentina: an away fixture against a relegation rival carried 2.25x the leverage of hosting the eventual champions.
+  The paper also documents and corrects errors in an earlier study of our own.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-11T23:40:06Z</published>
+    <arxiv:comment>16 pages, 5 figures. Code and data pipeline: https://github.com/pitcany/seriea-leverage</arxiv:comment>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Yannik Pitcan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.02002v2</id>
+    <title>Hawkes-Driven OTC Market Making: Volterra-Riccati Approximation</title>
+    <updated>2026-08-25T20:43:56Z</updated>
+    <link href="https://arxiv.org/abs/2608.02002v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.02002v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We formulate an over-the-counter (OTC) market-making problem in which request-for-quote (RFQ) arrivals are modelled by general Hawkes kernels and fills are controlled thinnings of the exogenous request flow. The modelling choice is motivated by spot-FX RFQ data: after filtering and transforming to seasonality-adjusted RFQ activity time, two-way activity in major currency pairs exhibits large fitted branching ratios and multi-scale persistence. For general Hawkes kernels the control problem is path-dependent: the relevant state contains the order-flow history, or equivalently the forward curve of conditional future RFQ intensities. Exact Markovian lifting is available for exponential kernels, but it becomes high-dimensional for mixtures of exponentials and impractical for long-memory kernels. We therefore develop a hierarchy of Volterra-Riccati approximations. The first level replaces random future request flow by its conditional Volterra forecast; the second adds a covariance correction for intensity uncertainty; the third updates the quote rule with the realized Hawkes memory, or equivalently with the post-request conditional forecast curve. The approximation hierarchy is validated in an exponential Hawkes benchmark, where the exact lifted HJB can be solved numerically. The state-feedback Volterra-Riccati policy closely tracks the exact benchmark, especially in directional regimes, while a memory-free Poisson policy suffers substantial regret. We then apply the same state-feedback rule to a power-law-like RFQ memory model. A directional RFQ burst changes the conditional forecast of future flow and is converted by the continuation-value shadow price into a persistent quote skew. The resulting endogenous OTC quote impact inherits the long-memory decay of the RFQ forecast response and improves inventory and P&amp;L risk control relative to a no-conditioning Poisson benchmark.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T10:04:12Z</published>
+    <arxiv:comment>24 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Alexander Barzykin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.05260v2</id>
+    <title>Extreme Value Analysis for Finite, Multivariate and Correlated Systems with Finance as an Example</title>
+    <updated>2026-09-15T12:49:17Z</updated>
+    <link href="https://arxiv.org/abs/2603.05260v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.05260v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Extreme values and the tail behavior of probability distributions are essential for quantifying and mitigating risk in complex systems of all kinds. In multivariate settings, accounting for correlations is crucial. Although extreme value analysis for infinite correlated systems remains an open challenge, we propose a practical framework for handling a large but finite number of correlated time series. We develop our approach for finance as a concrete example but emphasize its generality. We study the extremal behavior of high-frequency stock returns after rotating them into the eigenbasis of the correlation matrix. This separates and extracts various collective effects, including information on the correlated market as a whole and on correlated sectoral behavior from idiosyncratic features, while allowing us to use univariate tools of extreme value analysis. This holds even for high-frequency data where discretization effects normally complicate analysis. We employ a peaks-over-threshold approach and thereby fully avoid the analysis of block maxima. We estimate the tail shape of the rotated returns while explicitly accounting for nonstationarity, a key feature in finance and many other complex systems. Our framework facilitates tail risk estimation relative to larger trends and intraday seasonalities at both market and sectoral levels.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-05T15:10:54Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>J. Stat. Mech. (2026) 093402</arxiv:journal_ref>
+    <author>
+      <name>Benjamin Köhler</name>
+    </author>
+    <author>
+      <name>Anton J. Heckens</name>
+    </author>
+    <author>
+      <name>Thomas Guhr</name>
+    </author>
+    <arxiv:doi>10.1088/1742-5468/ae992c</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-5468/ae992c" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.18358v4</id>
+    <title>Forecasting the Evolving Composition of Inbound Tourism Demand: A Bayesian Compositional Time Series Approach Using Platform Booking Data</title>
+    <updated>2026-06-27T16:46:26Z</updated>
+    <link href="https://arxiv.org/abs/2602.18358v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.18358v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Understanding how the composition of guest origin markets evolves over time is critical for destination marketing organizations, hospitality businesses, and tourism planners. We develop and apply Bayesian Dirichlet autoregressive moving average (BDARMA) models to forecast the compositional dynamics of guest origin market shares using proprietary Airbnb booking data spanning 2017--2025 across four major destination regions. Our analysis reveals substantial pandemic-induced structural breaks in origin composition, with heterogeneous recovery patterns across markets. In our analysis, the BDARMA framework achieves the lowest forecast error for EMEA and competitive performance across destination regions, outperforming standard benchmarks including naïve forecasts, exponential smoothing, and SARIMA on log-ratio transformed data in compositionally complex markets. For EMEA destinations, BDARMA achieves 27% lower forecast error than naïve methods ($p &lt; 0.001$), with the greatest gains where multiple origin markets compete in the 5-25% share range. By modeling compositions directly on the simplex with a Dirichlet likelihood and incorporating seasonal variation in both mean and precision parameters, our approach produces coherent forecasts that respect the unit-sum constraint while capturing complex temporal dependencies. The methodology provides destination stakeholders with probabilistic forecasts of source market shares, enabling more informed strategic planning for marketing resource allocation, infrastructure investment, and crisis response.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-20T17:09:05Z</published>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Harrison Katz</name>
+    </author>
+    <arxiv:doi>10.3390/forecast8040074</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3390/forecast8040074" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.12175v2</id>
+    <title>Distributional Fitting and Tail Analysis of Lead-Time Compositions: Nights vs. Revenue on Airbnb</title>
+    <updated>2026-02-27T21:39:10Z</updated>
+    <link href="https://arxiv.org/abs/2601.12175v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.12175v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyze daily lead-time distributions for two Airbnb demand metrics, Nights Booked (volume) and Gross Booking Value (revenue), treating each day's allocation across 0-365 days as a compositional vector. The data span 2,557 days from January 2019 through December 2025 in a large North American region. Three findings emerge. First, GBV concentrates more heavily in mid-range horizons: beyond 90 days, GBV tail mass typically exceeds Nights by 20-50%, with ratios reaching 75% at the 180-day threshold during peak seasons. Second, Gamma and Weibull distributions fit comparably well under interval-censored cross-entropy. Gamma wins on 61% of days for Nights and 52% for GBV, with Weibull close behind at 38% and 45%. Lognormal rarely wins (&lt;3%). Nonparametric GAMs achieve 18-80x lower CRPS but sacrifice interpretability. Third, generalized Pareto fits suggest bounded tails for both metrics at thresholds below 150 days, though this may partly reflect right-truncation at 365 days; above 150 days, estimates destabilize. Bai-Perron tests with HAC standard errors identify five structural breaks in the Wasserstein distance series, with early breaks coinciding with COVID-19 disruptions. The results show that volume and revenue lead-time shapes diverge systematically, that simple two-parameter distributions capture daily pmfs adequately, and that tail inference requires care near truncation boundaries.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-17T21:36:17Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Harrison E. Katz</name>
+    </author>
+    <author>
+      <name>Jess Needleman</name>
+    </author>
+    <author>
+      <name>Liz Medina</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.07664v3</id>
+    <title>Crypto Pricing with Hidden Factors</title>
+    <updated>2026-07-16T18:28:18Z</updated>
+    <link href="https://arxiv.org/abs/2601.07664v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.07664v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We estimate risk premia in the cross-section of cryptocurrency returns using the Giglio-Xiu (2021) three-pass approach, allowing for omitted latent factors alongside observed stock-market and crypto-market factors. Using weekly data on a broad universe of large cryptocurrencies, we find that crypto expected returns load on both crypto-specific factors and selected equity-industry factors associated with technology and profitability, consistent with increased integration between crypto and traditional markets. In addition, we study non-tradable state variables capturing investor sentiment (Fear and Greed), speculative rotation (Altcoin Season Index), and security shocks (hacked value scaled by market capitalization), which are new to the literature. Relative to conventional Fama-MacBeth estimates, the latent-factor approach yields materially different premia for key factors, highlighting the importance of controlling for unobserved risks in crypto asset pricing.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-12T15:43:30Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Matthew Brigida</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.05085v3</id>
+    <title>Trading Electrons: Predicting DART Spread Spikes in ISO Electricity Markets</title>
+    <updated>2026-05-19T14:00:57Z</updated>
+    <link href="https://arxiv.org/abs/2601.05085v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.05085v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of forecasting and optimally trading day-ahead versus real-time (DART) price spreads in U.S. wholesale electricity markets. Building on the framework of Galarneau-Vincent et al., we extend spike prediction from a single zone to a multi-zone setting and treat both positive and negative DART spikes within a unified statistical model. To translate directional signals into economically meaningful positions, we develop a structural and market-consistent price impact model based on day-ahead bid stacks. This yields closed-form expressions for the optimal vector of zonal INC/DEC quantities, capturing asymmetric buy/sell impacts and cross-zone congestion effects. When applied to NYISO, the resulting impact-aware strategy significantly improves the risk-return profile relative to unit-size trading and highlights substantial heterogeneity across markets and seasons.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-08T16:31:39Z</published>
+    <arxiv:comment>40 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Emma Hubert</name>
+    </author>
+    <author>
+      <name>Dimitrios Lolas</name>
+    </author>
+    <author>
+      <name>Ronnie Sircar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20027v1</id>
+    <title>GIFfluence: A Visual Approach to Investor Sentiment and the Stock Market</title>
+    <updated>2025-12-23T03:39:26Z</updated>
+    <link href="https://arxiv.org/abs/2512.20027v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20027v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study dynamic visual representations as a proxy for investor sentiment about the stock market. Our sentiment index, GIFsentiment, is constructed from millions of posts in the Graphics Interchange Format (GIF) on a leading investment social media platform. GIFsentiment correlates with seasonal mood variations and the severity of COVID lockdowns. It is positively associated with contemporaneous market returns and negatively predicts returns for up to four weeks, even after controlling for other sentiment and attention measures. These effects are stronger among portfolios that are more susceptible to mispricing. GIFsentiment positively predicts trading volume, market volatility, and flows toward equity funds and away from debt funds. Our evidence suggests that GIFsentiment is a proxy for misperceptions that are later corrected.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T03:39:26Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Ming Gu</name>
+    </author>
+    <author>
+      <name>David Hirshleifer</name>
+    </author>
+    <author>
+      <name>Siew Hong Teoh</name>
+    </author>
+    <author>
+      <name>Shijia Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.10121v1</id>
+    <title>Workflow is All You Need: Escaping the "Statistical Smoothing Trap" via High-Entropy Information Foraging and Adversarial Pacing</title>
+    <updated>2025-12-10T22:13:55Z</updated>
+    <link href="https://arxiv.org/abs/2512.10121v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.10121v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Central to long-form text generation in vertical domains is the "impossible trinity" confronting current large language models (LLMs): the simultaneous achievement of low hallucination, deep logical coherence, and personalized expression. This study establishes that this bottleneck arises from existing generative paradigms succumbing to the Statistical Smoothing Trap, a phenomenon that overlooks the high-entropy information acquisition and structured cognitive processes integral to expert-level writing. To address this limitation, we propose the DeepNews Framework, an agentic workflow that explicitly models the implicit cognitive processes of seasoned financial journalists. The framework integrates three core modules: first, a dual-granularity retrieval mechanism grounded in information foraging theory, which enforces a 10:1 saturated information input ratio to mitigate hallucinatory outputs; second, schema-guided strategic planning, a process leveraging domain expert knowledge bases (narrative schemas) and Atomic Blocks to forge a robust logical skeleton; third, adversarial constraint prompting, a technique deploying tactics including Rhythm Break and Logic Fog to disrupt the probabilistic smoothness inherent in model-generated text. Experiments delineate a salient Knowledge Cliff in deep financial reporting: content truthfulness collapses when retrieved context falls below 15,000 characters, while a high-redundancy input exceeding 30,000 characters stabilizes the Hallucination-Free Rate (HFR) above 85%. In an ecological validity blind test conducted with a top-tier Chinese technology media outlet, the DeepNews system--built on a previous-generation model (DeepSeek-V3-0324)-achieved a 25% submission acceptance rate, significantly outperforming the 0% acceptance rate of zero-shot generation by a state-of-the-art (SOTA) model (GPT-5).</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-10T22:13:55Z</published>
+    <arxiv:comment>22 pages, 8 figures. Includes an ecological validity blind test where the Agentic Workflow achieved a 25% acceptance rate in top-tier media, decisively outperforming the SOTA Zero-shot baseline (0%). Features the DNFO-v5 ontology</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhongjie Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.18639v1</id>
+    <title>Distributional regression for seasonal data: an application to river flows</title>
+    <updated>2025-10-21T13:43:06Z</updated>
+    <link href="https://arxiv.org/abs/2510.18639v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.18639v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Risk assessment in casualty insurance, such as flood risk, traditionally relies on extreme-value methods that emphasizes rare events. These approaches are well-suited for characterizing tail risk, but do not capture the broader dynamics of environmental variables such as moderate or frequent loss events. To complement these methods, we propose a modelling framework for estimating the full (daily) distribution of environmental variables as a function of time, that is a distributional version of typical climatological summary statistics, thereby incorporating both seasonal variation and gradual long-term changes. Aside from the time trend, to capture seasonal variation our approach simultaneously estimates the distribution for each instant of the seasonal cycle, without explicitly modelling the temporal dependence present in the data. To do so, we adopt a framework inspired by GAMLSS (Generalized Additive Models for Location, Scale, and Shape), where the parameters of the distribution vary over the seasonal cycle as a function of explanatory variables depending only on the time of year, and not on the past values of the process under study. Ignoring the temporal dependence in the seasonal variation greatly simplifies the modelling but poses inference challenges that we clarify and overcome.
+  We apply our framework to daily river flow data from three hydrometric stations along the Fraser River in British Columbia, Canada, and analyse the flood of the Fraser River in early winter of 2021.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-21T13:43:06Z</published>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Samuel Perreault</name>
+    </author>
+    <author>
+      <name>Silvana M. Pesenti</name>
+    </author>
+    <author>
+      <name>Daniyal Shahzad</name>
+    </author>
+  </entry>
+</feed>

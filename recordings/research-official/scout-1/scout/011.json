@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_15539275765446559935",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"market timing\" AND (abs:\"S&P 500\" OR abs:\"equity\" OR abs:\"stock\")"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3u1LGCm7G9S2gY1J4VugIM0BSBkQ4XCsFXUaiSNp_q-grA2ZdNZd_xknZtN4-jcnL_T1Oh4FKGDHhfJvpKoJA3eIhu5CkLf-S9Nyt3RxRMT3DYUf2Yjhk0c0gghzlsIpCGL67YanMpdlqK0TxwD__o02CaD0wfpzBEPkhWJAVEADIfhmgmdrwmWEaXd_aQak7yrQ5iPLqv9"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 20475
+   }
+  ],
+  "cached_content_token_count": 20475,
+  "candidates_token_count": 57,
+  "prompt_token_count": 23283,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 23283
+   }
+  ],
+  "total_token_count": 23340
+ }
+}

@@ -88,6 +88,7 @@ def allowed_numbers(facts: dict, spec: dict) -> set[float]:
     out: set[float] = set(float(i) for i in range(11))
     src = {k: v for k, v in facts.items() if k not in ("curves", "allowed_numbers")}
     for v in list(_walk(src)) + list(_walk(spec)):
+        out.add(v)                              # the value exactly as stored (e.g. 0.0181)
         for nd in (0, 1, 2, 3):
             out.add(round(v, nd))
             out.add(round(v * 100, nd))         # 0.16 -> 16 (percent)
@@ -105,8 +106,12 @@ def _as_number(tok: str) -> float | None:
     tok = tok.lower().replace(",", "")
     if tok in WORDS:
         return float(WORDS[tok])
-    if "-" in tok and all(p in WORDS for p in tok.split("-")):         # twenty-one
-        return float(sum(WORDS[p] for p in tok.split("-")))
+    parts = tok.split("-")
+    if len(parts) > 1 and all(p in WORDS for p in parts):
+        total = 0
+        for p in parts:                                  # twenty-one = 21; two-hundred = 200
+            total = total * WORDS[p] if WORDS[p] == 100 and total else total + WORDS[p]
+        return float(total)
     try:
         return float(tok)
     except ValueError:
@@ -121,8 +126,12 @@ def check_claims(texts: list[str], facts: dict) -> list[str]:
         words = re.findall(r"[\w.-]+", t or "")
         for i, w in enumerate(words):
             v = _as_number(w)
-            ahead = [x.lower().rstrip(".") for x in words[i + 1:i + 5]]
-            if v is not None and any(x in ("trial", "trials") for x in ahead) and v not in ok:
+            # a count: a whole number up to 100 (not a year, not a decimal) a few words before "trials",
+            # as in "3 charged trials" or "nine cumulative research trials"
+            ahead = [x.lower().rstrip(".,;:") for x in words[i + 1:i + 5]]
+            if v is None or v != int(v) or not 0 <= v <= 100 or "." in w:
+                continue
+            if any(x in ("trial", "trials") for x in ahead) and v not in ok:
                 bad.append(f"'{' '.join(words[i:i + 5])}' (this study ran {facts.get('trials')} trials and was "
                            f"charged {facts.get('trials_charged')})")
     return bad

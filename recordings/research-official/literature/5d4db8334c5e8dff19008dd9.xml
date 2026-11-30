@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/OusvzQneCH51wcqC8dZCZgR0lH0</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.15646&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T12:55:42Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2611.15646" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15646v1</id>
+    <title>Idiosyncratic Market Effects in Global Time Series Momentum</title>
+    <updated>2026-11-11T15:56:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.15646v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15646v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series momentum is a pervasive explanatory factor in financial markets whereby a market's recent historical average return positively predicts future returns. Recent applications of statistical learning augment the traditional linear model definition with a more descriptive global nonlinear factor model. We extend the work of \citet{MoskowitzNonlinear} and demonstrate that models fit at the individual market level exhibit response curves that are distinct from the global factor model. We highlight the heterogeneity of forward market returns as a function of time series momentum and provide a framework that enables each feature-market pair to express its unique prediction behaviour. Empirical results demonstrate that, despite substantially smaller sample sizes, fitting nonlinear models to individual markets is a robust and often overlooked modelling approach that can result in a marginal improvement in out-of-sample performance.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T15:56:37Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+  </entry>
+</feed>

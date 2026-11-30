@@ -1,0 +1,31 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2611.15657\",\n  \"idea_id\": \"kernel-seasonality-equity\",\n  \"testable\": true,\n  \"score\": 0.85,\n  \"reason\": \"The paper provides an explicit, fully specified non-parametric Nadaraya-Watson kernel regression methodology applied to individual markets using daily calendar integer features (day-of-year, day-of-month, etc.) and forward volatility-adjusted returns, which can be applied directly to the US equity market index vs T-bills.\",\n  \"brief_markdown\": \"# Brief: kernel-regression calendar seasonality for US equity exposure\\n\\n**Origin:** adaptation of a published result on global futures to single-market US equity index timing.\\n\\n**Source:** Andrew Butler, Adam Butler, and Maciej Zawadzki, \\\"Global Seasonality Factor Investing\\\", arXiv:2611.15657 [q-fin.MF], November 2026.\\n\\n**Claim to test:** fitting a non-parametric Nadaraya-Watson kernel regression of forward volatility-adjusted returns on calendar periodicity features (specifically day-of-year and day-of-month) extracts persistent seasonal drift (\\\"Santa Claus rally\\\", \\\"sell in May\\\", month-end effects) that can profitably time equity market exposure.\\n\\n**Our constraints:**\\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\\n- No leverage, no shorting: weight between 0 and 1. The paper evaluates long/short volatility-targeted futures portfolios; an unlevered long/cash implementation tests whether seasonal forecast signals add value through timely de-risking or selective exposure.\\n- Decisions at close $t$, executed at close $t+1$ (the paper explicitly specifies a 2-day latency $l=2$, matching our next-close execution rule); trading costs included.\\n- Historical window from 1990 to the end of 2025; prospective period starts after today.\\n\\n**Paper's model and trading rule:**\\n- **Target variable:** For horizon $m$, forward volatility-adjusted return $y(t) = \\frac{1}{\\sqrt{m}} \\sum_{i=0}^{m-1} r(t+i+2) / \\hat{\\sigma}(t+i)$, where daily return is $r$ and $\\hat{\\sigma}$ is estimated via a 40-day exponential moving average of daily returns. Demeaned by historical training sample mean drift $\\hat{\\mu}$ to form normalized seasonal response $s(t) = y(t) - \\hat{\\mu}$.\\n- **Feature:** Integer calendar day within the period: Day-of-year $x(t) \\in [0, 365]$, Day-of-month $x(t) \\in [0, 30]$.\\n- **Kernel regression:** Nadaraya-Watson estimator with Gaussian kernel $\\kappa(u) = \\frac{1}{\\sqrt{2\\pi}} e^{-0.5 u^2}$ and fixed bandwidth $b = 0.50$ (on standardized or raw day index scale as specified). Local conditional estimate $\\hat{s}(t) = \\sum_j \\omega(x(j) - x(t)) s(j)$.\\n- **Signal & Weight:** Smooth the raw prediction $\\hat{s}(t)$ with an $m$-day moving average. For unlevered long/cash equity allocation: map the smoothed forecast to $[0, 1]$ exposure, e.g., weight $w_{t+1} = 1$ when forecast $> 0$, and $w_{t+1} = 0$ when forecast $\\le 0$ (or scaled proportionally to positive forecast percentiles).\\n- **Re-estimation:** Walk-forward refitting annually with an embargo of $m+1$ days.\\n\\n**Adaptation & Out-of-sample status:**\\nThe paper tested cross-asset futures (bonds, commodities, currencies, equity index futures) long/short. Applying this model to cash US equity total return long-only versus T-bills is out-of-sample for both asset structure and long-only constraint.\\n\\n**Trials:**\\n1. *Primary:* Day-of-year seasonality kernel regression ($x \\in [0, 365]$) using forecast horizon $m = 21$ days (1 month), refit annually, binary exposure (1 if forecast $> 0$, 0 otherwise). The paper documents day-of-year as producing the highest net Sharpe ratio (0.39) after costs.\\n2. *Secondary:* Multi-horizon ensemble of day-of-year models across horizons $m \\in \\{21, 63, 126\\}$, averaging standardized forecasts into continuous weight $w \\in [0, 1]$.\\n3. *Tertiary:* Day-of-month seasonality kernel regression ($x \\in [0, 30]$) with horizon $m = 5$ days, testing short-horizon turnaround effects.\\n\\n**What would count against it:** no positive factor-adjusted alpha against market buy-and-hold, underperformance net of transaction costs relative to a static exposure benchmark, or lack of out-of-sample persistence post-1995.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3tBvYRhNShxVhIBAOe5uINIhga3GB6xOVyzAsGA21YOrQeP04V3prUVU0SFHyGmdl4gjTvprnVdgwH-SxvMDbbWtprwHQkAefxV0ZMxjDb4zLlJOozUDC2uXSDSzF-QEfx8m0I-w6-eJ_-dHwpVqw_2jXoAqIC9M2-OZE_vZzVuVXXX4ybeedRuKyj0lxrZbzkSLhbVLpqx"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 13690
+   }
+  ],
+  "cached_content_token_count": 13690,
+  "candidates_token_count": 1174,
+  "prompt_token_count": 15734,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15734
+   }
+  ],
+  "total_token_count": 16908
+ }
+}

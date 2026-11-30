@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/EqR385m6oebNc+RcCkstgb178Vc</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"equity premium" AND (abs:"timing" OR abs:"predictability" OR abs:"forecast") )&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22equity+premium%22+AND+(abs:%22timing%22+OR+(abs:%22predictability%22+OR+abs:%22forecast%22)))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>23</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.08500v3</id>
+    <title>Estimating the Stochastic Discount Factor from Option Prices and Predicting the Equity Premium</title>
+    <updated>2026-09-26T13:37:07Z</updated>
+    <link href="https://arxiv.org/abs/2607.08500v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.08500v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a stochastic discount factor (SDF) scaled by time-varying volatility. By utilizing prices and market data implied solely from S\&amp;P 500 options, the proposed framework recovers a stable, non-monotonic SDF that captures the pure forward-looking expectations of market participants while mitigating observation noise. Our empirical analysis reveals that the SDF exhibits a distinctive hump on the shallow put side, which transitions into a more clearly defined W-shape as the time to maturity increases, identifying maturity as a key factor influencing the intensity of the central hump. We show that this structural feature can be theoretically rationalized by stochastic volatility dynamics under a constant market price of risk. The equity premium derived from the time-varying volatility scaled SDF demonstrates superior out-of-sample predictive performance relative to existing benchmarks, such as the Martin bounds.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-09T13:59:19Z</published>
+    <arxiv:comment>34 page, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Kenichiro Shiraya</name>
+    </author>
+    <author>
+      <name>Tomohisa Yamakami</name>
+    </author>
+    <author>
+      <name>Akira Yamazaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.16108v3</id>
+    <title>Short-horizon Duesenberry Equilibrium</title>
+    <updated>2026-08-13T05:43:11Z</updated>
+    <link href="https://arxiv.org/abs/2603.16108v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.16108v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a continuous-time general equilibrium framework for an infinite heterogeneous population whose household types are transported by a Brownian flow. Agents repeatedly solve short-horizon optimization problems over state-price-discounted consumption and wealth, which admit an endogenous relative-income criterion in equilibrium. For the resulting Radner-type equilibrium---a short-horizon Duesenberry equilibrium---we obtain a complete characterization and an existence theorem; market completeness and the absence of state-tame arbitrage emerge endogenously from market clearing.
+  Finally, the equity premium puzzle is shifted to a question about the volatility of aggregate total wealth, while the risk-free rate puzzle admits a plausible resolution.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-17T04:19:08Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Jaime Alberto Londoño</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.11687v2</id>
+    <title>Exact Value Solution to the Equity Premium Puzzle</title>
+    <updated>2026-03-13T12:02:20Z</updated>
+    <link href="https://arxiv.org/abs/2602.11687v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.11687v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This article's aim is to provide the solution to the equity premium puzzle without using calibrated values. Calibrated values of subjective time discount factor were used in my prior derived models because 4 variables were determined from 3 different equations. Furthermore, calculated values and risk behavior determination of my prior models were compatible with empirical literature. 4 unknown variables are now calculated from 4 different equations in the new derived model in this article. Subjective time discount factor and coefficient of relative risk aversion are found 0.9581 and 1.0319, respectively from the system of equations which are compatible with empirical studies. Micro and macro studies about CRRA value affirm each other for the first time in the literature. Furthermore, equity and risk-free asset investors are pinned down to be insufficient risk-loving, which can be considered a type of risk-averse behavior. Hence it can be said that calculated values and risk attitude determination align with empirical literature. This shows that derived model is valid and make CCAPM work without calibration.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-12T08:08:04Z</published>
+    <arxiv:comment>One discussion is revised. No result changes</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Atilla Aras</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20477v1</id>
+    <title>Switching between states and the COVID-19 turbulence</title>
+    <updated>2025-12-23T16:13:24Z</updated>
+    <link href="https://arxiv.org/abs/2512.20477v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20477v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Aarab (2020), I examine U.S. stock return predictability across economic regimes and document evidence of time-varying expected returns across market states in the long run. The analysis introduces a state-switching specification in which the market state is proxied by the slope of the yield curve, and proposes an Aligned Economic Index built from the popular predictors of Welch and Goyal (2008) (augmented with bond and equity premium measures). The Aligned Economic Index under the state-switching model exhibits statistically and economically meaningful in-sample ($R^2 = 5.9\%$) and out-of-sample ($R^2_{\text{oos}} = 4.12\%$) predictive power across both recessions and expansions, while outperforming a range of widely used predictors. In this work, I examine the added value for professional practitioners by computing the economic gains for a mean-variance investor and find substantial added benefit of using the new index under the state switching model across all market states. The Aligned Economic Index can thus be implemented on a consistent real-time basis. These findings are crucial for both academics and practitioners as expansions are much longer-lived than recessions. Finally, I extend the empirical exercises by incorporating data through September 2020 and document sizable gains from using the Aligned Economic Index, relative to more traditional approaches, during the COVID-19 market turbulence.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T16:13:24Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Financieel Forum Bank en Financiewezen 2021 1 pp 10-20</arxiv:journal_ref>
+    <author>
+      <name>Ilias Aarab</name>
+    </author>
+    <arxiv:doi>10.2139/ssrn.5958356</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2139/ssrn.5958356" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20460v2</id>
+    <title>The Aligned Economic Index &amp; The State Switching Model</title>
+    <updated>2025-12-29T02:59:07Z</updated>
+    <link href="https://arxiv.org/abs/2512.20460v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20460v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A growing empirical literature suggests that equity-premium predictability is state dependent, with much of the forecasting power concentrated around recessionary periods (Henkel et al., 2011; Dangl and Halling, 2012; Devpura et al., 2018). I study U.S. stock return predictability across economic regimes and document strong evidence of time-varying expected returns across both expansionary and contractionary states. I contribute in two ways. First, I introduce a state-switching predictive regression in which the market state is defined in real time using the slope of the yield curve. Relative to the standard one-state predictive regression, the state-switching specification increases both in-sample and out-of-sample performance for the set of popular predictors considered by Welch and Goyal (2008), improving the out-of-sample performance of most predictors in economically meaningful ways. Second, I propose a new aggregate predictor, the Aligned Economic Index, constructed via partial least squares (PLS). Under the state-switching model, the Aligned Economic Index exhibits statistically and economically significant predictive power in sample and out of sample, and it outperforms widely used benchmark predictors and alternative predictor-combination methods.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T15:55:10Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Financieel Forum Bank en Financiewezen 2020 3 pp 252-261</arxiv:journal_ref>
+    <author>
+      <name>Ilias Aarab</name>
+    </author>
+    <arxiv:doi>10.2139/ssrn.5933216</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2139/ssrn.5933216" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.17996v4</id>
+    <title>Solution to the Equity Premium Puzzle with Time-Varying Variables</title>
+    <updated>2026-04-02T07:57:27Z</updated>
+    <link href="https://arxiv.org/abs/2508.17996v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.17996v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The article's aim is to provide a solution to the equity premium puzzle with a derived model. The derived model which depends on Consumption Capital Asset Pricing Model gives a solution to the puzzle with the values of coefficient of relative risk aversion around 4.40 by assuming the subjective time discount factors as 0.97, 0.98 and 0.99. CRRA becomes around 4.11 when the subjective time discount factor is assumed 0.96. These values are found compatible with empirical literature. Moreover, the risk-free asset and equity investors are determined as insufficient risk-loving investors in 1977, which can be considered a type of risk-averse behavior. The risk attitude determination also confirms the validity of the model. Hence, it can be stated that calculated values and risk behavior determination demonstrate the correctness of the derived model because results are robust.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-25T13:05:50Z</published>
+    <arxiv:comment>Calculations now include results with STDF value of 0.96</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Atilla Aras</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.14986v1</id>
+    <title>Variable selection for minimum-variance portfolios</title>
+    <updated>2025-08-20T18:14:39Z</updated>
+    <link href="https://arxiv.org/abs/2508.14986v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.14986v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Machine learning (ML) methods have been successfully employed in identifying variables that can predict the equity premium of individual stocks. In this paper, we investigate if ML can also be helpful in selecting variables relevant for optimal portfolio choice. To address this question, we parameterize minimum-variance portfolio weights as a function of a large pool of firm-level characteristics as well as their second-order and cross-product transformations, yielding a total of 4,610 predictors. We find that the gains from employing ML to select relevant predictors are substantial: minimum-variance portfolios achieve lower risk relative to sparse specifications commonly considered in the literature, especially when non-linear terms are added to the predictor space. Moreover, some of the selected predictors that help decreasing portfolio risk also increase returns, leading to minimum-variance portfolios with good performance in terms of Shape ratios in some situations. Our evidence suggests that ad-hoc sparsity can be detrimental to the performance of minimum-variance characteristics-based portfolios.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-20T18:14:39Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Guilherme V. Moura</name>
+    </author>
+    <author>
+      <name>André P. Santos</name>
+    </author>
+    <author>
+      <name>Hudson S. Torrent</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.23619v2</id>
+    <title>Overparametrized models with posterior drift</title>
+    <updated>2026-05-11T19:39:34Z</updated>
+    <link href="https://arxiv.org/abs/2506.23619v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.23619v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper investigates the impact of posterior drift on out-of-sample forecasting accuracy in overparametrized machine learning models. We document the loss in performance when the loadings of the data generating process change between the training and testing samples. This matters crucially in settings in which regime changes are likely to occur, for instance, in financial markets. Applied to equity premium forecasting, our results underline the sensitivity of a market timing strategy to sub-periods and to the bandwidth parameters that control the complexity of the model. For the average investor, we find that focusing on holding periods of 15 years can generate very heterogeneous returns, especially for small bandwidths. Large bandwidths yield much more consistent outcomes, but are far less appealing from a risk-adjusted return standpoint. All in all, our findings tend to recommend cautiousness when resorting to large linear models for stock market predictions.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-30T08:31:15Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Guillaume Coqueret</name>
+    </author>
+    <author>
+      <name>Martial Laguerre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.16019v1</id>
+    <title>Quantile Predictions for Equity Premium using Penalized Quantile Regression with Consistent Variable Selection across Multiple Quantiles</title>
+    <updated>2025-05-21T21:05:08Z</updated>
+    <link href="https://arxiv.org/abs/2505.16019v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.16019v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper considers equity premium prediction, for which mean regression can be problematic due to heteroscedasticity and heavy-tails of the error. We show advantages of quantile predictions using a novel penalized quantile regression that offers a model for a full spectrum analysis on the equity premium distribution. To enhance model interpretability and address the well-known issue of crossing quantile predictions in quantile regression, we propose a model that enforces the selection of a common set of variables across all quantiles. Such a selection consistency is achieved by simultaneously estimating all quantiles with a group penalty that ensures sparsity pattern is the same for all quantiles. Consistency results are provided that allow the number of predictors to increase with the sample size. A Huberized quantile loss function and an augmented data approach are implemented for computational efficiency. Simulation studies show the effectiveness of the proposed approach. Empirical results show that the proposed method outperforms several benchmark methods. Moreover, we find some important predictors reverse their relationship to the excess return from lower to upper quantiles, potentially offering interesting insights to the domain experts. Our proposed method can be applied to other fields.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-21T21:05:08Z</published>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Shaobo Li</name>
+    </author>
+    <author>
+      <name>Ben Sherwood</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.15416v1</id>
+    <title>Option Pricing with Stochastic Volatility, Equity Premium, and Interest Rates</title>
+    <updated>2024-08-27T21:45:10Z</updated>
+    <link href="https://arxiv.org/abs/2408.15416v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.15416v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a new model for options pricing. The Black-Scholes-Merton (BSM) model plays an important role in financial options pricing. However, the BSM model assumes that the risk-free interest rate, volatility, and equity premium are constant, which is unrealistic in the real market. To address this, our paper considers the time-varying characteristics of those parameters. Our model integrates elements of the BSM model, the Heston (1993) model for stochastic variance, the Vasicek model (1977) for stochastic interest rates, and the Campbell and Viceira model (1999, 2001) for stochastic equity premium. We derive a linear second-order parabolic PDE and extend our model to encompass fixed-strike Asian options, yielding a new PDE. In the absence of closed-form solutions for any options from our new model, we utilize finite difference methods to approximate prices for European call and up-and-out barrier options, and outline the numerical implementation for fixed-strike Asian call options.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-27T21:45:10Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Nicole Hao</name>
+    </author>
+    <author>
+      <name>Echo Li</name>
+    </author>
+    <author>
+      <name>Diep Luong-Le</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.12856v1</id>
+    <title>Reference-dependent asset pricing with a stochastic consumption-dividend ratio</title>
+    <updated>2024-01-23T15:44:12Z</updated>
+    <link href="https://arxiv.org/abs/2401.12856v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.12856v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a discrete-time consumption-based capital asset pricing model under expectations-based reference-dependent preferences. More precisely, we consider an endowment economy populated by a representative agent who derives utility from current consumption and from gains and losses in consumption with respect to a forward-looking, stochastic reference point. First, we consider a general model in which the agent's preferences include both contemporaneous gain-loss utility, that is, utility from the difference between current consumption and previously held expectations about current consumption, and prospective gain-loss utility, that is, utility from the difference between intertemporal beliefs about future consumption. A semi-closed form solution for equilibrium asset prices is derived for this case. We then specialize to a model in which the agent derives contemporaneous gain-loss utility only, obtaining equilibrium asset prices in closed form. Extensive numerical experiments show that, with plausible values of risk aversion and loss aversion, our models can generate equity premia that match empirical estimates. Interestingly, the models turn out to be consistent with some well-known empirical facts, namely procyclical variation in the price-dividend ratio and countercyclical variation in the conditional expected equity premium and in the conditional volatility of the equity premium. Furthermore, we find that prospective gain-loss utility is necessary for the model to predict reasonable values of the price-dividend ratio.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-23T15:44:12Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Luca De Gennaro Aquino</name>
+    </author>
+    <author>
+      <name>Xuedong He</name>
+    </author>
+    <author>
+      <name>Moris Simon Strub</name>
+    </author>
+    <author>
+      <name>Yuting Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.08606v1</id>
+    <title>Forking paths in financial economics</title>
+    <updated>2023-11-25T12:18:45Z</updated>
+    <link href="https://arxiv.org/abs/2401.08606v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.08606v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We argue that spanning large numbers of degrees of freedom in empirical analysis allows better characterizations of effects and thus improves the trustworthiness of conclusions. Our ideas are illustrated in three studies: equity premium prediction, asset pricing anomalies and risk premia estimation. In the first, we find that each additional degree of freedom in the protocol expands the average range of $t$-statistics by at least 30%. In the second, we show that resorting to forking paths instead of bootstrapping in multiple testing raises the bar of significance for anomalies: at the 5% confidence level, the threshold for bootstrapped statistics is 4.5, whereas with paths, it is at least 8.2, a bar much higher than those currently used in the literature. In our third application, we reveal the importance of particular steps in the estimation of premia. In addition, we use paths to corroborate prior findings in the three topics. We document heterogeneity in our ability to replicate prior studies: some conclusions seem robust, others do not align with the paths we were able to generate.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-25T12:18:45Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Guillaume Coqueret</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.11423v2</id>
+    <title>The inverse Cox-Ingersoll-Ross process for parsimonious financial price modeling</title>
+    <updated>2023-06-19T02:58:19Z</updated>
+    <link href="https://arxiv.org/abs/2302.11423v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.11423v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a formulation to construct new classes of financial price processes based on the insight that the key variable driving prices $P$ is the earning-over-price ratio $γ\simeq 1/P$, which we refer to as the earning yield and is analogous to the yield-to-maturity of an equivalent perpetual bond. This modeling strategy is illustrated with the choice for real-time $γ$ in the form of the Cox-Ingersoll-Ross (CIR) process, which allows us to derive analytically many stylised facts of financial prices and returns, such as the power law distribution of returns, transient super-exponential bubble behavior, and the fat-tailed distribution of prices before bubbles burst. Our model sheds new light on rationalizing the excess volatility and the equity premium puzzles. The model is calibrated to five well-known historical bubbles in the US and China stock markets via a quasi-maximum likelihood method with the L-BFGS-B optimization algorithm. Using $φ$-divergence statistics adapted to models prescribed in terms of stochastic differential equations, we show the superiority of the CIR process for $γ_t$ against three alternative models.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-22T15:02:22Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Li Lin</name>
+    </author>
+    <author>
+      <name>Didier Sornette</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.13623v3</id>
+    <title>Publication Bias in Asset Pricing Research</title>
+    <updated>2023-09-21T14:26:27Z</updated>
+    <link href="https://arxiv.org/abs/2209.13623v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.13623v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Researchers are more likely to share notable findings. As a result, published findings tend to overstate the magnitude of real-world phenomena. This bias is a natural concern for asset pricing research, which has found hundreds of return predictors and little consensus on their origins.
+  Empirical evidence on publication bias comes from large scale meta-studies. Meta-studies of cross-sectional return predictability have settled on four stylized facts that demonstrate publication bias is not a dominant factor: (1) almost all findings can be replicated, (2) predictability persists out-of-sample, (3) empirical $t$-statistics are much larger than 2.0, and (4) predictors are weakly correlated. Each of these facts has been demonstrated in at least three meta-studies.
+  Empirical Bayes statistics turn these facts into publication bias corrections. Estimates from three meta-studies find that the average correction (shrinkage) accounts for only 10 to 15 percent of in-sample mean returns and that the risk of inference going in the wrong direction (the false discovery rate) is less than 10%.
+  Meta-studies also find that $t$-statistic hurdles exceed 3.0 in multiple testing algorithms and that returns are 30 to 50 percent weaker in alternative portfolio tests. These facts are easily misinterpreted as evidence of publication bias effects. We clarify these misinterpretations and others, including the conflating of ``mostly false findings'' with ``many insignificant findings,'' ``data snooping'' with ``liquidity effects,'' and ``failed replications'' with ``insignificant ad-hoc trading strategies.''
+  Meta-studies outside of the cross-sectional literature are rare. The four facts from cross-sectional meta-studies provide a framework for future research. We illustrate with a preliminary re-examination of equity premium predictability.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-27T18:39:34Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Andrew Y. Chen</name>
+    </author>
+    <author>
+      <name>Tom Zimmermann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.14405v2</id>
+    <title>Solution to the Equity Premium Puzzle Using the Sufficiency Factor of the Model</title>
+    <updated>2022-09-02T17:05:03Z</updated>
+    <link href="https://arxiv.org/abs/2110.14405v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.14405v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study provides the solution to the equity premium puzzle. The new model was developed by including the behavior of investors toward risk in financial markets in prior studies. The calculations of this newly tested model show that the value of the coefficient of relative risk aversion is 1.033526 by assuming the value of the subjective time discount factor to be 0.99. Since these values are compatible with the existing empirical studies, they confirm the validity of the newly derived model that provides the solution to the equity premium puzzle.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-27T12:57:20Z</published>
+    <arxiv:comment>36 pages, 3 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Atilla Aras</name>
+    </author>
+  </entry>
+</feed>

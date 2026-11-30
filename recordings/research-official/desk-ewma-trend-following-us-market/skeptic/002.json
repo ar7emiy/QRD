@@ -1,0 +1,20 @@
+{
+ "model_version": "gpt-6.1-terra",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"decision\": \"revise\",\n  \"summary\": \"The composite programs reference an input that the dataset does not provide or the programs derive.\",\n  \"issues\": [\n    {\n      \"severity\": \"blocking\",\n      \"category\": \"Composite implementation\",\n      \"description\": \"All four programs use mkt_excess, but the dataset provides mkt and rf, not a column named mkt_excess. None of the programs computes the subtraction specified in the signal rule.\",\n      \"fix\": \"Add a mkt_excess = mkt - rf node to each program, or explicitly use the dataset's Mkt-RF column.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"category\": \"Sizing description\",\n      \"description\": \"The continuous exit rule says exposure reduces toward zero as the signal drops below -1, but the specified formula is already zero at -1 and remains zero below it.\",\n      \"fix\": \"State that exposure decreases as the signal falls from 1 to -1 and is zero at or below -1.\"\n    }\n  ]\n}\n```"
+   }
+  ],
+  "role": "model"
+ },
+ "partial": false,
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cached_content_token_count": 0,
+  "candidates_token_count": 1213,
+  "prompt_token_count": 3010,
+  "thoughts_token_count": 972,
+  "total_token_count": 4223
+ }
+}

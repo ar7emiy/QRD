@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/7HiMqwPWciH5nA0wzmlAGdkIy0Y</id>
+  <title>arXiv Query: search_query=&amp;id_list=2606.20145&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T12:57:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2606.20145" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2606.20145v2</id>
+    <title>Volatility Forecasts with Market Trends</title>
+    <updated>2026-11-25T12:30:26Z</updated>
+    <link href="https://arxiv.org/abs/2606.20145v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.20145v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show how volatility forecasts for financial markets can be refined by accounting for the current trends in these markets. Empirically, volatilities tend to increase day after day in times of strong up- or down-trends. This effect is particularly pronounced during down-trends. We find that it can accurately be modeled by including quadratic polynomials of the current trend strength as explanatory factors. Such factors can improve the predictive power of a wide range of volatility models, ranging from linear EWMA-based models over GARCH models and range-based models to stochastic volatility models. Our results are based on a robust statistical analysis of three decades of daily futures prices across equity-, bond-, FX- and commodity markets.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-18T12:07:48Z</published>
+    <arxiv:comment>Significantly revised version with focus exclusively on volatility forecasting. The empirical analysis has been extended to GARCH- and other models. The key finding about the predictive power of trends remains unchanged. Previous sections on correlations, skewness, and kurtosis have been removed. 32 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Sara A. Safari</name>
+    </author>
+    <author>
+      <name>Christoph Schmidhuber</name>
+    </author>
+  </entry>
+</feed>

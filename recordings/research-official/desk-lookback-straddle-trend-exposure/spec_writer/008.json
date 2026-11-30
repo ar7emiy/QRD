@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_1111420153517529916",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"lookback-straddle-trend-exposure\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"Multi-Horizon Trend Exposure and De-risking for US Equities\",\n  \"economic_mechanism\": \"Benhamou et al. (2025) demonstrate that trend-following rules across short-term (10 to 60 days) and long-term (up to 500 days) lookbacks capture directional momentum and provide convex drawdown protection in futures markets. When applied to an unlevered long-only US equity account, allocating between equities and cash (T-bills) based on multi-horizon trailing return trends acts as an adaptive de-risking filter. By averaging binary trend signals over distinct lookback horizons (10, 20, 40, 60 days), the strategy creates an unlevered allocation in {0, 0.25, 0.50, 0.75, 1.0}. This discrete ensemble smooths portfolio transitions, curtails excessive turnover, and cuts equity exposure during sustained market downturns while maintaining equity participation during bull regimes.\",\n  \"falsification\": [\n    \"The primary multi-horizon trend strategy fails to achieve a positive holdout Sharpe ratio after trading costs.\",\n    \"The holdout Sharpe ratio of the primary strategy does not exceed the Sharpe ratio of an exposure-matched buy-and-hold portfolio (with identical average market exposure).\",\n    \"The annualized alpha against the Fama-French 3-factor plus Momentum model has a t-statistic below 2.0.\",\n    \"The Deflated Sharpe Ratio (DSR) is below 0.95 across the evaluated trials.\",\n    \"The Probability of Backtest Overfitting (PBO) exceeds 0.20 when evaluated on multi-trial splits.\",\n    \"The strategy fails the stress test where trading costs are doubled to 10 bps per trade (doubled-cost Sharpe ratio is non-positive or underperforms cash).\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2507.15876\"\n  ],\n  \"publication_date\": \"2025-07-17\",\n  \"universe\": [\n    \"US broad equity market (CRSP value-weighted market return)\",\n    \"US 1-month Treasury bills\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"decimal daily returns\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing. Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"revision_policy\": \"CRSP revises historical return series periodically; revisions to aggregate US market returns are negligible for macro timing but not point-in-time archive preserved.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"At close t, evaluate trailing compounded total returns over horizons n in N: r_{t,n} = prod_{j=0}^{n-1} (1 + mkt_{t-j}) - 1. For each horizon n, form a binary indicator I_{t,n} = 1 if r_{t,n} >= 0, else 0. The composite allocation target is the equal-weighted average across all lookback horizons in N: Target_t = (1 / |N|) sum_{n in N} I_{t,n}.\",\n  \"entry_rule\": \"When Target_t > Target_{t-1}, increase equity allocation to Target_t at the close of day t+1.\",\n  \"exit_rule\": \"When Target_t < Target_{t-1}, reduce equity allocation to Target_t at the close of day t+1, reallocating the remainder 1 - Target_t to 1-month T-bills.\",\n  \"sizing_rule\": \"Equity weight w_{t+1} equals Target_t, bounded between 0.0 and 1.0 (no leverage, no shorting). The remaining 1 - w_{t+1} is allocated to 1-month T-bills (cash earning rf). Daily rebalancing is executed with a 1-day lag at 5 bps transaction cost.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"exposure_matched_static_allocation\"\n  ],\n  \"primary_metric\": \"holdout_sharpe_ratio\",\n  \"rejection_rules\": [\n    \"Holdout Sharpe ratio <= 0\",\n    \"Holdout Sharpe ratio <= exposure-matched portfolio Sharpe ratio\",\n    \"Deflated Sharpe Ratio (DSR) < 0.95\",\n    \"Probability of Backtest Overfitting (PBO) > 0.20\",\n    \"Three-factor plus momentum alpha t-statistic < 2.0\",\n    \"Holdout Sharpe ratio under doubled transaction costs (10 bps) <= 0\"\n  ],\n  \"max_trials\": 4,\n  \"historical_start\": \"1990-01-02\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"composite\",\n    \"trials\": {\n      \"multi_horizon_stt\": {\n        \"program\": {\n          \"r10\": [\"trailing_compound\", \"mkt\", 10],\n          \"r20\": [\"trailing_compound\", \"mkt\", 20],\n          \"r40\": [\"trailing_compound\", \"mkt\", 40],\n          \"r60\": [\"trailing_compound\", \"mkt\", 60],\n          \"s10\": [\"ge\", \"r10\", 0],\n          \"s20\": [\"ge\", \"r20\", 0],\n          \"s40\": [\"ge\", \"r40\", 0],\n          \"s60\": [\"ge\", \"r60\", 0],\n          \"sum1\": [\"add\", \"s10\", \"s20\"],\n          \"sum2\": [\"add\", \"sum1\", \"s40\"],\n          \"sum3\": [\"add\", \"sum2\", \"s60\"],\n          \"weight\": [\"mul\", \"sum3\", 0.25]\n        }\n      },\n      \"long_term_ltt_500\": {\n        \"program\": {\n          \"r500\": [\"trailing_compound\", \"mkt\", 500],\n          \"weight\": [\"ge\", \"r500\", 0]\n        }\n      },\n      \"combined_stt_ltt\": {\n        \"program\": {\n          \"r10\": [\"trailing_compound\", \"mkt\", 10],\n          \"r20\": [\"trailing_compound\", \"mkt\", 20],\n          \"r40\": [\"trailing_compound\", \"mkt\", 40],\n          \"r60\": [\"trailing_compound\", \"mkt\", 60],\n          \"r500\": [\"trailing_compound\", \"mkt\", 500],\n          \"s10\": [\"ge\", \"r10\", 0],\n          \"s20\": [\"ge\", \"r20\", 0],\n          \"s40\": [\"ge\", \"r40\", 0],\n          \"s60\": [\"ge\", \"r60\", 0],\n          \"s500\": [\"ge\", \"r500\", 0],\n          \"sum1\": [\"add\", \"s10\", \"s20\"],\n          \"sum2\": [\"add\", \"sum1\", \"s40\"],\n          \"sum3\": [\"add\", \"sum2\", \"s60\"],\n          \"sum4\": [\"add\", \"sum3\", \"s500\"],\n          \"weight\": [\"mul\", \"sum4\", 0.2]\n        }\n      }\n    },\n    \"primary\": \"multi_horizon_stt\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3uuKH-XHlJDBx1V_qPBuLf3SoB_GrCPW7sQoqCy_FSc5JUOGja66yKYj5_DyD8fSB_Tk8Z6KaiAoSN_lA9JIFrsrJ0ls6qVfgXCRNak7sWZEkto74W9Y7bphkfS58zon1Roiqse9I0Na6TFv-iry4GaFgB6FZG7fsYW-JiwExwb-G_pFouw-UENvyWiTtOeFsB2Xg79ZtHF"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4826
+   }
+  ],
+  "cached_content_token_count": 4826,
+  "candidates_token_count": 2006,
+  "prompt_token_count": 7347,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 7347
+   }
+  ],
+  "total_token_count": 9353
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_3049875012924424450",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"tactical asset allocation\" OR abs:\"volatility scaling\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3sOAFeAHnsUUDMygGxsLa-pifc7pt2qUE1dE7HPcCNqonMegzvy6DLozbYWGGKGwTT6pFVjCFSsBHiGlYPOexxMxuda86tlDWirQMnSnmak9X6stFuhx6GNX8gc1wY8PuRrI_Z2b8ajq1tukmXBiApYch5Llrorkn_zkDC0SWJAKHyCJD8hfXzoYRWmaSx5WgMW_YbtPM7q"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 21242
+   }
+  ],
+  "cached_content_token_count": 21242,
+  "candidates_token_count": 44,
+  "prompt_token_count": 24450,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 24450
+   }
+  ],
+  "total_token_count": 24494
+ }
+}

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/oPpXq4PpxdveSeF6mrKV0QeJC9M</id>
+  <title>arXiv Query: search_query=&amp;id_list=2603.01298&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T12:52:50Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2603.01298" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2603.01298v2</id>
+    <title>Single-Asset Adaptive Leveraged Volatility Control</title>
+    <updated>2026-03-30T18:55:12Z</updated>
+    <link href="https://arxiv.org/abs/2603.01298v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.01298v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a methodology for constructing a market index composed of a liquid risky asset and a liquid risk-free asset that achieves a fixed target volatility. Existing volatility-targeting strategies typically scale portfolio exposure inversely with a variance forecast, but such open-loop approaches suffer from high turnover, leverage spikes, and sensitivity to estimation error -- issues that limit practical adoption in index construction. We propose a proportional-control approach for setting the index weights that explicitly corrects tracking error through feedback. The method requires only a few interpretable parameters, making it transparent and practical for index construction. We demonstrate in simulation that this approach is more effective at consistently achieving the target volatility than the open-loop alternative.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-01T22:03:27Z</published>
+    <arxiv:comment>16 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Nikhil Devanathan</name>
+    </author>
+    <author>
+      <name>Dylan Rueter</name>
+    </author>
+    <author>
+      <name>Stephen Boyd</name>
+    </author>
+    <author>
+      <name>Emmanuel Candès</name>
+    </author>
+    <author>
+      <name>Trevor Hastie</name>
+    </author>
+    <author>
+      <name>Mykel J. Kochenderfer</name>
+    </author>
+    <author>
+      <name>Arpit Apoorv</name>
+    </author>
+    <author>
+      <name>David Soronow</name>
+    </author>
+    <author>
+      <name>Igor Zamkovsky</name>
+    </author>
+  </entry>
+</feed>

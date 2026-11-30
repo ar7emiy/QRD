@@ -1,0 +1,20 @@
+{
+ "model_version": "gpt-6.1-terra",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"decision\": \"revise\",\n  \"summary\": \"The primary program matches the stated trend rule, but the published rejection rules conflict with the fixed evaluation protocol.\",\n  \"issues\": [\n    {\n      \"severity\": \"major\",\n      \"category\": \"Evaluation protocol\",\n      \"description\": \"The rejection rules place the doubled-cost Sharpe gate on the holdout, while the fixed protocol applies it to the pre-holdout period. They also state an unconditional PBO gate, although the protocol applies it only if the primary was selected using in-sample results. As written, the published criteria could misstate which tests determine the verdict.\",\n      \"fix\": \"State the doubled-cost gate as a pre-holdout test and make the PBO gate conditional on in-sample selection. Remove the conflicting holdout stress rejection rule or label it as a non-gating diagnostic.\"\n    }\n  ]\n}\n```"
+   }
+  ],
+  "role": "model"
+ },
+ "partial": false,
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cached_content_token_count": 0,
+  "candidates_token_count": 1196,
+  "prompt_token_count": 3100,
+  "thoughts_token_count": 992,
+  "total_token_count": 4296
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_16886025501605334182",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"predicting\" AND abs:\"market returns\" AND abs:\"momentum\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3u34SrB1IehPidCQnZeK2l7N6rzlijuw9xCo2vRlQB3xi_I2mgLyiCh9gGCYOEtSsGDxCtaH6OtVK1ahQKMcH1r3oRe_mvmahPXNK3xINUOs1zAsyFp9uEHHJeLKOZAqRGTURD3v4AwY3A1dl5W-T2zRhMqu4oNDBoGbp4IR8H38vSFJY4c684_35t9qd8Czgl3eyl7Ahdc"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 30591
+   }
+  ],
+  "cached_content_token_count": 30591,
+  "candidates_token_count": 46,
+  "prompt_token_count": 33437,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 33437
+   }
+  ],
+  "total_token_count": 33483
+ }
+}

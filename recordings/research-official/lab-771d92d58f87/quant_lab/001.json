@@ -1,0 +1,30 @@
+{
+ "model_version": "gemini-3.5-flash-lite",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_486306992171684441",
+     "args": {
+      "spec_hash": "771d92d58f87d89a63748c7f77444cbcff14e8e1bc3114b3e7d43994f1905424"
+     },
+     "name": "run_study"
+    },
+    "thought_signature": "EpYBCpMBAVjVB3s57eqmk-53dK4OQpwFKPCw35MwjOPnxo_EEmAzQXSbxfHb1f-xv80LtdGRPWTqRnAAslcKmZrua-VDl3BCNdTCgTNf96qaY7z-K165S8ps2g0QqeLStxrg9K-EBvfsy6e3Dn-T3qXjQ4VjMCLMy_s2E9LbWAYUvl3EA8Sytit1HOaFS6js7rKR9iXoNBPE"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 77,
+  "prompt_token_count": 427,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 427
+   }
+  ],
+  "total_token_count": 504
+ }
+}

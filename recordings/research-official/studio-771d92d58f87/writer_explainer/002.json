@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"format\": \"explainer\",\n  \"title\": \"Nonlinear Time Series Momentum with Extreme Dampening\",\n  \"scenes\": [\n    {\n      \"kind\": \"title\",\n      \"on_screen\": \"Idiosyncratic Nonlinear Time Series Momentum with Extreme Dampening\",\n      \"narration\": \"Can dampening time series momentum during extreme run-ups prevent crashes and boost returns?\"\n    },\n    {\n      \"kind\": \"statement\",\n      \"on_screen\": \"Trimming exposure when trend momentum becomes extreme\",\n      \"narration\": \"A recent paper proposes cutting equity exposure when market momentum reaches extreme levels, rather than remaining fully invested.\"\n    },\n    {\n      \"kind\": \"formula\",\n      \"latex\": \"z = \\\\frac{\\\\sum_{i=1}^{n} r_i}{\\\\sigma \\\\sqrt{n}}\",\n      \"narration\": \"First, calculate trailing returns over n days. Divide by trailing volatility times the square root of n to get the standardized momentum score z.\"\n    },\n    {\n      \"kind\": \"formula\",\n      \"latex\": \"w = \\\\max\\\\left(0, 1 - \\\\frac{z - 2}{2}\\\\right)\",\n      \"narration\": \"If z is below 0, hold cash. Between 0 and 2, hold full market weight. Above 2, linearly dampen equity weight w toward 0 as z reaches 4.\"\n    },\n    {\n      \"kind\": \"statement\",\n      \"on_screen\": \"Testing 4 variations with a 2-day lag\",\n      \"narration\": \"We test this backtest across US equity returns from 1990 through 2025. This study ran 4 trials and was charged 4 trials in testing.\"\n    },\n    {\n      \"kind\": \"weights\",\n      \"on_screen\": \"Portfolio Market Allocation Over Time\",\n      \"narration\": \"Trading executes with a 2-day lag and 5.0 basis points of cost. Average exposure was 0.79, turning over 3.87 times annually.\"\n    },\n    {\n      \"kind\": \"curves\",\n      \"on_screen\": \"Cumulative Wealth: Strategy vs Benchmarks\",\n      \"narration\": \"In the 9.0-year holdout starting December 2016, the strategy achieved a Sharpe ratio of 0.53, while buy and hold delivered 0.7.\"\n    },\n    {\n      \"kind\": \"checks\",\n      \"on_screen\": \"Statistical Validation Checks\",\n      \"narration\": \"The gate checks reveal the problem. Alpha t-statistic was 0.587 against the 2.0 hurdle, and holdout Sharpe was 0.164 below the exposure-matched benchmark.\"\n    },\n    {\n      \"kind\": \"verdict\",\n      \"on_screen\": \"Verdict: Reject\",\n      \"narration\": \"We reject the strategy. Dampening strong trends missed too much market upside, failing to produce statistically significant alpha.\"\n    }\n  ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3sAHRM65bw-xPXb3VI9sB7hj-G_cMrokecH7UgKMYrmhNJUgNom0NwmcVxowXQ2Uf2p-alss912kA-DaoE9woP5qJlqCUbNd3_L-WZlVXqWqziZ2C4g2bKvOAzQQln80-PaYKo7YLTgokcTzEZqtkvsjkRVXdLfy8Evy5D5EQmrhVgQm92Vf_OiyLyjD40xVxB5HxVFqox2"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 692,
+  "prompt_token_count": 5510,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5510
+   }
+  ],
+  "total_token_count": 6202
+ }
+}

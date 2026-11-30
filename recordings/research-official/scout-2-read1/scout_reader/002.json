@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2611.15646\",\n  \"idea_id\": \"market-tsmom-kernel\",\n  \"testable\": true,\n  \"score\": 0.85,\n  \"reason\": \"The paper provides a completely specified univariate Nadaraya-Watson kernel regression rule (Gaussian kernel, bandwidth 0.30, 100-bootstrap bagging of 10% samples) mapping trailing volatility-scaled return features (lookbacks 21, 126, 252 days) to forward volatility-scaled returns for an individual market. While the paper trades 50 global futures, testing this single-market nonlinear time-series momentum rule on the US stock market index versus cash is directly testable within our data constraints as an out-of-sample single-market test.\",\n  \"brief_markdown\": \"# Brief: idiosyncratic nonlinear time series momentum on US equities\\n\\n**Origin:** adaptation of an individual-market nonlinear factor model to an unlevered US equity portfolio.\\n\\n**Source:** Andrew Butler, Maciej Zawadzki, Adam Butler, \\\"Idiosyncratic Market Effects in Global Time Series Momentum\\\", arXiv:2611.15646 (2026).\\n\\n**Claim to test:** fitting a market-specific nonlinear response function (Nadaraya-Watson kernel regression) from past volatility-standardized momentum to forward returns captures local market dynamics (including dampening or mean-reversion at extreme momentum levels) and delivers superior risk-adjusted returns compared to a standard linear momentum rule or constant exposure.\\n\\n**Our constraints:**\\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\\n- No leverage, no shorting: weight between 0 and 1. The paper tests long/short volatility-targeted futures contracts; adapting to a long-only cash account maps negative expected returns to cash (weight = 0) and scales positive expected returns between 0 and 1, testing whether momentum timing adds alpha without shorting.\\n- Decisions at a close, trades executed at the next close (l = 2 in paper notation, i.e., calculate on day t close, execute at day t+1 close); transaction costs included.\\n- Lookback horizons are predetermined: trailing momentum windows of 21, 126, and 252 trading days, with 252 days as primary.\\n- Historical window from 1990 to the end of 2025; prospective period starts after today. Applying the paper's individual-market regression specifically to the US equity market index constitutes an out-of-sample single-market test.\\n\\n**Exact Rule:**\\n1. *Feature calculation*: at day t close, compute trailing momentum $x(t) = \\\\frac{1}{\\\\sqrt{n}} \\\\sum_{i=0}^{n-1} r(t-i) / \\\\sigma_n(t)$, where $\\\\sigma_n(t)$ is sample standard deviation of daily returns over lookback $n$. Winsorize $x(t)$ at $\\\\pm 10$.\\n2. *Forward return targets*: in training data, target $y(t) = \\\\frac{1}{\\\\sqrt{m}} \\\\sum_{i=0}^{m-1} r(t+i+2) / \\\\hat{\\\\sigma}(t+i)$, where $\\\\hat{\\\\sigma}(t)$ is an exponential moving average volatility (span 40 days), forecast horizon $m \\\\in \\\\{1, 5, 21\\\\}$ days.\\n3. *Model estimation*: refit annually on all available historical data (with a 22-day embargo). Augment training data with negated pairs $(x, y)$ and $(-x, -y)$ to enforce zero-intercept symmetry. Fit a Nadaraya-Watson kernel regression with a Gaussian kernel and bandwidth $h = 0.30$, using bootstrap aggregation (average of 100 fits on 10% sub-samples).\\n4. *Signal aggregation & position*: predict forward returns for each forecast horizon $m \\\\in \\\\{1, 5, 21\\\\}$, smooth the 5-day and 21-day predictions by 5-day and 21-day moving averages respectively, and average the three predictions into $\\\\hat{y}(t)$. In our long-or-cash setting, set equity weight $w(t) = \\\\min(1.0, \\\\max(0.0, c \\\\cdot \\\\hat{y}(t) / \\\\hat{\\\\sigma}(t)))$, where $c$ scales median positive signal exposure to 1.0.\\n\\n**Trials:**\\n- Trial 1 (Primary): 12-month momentum lookback ($n = 252$ days), annual walk-forward refitting.\\n- Trial 2: 1-month momentum lookback ($n = 21$ days).\\n- Trial 3: 6-month momentum lookback ($n = 126$ days).\\n- Trial 4: Multi-horizon average across 1, 6, and 12-month models.\\n\\n**What would count against it:** failure to generate positive factor-adjusted alpha against the buy-and-hold market index, or underperforming a standard linear time series momentum benchmark after transaction costs.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3ujhCyI8OVnXSESWKnNGzvyMETS6kCV8IPCCqGrqj3-Otkii9MB3P6lnjWjS8femuhQcNf1gm99704iHCVmHW9daZhYYuunb5xorRgL_HpRc8OPmG-sxau1DmOXKdTYU9LZjXic6rfEQoWEswsmLha0N1vVSsYHD34ekfWHq9fs3KgF50CNj8-1aCBK_qaQ6Hs49EKBLmBA"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 1184,
+  "prompt_token_count": 13245,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 13245
+   }
+  ],
+  "total_token_count": 14429
+ }
+}

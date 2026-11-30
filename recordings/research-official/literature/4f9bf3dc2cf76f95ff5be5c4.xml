@@ -1,0 +1,342 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fPWCKykldVF2xbPypurKQCVRmBQ</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"equity risk premium" OR abs:"stock return predictability")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:40Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22equity+risk+premium%22+OR+abs:%22stock+return+predictability%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>34</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.12389v1</id>
+    <title>Diversification Across Predictors: Heterogeneous Ensemble Learning for Cross-Sectional Return Prediction</title>
+    <updated>2026-11-09T13:28:54Z</updated>
+    <link href="https://arxiv.org/abs/2611.12389v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.12389v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cross-sectional stock return prediction remains challenging due to extremely low signal-to-noise ratios, high-dimensional factor spaces, and non-stationary predictor effectiveness. Individual model classes exhibit complementary failure modes in this regime: neural networks overfit noise due to high variance, while linear models underfit nonlinear structure due to high bias. We propose a heterogeneous ensemble framework that extends the financial principle of diversification to the predictor level. Through a bagging procedure combining linear predictors with nonlinear predictors, each model functions as a distinct specialist whose prediction errors exhibit low cross-covariance, enabling error cancellation upon aggregation. We formalize this mechanism via bias-variance-covariance decomposition, establishing an exact mathematical correspondence between portfolio diversification and predictor aggregation. On CSI300 daily-frequency Alpha158 factor datasets, the proposed ensemble achieves a Rank IC improvement exceeding 13\% over standalone neural networks and surpasses tree-based state-of-the-art methods including XGBoost and Double Ensemble, as measured by both predictive accuracy and portfolio-based evaluation metrics.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T13:28:54Z</published>
+    <arxiv:comment>Accepted to ICAIF 2026</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Danning Li</name>
+    </author>
+    <arxiv:doi>10.1145/3858063.3858743</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3858063.3858743" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.14323v1</id>
+    <title>Dependence-Informed Sparse Neural Architecture for Stock Return Prediction</title>
+    <updated>2026-08-14T14:07:29Z</updated>
+    <link href="https://arxiv.org/abs/2608.14323v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.14323v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using neural networks for stock return prediction typically requires choices about depth and hidden-layer width that are difficult to connect to financial interpretation. We study an alternative: estimate dependence among firm characteristics with a Maximally Filtered Clique Forest (MFCF), then map its clique structure to a Homological Neural Network (HNN). The MFCF maximum clique size K is the only parameter controlling architectural complexity, and it has a clear graphical meaning: it bounds the number of characteristics in each maximal clique and hence the highest interaction order the network can represent. The filtered graph then fixes the neural network's depth, layer widths, and sparse connections before training, in place of a separately chosen depth and width sequence. We apply two HNN variants to annual out-of-sample forecasts of U.S. stock excess returns from 1987 to 2016 using 94 firm characteristics. The HNN models match a three-hidden-layer benchmark on pooled predictive accuracy, rank the cross-section more accurately, and use roughly 80 times fewer parameters than a fully connected network with the same induced layer widths. Two structural ablations indicate that both the sparse connectivity and the estimated grouping of characteristics contribute to the ranking advantage, and both effects remain significant after correcting for multiple testing. These findings show that HNNs offer a practical and interpretable way to incorporate estimated dependence among firm characteristics into neural architecture design.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-14T14:07:29Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Proceedings of the 7th ACM International Conference on AI in Finance (ICAIF '26), 2026</arxiv:journal_ref>
+    <author>
+      <name>Hongyu Lin</name>
+    </author>
+    <author>
+      <name>Yulin Chen</name>
+    </author>
+    <author>
+      <name>Yuanrong Wang</name>
+    </author>
+    <author>
+      <name>Antonio Briola</name>
+    </author>
+    <author>
+      <name>Tomaso Aste</name>
+    </author>
+    <arxiv:doi>10.1145/3858063.3858727</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3858063.3858727" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.08825v1</id>
+    <title>Hybrid Neural-Classical Correction for Frozen Time Series Foundation Models: A Comprehensive Ablation Study on High-Frequency Stock Prediction</title>
+    <updated>2026-08-09T17:15:20Z</updated>
+    <link href="https://arxiv.org/abs/2608.08825v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.08825v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Foundation models for time series forecasting demonstrate impressive zero-shot generalization but often underperform on specialized domains such as high-frequency finance. We present a comprehensive study of hybrid neural-classical correction for adapting frozen TimesFM (200M parameters) to stock return prediction during the volatile opening trading hour. We compare two neural correction architectures - AttnCorrect (multi-head self-attention, approximately 471K parameters) and GatedLinear (low-rank bilinear projection with gating, approximately 49K parameters) - each augmented with Random Forest residual learning. Through systematic ablation across 10 major technology stocks (NVDA, MSFT, AAPL, GOOG, GOOGL, AMZN, META, AVGO, TSLA, NFLX) spanning 2 million data points, we reveal critical insights: (1) The hybrid neural-classical approach achieves 0.597 pooled correlation and 6.4x mean per-day correlation improvement over frozen TimesFM; (2) Classical residual learning (Random Forest) provides the largest single-component contribution, matching or exceeding the neural correction component; (3) Simpler neural architectures surprisingly outperform complex ones when classical residual learning is removed; (4) Self-attention provides the largest neural-only contribution. GatedLinear+RF achieves best overall performance with 9x fewer neural parameters than AttnCorrect+RF. We report three complementary correlation metrics - mean per-day, cross-day cumulative, and pooled - to provide a complete picture of predictive quality. Our results provide practical guidance: effective foundation model adaptation requires careful integration of neural and classical components, with classical methods playing a crucial complementary role.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-09T17:15:20Z</published>
+    <arxiv:comment>Accepted and presented at IJCNN 2026, part of the IEEE World Congress on Computational Intelligence (WCCI 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kasun Dewage</name>
+    </author>
+    <author>
+      <name>Suranadi De Silva</name>
+    </author>
+    <author>
+      <name>Shankhadeep Mondal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.01554v1</id>
+    <title>P-Bubbles, Q-Bubbles, and Risk Premia</title>
+    <updated>2026-08-03T00:20:46Z</updated>
+    <link href="https://arxiv.org/abs/2608.01554v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.01554v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a unified modeling framework that connects two distinct types of bubbles defined in the literature: the rational bubbles (aka P-bubbles), and the local martingale bubbles (aka Q-bubbles). We show that the local martingale bubble model includes the classical rational bubble as a special case. We relate both types of bubbles to an equity's risk premium via a novel decomposition.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T00:20:46Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Robert A. Jarrow</name>
+    </author>
+    <author>
+      <name>Simon S. Kwok</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.20168v1</id>
+    <title>Quantum Kernels and the Cross-Section of Stock Returns: Anatomy of a Vanishing Advantage</title>
+    <updated>2026-07-22T14:04:12Z</updated>
+    <link href="https://arxiv.org/abs/2607.20168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.20168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Do quantum kernels improve cross-sectional stock return prediction? We run a controlled horse race on the Chinese A-share market in which a quantum fidelity kernel, a projected quantum kernel, and a classical RBF control share identical training subsamples, solver, and tuning budgets, so that only the kernel is exchanged. On the main evaluation -- a point-in-time universe and 170 walk-forward windows (2012-2025) -- no quantum advantage exists: the fidelity kernel is indistinguishable from its RBF control ($Δ$IC $=+0.005$, $p=0.42$), and a $2\times2$ design crossing kernel type with training budget (a Nystrom extension to the full ~38,000-observation windows) shows quantum kernels matching, but never beating, equal-budget linear models; after family-wise correction no pairwise difference among eleven models is significant, with point estimates favoring penalized linear regressions throughout. We then document how the opposite conclusion arises: a 60-window evaluation on a universe screened with full-sample information makes the same quantum kernel appear dominant on stability criteria and significantly better than neural baselines. Interaction characteristics from the anomalies literature help nothing, quantum or classical; a widened bandwidth grid reveals an interior optimum rather than the near-classical endpoint a coarse grid suggests; and the geometric difference, while large throughout ($g \gg 1$), does not predict out-of-sample gains ($ρ=-0.20$). We propose protocol standards -- kernel-swap controls, budget-equalized comparisons, point-in-time universes, and multiplicity-robust inference -- for empirical claims of quantum advantage in finance.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-22T14:04:12Z</published>
+    <arxiv:comment>16 pages, 2 figures, 5 tables. Code and data pipeline available on request</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Junchi Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.19476v2</id>
+    <title>Cross-Stock Predictability via LLM-Augmented Semantic Networks</title>
+    <updated>2026-04-26T05:10:37Z</updated>
+    <link href="https://arxiv.org/abs/2604.19476v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.19476v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Text-based financial networks are increasingly used to study cross-stock return predictability. A common approach constructs links from similarities in firms' disclosure embeddings, but such networks often contain spurious edges because textual proximity does not necessarily imply economic connection. We propose a two-stage framework that first builds a sparse candidate graph from 10-K embeddings and then uses a large language model to classify and filter candidate edges according to their economic relations. The refined graph is used to aggregate pair-level mean-reversion signals into stock-level trading signals with relation-aware and distance-based weights. In a backtest on S&amp;P 500 constituents from 2011 to 2019, LLM-based edge filtering improves the long-short Sharpe ratio from 0.742 to 0.820 and reduces maximum drawdown from $-$10.47% to $-$7.85%. These results suggest that LLM-based reasoning can improve the economic fidelity of text-derived financial networks and strengthen cross-stock predictability.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T13:59:30Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Yikuan Huang</name>
+    </author>
+    <author>
+      <name>Zheqi Fan</name>
+    </author>
+    <author>
+      <name>Kaiqi Hu</name>
+    </author>
+    <author>
+      <name>Yifan Ye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.02921v2</id>
+    <title>Debiasing LLMs by Fine-tuning</title>
+    <updated>2026-05-02T05:14:42Z</updated>
+    <link href="https://arxiv.org/abs/2604.02921v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.02921v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Prior research shows that large language models (LLMs) exhibit systematic extrapolation bias when forming predictions from both experimental and real-world data, and that prompt-based approaches appear limited in alleviating this bias. We propose a supervised fine-tuning (SFT) approach that uses Low-Rank Adaptation (LoRA) to train off-the-shelf LLMs on instruction datasets constructed from rational benchmark forecasts. By intervening at the parameter level, SFT changes how LLMs map observed information into forecasts and thereby mitigates extrapolation bias. We evaluate the fine-tuned model in two settings: controlled forecasting experiments and cross-sectional stock return prediction. In both settings, fine-tuning corrects the extrapolative bias out-of-sample, establishing a low-cost and generalizable method for debiasing LLMs.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-03T09:37:07Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Zhenyu Gao</name>
+    </author>
+    <author>
+      <name>Wenxi Jiang</name>
+    </author>
+    <author>
+      <name>Yutong Yan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.11838v2</id>
+    <title>DatedGPT: Preventing Lookahead Bias in Large Language Models with Time-Aware Pretraining</title>
+    <updated>2026-07-23T15:24:41Z</updated>
+    <link href="https://arxiv.org/abs/2603.11838v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.11838v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models pretrained on internet-scale data risk lookahead bias in forecasting tasks, as they may have already seen the true outcome during training. To address this, we present DatedGPT, a family of twelve 1.3B-parameter language models trained from scratch on approximately 100 billion tokens each with strict annual data cutoffs spanning 2013 to 2024, together with DatedInstruct, an instruction dataset grounded in each year's documents to prevent leakage during post-training. The models are competitive with open models of similar scale, and perplexity-based probing confirms that each model's knowledge is bounded by its cutoff year. On stock return prediction over 61,000 firm-day news headlines, DatedGPT-instruct achieves an annualised Sharpe ratio of $3.20$ under the lookahead-bias-free setup. Lookahead-biased models, whose training data covers the outcome period, add a lookahead premium of $26.4$ b.p. per standard deviation, significant at the 1% level. The series thus enables direct analysis of lookahead bias in financial forecasting. We provide an interactive web demo that allows users to query and compare responses from models across different cutoff years, available at www.datedgpt.com.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-12T12:04:43Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yutong Yan</name>
+    </author>
+    <author>
+      <name>Raphael Tang</name>
+    </author>
+    <author>
+      <name>Zhenyu Gao</name>
+    </author>
+    <author>
+      <name>Wenxi Jiang</name>
+    </author>
+    <author>
+      <name>Yao Lu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20477v1</id>
+    <title>Switching between states and the COVID-19 turbulence</title>
+    <updated>2025-12-23T16:13:24Z</updated>
+    <link href="https://arxiv.org/abs/2512.20477v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20477v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Aarab (2020), I examine U.S. stock return predictability across economic regimes and document evidence of time-varying expected returns across market states in the long run. The analysis introduces a state-switching specification in which the market state is proxied by the slope of the yield curve, and proposes an Aligned Economic Index built from the popular predictors of Welch and Goyal (2008) (augmented with bond and equity premium measures). The Aligned Economic Index under the state-switching model exhibits statistically and economically meaningful in-sample ($R^2 = 5.9\%$) and out-of-sample ($R^2_{\text{oos}} = 4.12\%$) predictive power across both recessions and expansions, while outperforming a range of widely used predictors. In this work, I examine the added value for professional practitioners by computing the economic gains for a mean-variance investor and find substantial added benefit of using the new index under the state switching model across all market states. The Aligned Economic Index can thus be implemented on a consistent real-time basis. These findings are crucial for both academics and practitioners as expansions are much longer-lived than recessions. Finally, I extend the empirical exercises by incorporating data through September 2020 and document sizable gains from using the Aligned Economic Index, relative to more traditional approaches, during the COVID-19 market turbulence.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T16:13:24Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Financieel Forum Bank en Financiewezen 2021 1 pp 10-20</arxiv:journal_ref>
+    <author>
+      <name>Ilias Aarab</name>
+    </author>
+    <arxiv:doi>10.2139/ssrn.5958356</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2139/ssrn.5958356" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20460v2</id>
+    <title>The Aligned Economic Index &amp; The State Switching Model</title>
+    <updated>2025-12-29T02:59:07Z</updated>
+    <link href="https://arxiv.org/abs/2512.20460v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20460v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A growing empirical literature suggests that equity-premium predictability is state dependent, with much of the forecasting power concentrated around recessionary periods (Henkel et al., 2011; Dangl and Halling, 2012; Devpura et al., 2018). I study U.S. stock return predictability across economic regimes and document strong evidence of time-varying expected returns across both expansionary and contractionary states. I contribute in two ways. First, I introduce a state-switching predictive regression in which the market state is defined in real time using the slope of the yield curve. Relative to the standard one-state predictive regression, the state-switching specification increases both in-sample and out-of-sample performance for the set of popular predictors considered by Welch and Goyal (2008), improving the out-of-sample performance of most predictors in economically meaningful ways. Second, I propose a new aggregate predictor, the Aligned Economic Index, constructed via partial least squares (PLS). Under the state-switching model, the Aligned Economic Index exhibits statistically and economically significant predictive power in sample and out of sample, and it outperforms widely used benchmark predictors and alternative predictor-combination methods.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T15:55:10Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Financieel Forum Bank en Financiewezen 2020 3 pp 252-261</arxiv:journal_ref>
+    <author>
+      <name>Ilias Aarab</name>
+    </author>
+    <arxiv:doi>10.2139/ssrn.5933216</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2139/ssrn.5933216" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.15691v3</id>
+    <title>Exploring the Synergy of Quantitative Factors and Newsflow Representations from Large Language Models for Stock Return Prediction</title>
+    <updated>2025-11-25T11:27:22Z</updated>
+    <link href="https://arxiv.org/abs/2510.15691v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.15691v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In quantitative investing, return prediction supports various tasks, including stock selection, portfolio optimization, and risk management. Quantitative factors, such as valuation, quality, and growth, capture various characteristics of stocks. Unstructured data, like news and transcripts, has attracted growing attention, driven by recent advances in large language models (LLMs). This paper examines effective methods for leveraging multimodal factors and newsflow in return prediction and stock selection. First, we introduce a fusion learning framework to learn a unified representation from factors and newsflow representations generated by an LLM. Within this framework, we compare three methods of different architectural complexities: representation combination, representation summation, and attentive representations. Next, building on the limitation of fusion learning observed in empirical comparison, we explore the mixture model that adaptively combines predictions made by single modalities and their fusion. To mitigate the training instability of the mixture model, we introduce a decoupled training approach with theoretical insights. Finally, our experiments on real investment universes yield several insights into effective multimodal modeling of factors and news for stock return prediction and selection.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-17T14:35:03Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Tian Guo</name>
+    </author>
+    <author>
+      <name>Emmanuel Hauptmann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.10483v1</id>
+    <title>Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock Market Behavior</title>
+    <updated>2025-08-29T07:51:01Z</updated>
+    <link href="https://arxiv.org/abs/2509.10483v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.10483v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Through a novel approach, this paper shows that substantial change in stock market behavior has a statistically and economically significant impact on equity risk premium predictability both on in-sample and out-of-sample cases. In line with Auer's ''Bullish ratio'', a ''Bullish index'' is introduced to measure the changes in stock market behavior, which we describe through a ''fluctuation detrending moving average analysis'' (FDMAA) for returns. We consider 28 indicators. We find that a ''positive shock'' of the Bullish Index is closely related to strong equity risk premium predictability for forecasts based on macroeconomic variables for up to six months. In contrast, a ''negative shock'' is associated with strong equity risk premium predictability with adequate forecasts for up to nine months when based on technical indicators.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-29T07:51:01Z</published>
+    <arxiv:comment>36 pages, 69 references, 7 tables, 3 figures ; as prepared for Physica A</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Kuok Sin Un</name>
+    </author>
+    <author>
+      <name>Marcel Ausloos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.19623v2</id>
+    <title>Multi-Horizon Echo State Network Prediction of Intraday Stock Returns</title>
+    <updated>2026-09-03T15:12:44Z</updated>
+    <link href="https://arxiv.org/abs/2504.19623v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.19623v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stock return prediction is a problem that has received much attention in the finance literature. In recent years, sophisticated machine learning procedures have been shown to perform significantly better than conventional prediction techniques. One downside of these approaches is that they are often numerically expensive to implement, for both training and inference, because of their high complexity. We propose a return prediction framework for intraday returns at multiple horizons based on Echo State Network (ESN) models, wherein a large subset of parameters is drawn at random and never trained. The coefficients that do require training can be fitted by explicitly solving a rolling-window, ridge-regularized least squares problem. Our approach enjoys the flexibility of machine learning methods, has an inherently efficient implementation, and shows strong forecasting performance.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-28T09:32:10Z</published>
+    <arxiv:comment>50 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Giovanni Ballarin</name>
+    </author>
+    <author>
+      <name>Jacopo Capra</name>
+    </author>
+    <author>
+      <name>Petros Dellaportas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.17212v1</id>
+    <title>Neuroevolution Neural Architecture Search for Evolving RNNs in Stock Return Prediction and Portfolio Trading</title>
+    <updated>2024-10-22T17:37:18Z</updated>
+    <link href="https://arxiv.org/abs/2410.17212v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.17212v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stock return forecasting is a major component of numerous finance applications. Predicted stock returns can be incorporated into portfolio trading algorithms to make informed buy or sell decisions which can optimize returns. In such portfolio trading applications, the predictive performance of a time series forecasting model is crucial. In this work, we propose the use of the Evolutionary eXploration of Augmenting Memory Models (EXAMM) algorithm to progressively evolve recurrent neural networks (RNNs) for stock return predictions. RNNs are evolved independently for each stocks and portfolio trading decisions are made based on the predicted stock returns. The portfolio used for testing consists of the 30 companies in the Dow-Jones Index (DJI) with each stock have the same weight. Results show that using these evolved RNNs and a simple daily long-short strategy can generate higher returns than both the DJI index and the S&amp;P 500 Index for both 2022 (bear market) and 2023 (bull market).</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-22T17:37:18Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Zimeng Lyu</name>
+    </author>
+    <author>
+      <name>Amulya Saxena</name>
+    </author>
+    <author>
+      <name>Rohaan Nadeem</name>
+    </author>
+    <author>
+      <name>Hao Zhang</name>
+    </author>
+    <author>
+      <name>Travis Desell</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.03707v2</id>
+    <title>Mamba Meets Financial Markets: A Graph-Mamba Approach for Stock Price Prediction</title>
+    <updated>2025-01-12T00:57:21Z</updated>
+    <link href="https://arxiv.org/abs/2410.03707v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.03707v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stock markets play an important role in the global economy, where accurate stock price predictions can lead to significant financial returns. While existing transformer-based models have outperformed long short-term memory networks and convolutional neural networks in financial time series prediction, their high computational complexity and memory requirements limit their practicality for real-time trading and long-sequence data processing. To address these challenges, we propose SAMBA, an innovative framework for stock return prediction that builds on the Mamba architecture and integrates graph neural networks. SAMBA achieves near-linear computational complexity by utilizing a bidirectional Mamba block to capture long-term dependencies in historical price data and employing adaptive graph convolution to model dependencies between daily stock features. Our experimental results demonstrate that SAMBA significantly outperforms state-of-the-art baseline models in prediction accuracy, maintaining low computational complexity. The code and datasets are available at github.com/Ali-Meh619/SAMBA.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-26T03:29:26Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Ali Mehrabian</name>
+    </author>
+    <author>
+      <name>Ehsan Hoseinzade</name>
+    </author>
+    <author>
+      <name>Mahdi Mazloum</name>
+    </author>
+    <author>
+      <name>Xiaohong Chen</name>
+    </author>
+  </entry>
+</feed>

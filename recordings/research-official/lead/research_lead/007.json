@@ -1,0 +1,30 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_7320591201026031601",
+     "args": {
+      "idea_id": "market-tsmom-kernel"
+     },
+     "name": "test_idea"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3t8ULlI7KvtlLTgyhK59ayGgDRzMgV9UU10D82KBZAKVcS68ig8zT6OF-nu_xOXnR_jsMMkHG3QzO7g0khQz_NaqfX48fbndWXv__Lw1T7AJDL0RhinPUHQHCH4xrR7gwR-bMaVTeSzrIv3X52fVGzvQwHoz__WFhrnMvP4gDrgRcx2g_QqODmnSq4vSc8qwQrpLW4dbW_1"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 23,
+  "prompt_token_count": 2848,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2848
+   }
+  ],
+  "total_token_count": 2871
+ }
+}

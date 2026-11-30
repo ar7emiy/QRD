@@ -1,0 +1,294 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2PS4I2k5rNbmj/g9qlpLT/A3qho</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"market timing" OR abs:"equity premium" OR abs:"predictability")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22market+timing%22+OR+(abs:%22equity+premium%22+OR+abs:%22predictability%22))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>2911</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.37177v1</id>
+    <title>LLM Agent Performance on Obfuscated Financial Data</title>
+    <updated>2026-11-27T10:08:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.37177v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.37177v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating LLM agents in their ability to make prediction models for financial markets and manage capital is challenging. There are three reasons for that: it's hard to obtain hedge fund quality financial data, agents show substantial variability in their response on the same prompt, and prediction accuracy and capital allocation are separate factors that both affect the outcome. We analyse the agent performance on obfuscated hedge fund quality futures data in three ways: 1. in a simple data-only environment where the agents receive a fixed prompt; 2. on our own hackathon platform, where they stake virtual money on their models in four private test rounds; 3. through the transcripts of 91 agents run by human participants at our hackathon events. In 7 out of 10 prompts the choice of the LLM explained less than half of the variation between runs. During the controlled experiments and the New York hackathon none of the agents could beat the benchmark model of the platform. Opus 5.5 agents achieved a mean return of 20.2% versus a 2.2% return of GPT-5.6 Sol agents, mostly because of superior prediction accuracy. Some of the agents selected the validation days randomly instead of using a later period separated with an embargo, leading to an overestimated validation score. We conclude that one run provides limited information on the average performance of an agent and that the agent's self-reported performance is not always reliable.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-27T10:08:38Z</published>
+    <arxiv:comment>16 pages, 12 figures, 10 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>David Bencsik</name>
+    </author>
+    <author>
+      <name>Vince Velkey</name>
+    </author>
+    <author>
+      <name>Zoltán Udvarnoki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.33458v1</id>
+    <title>The Information Content of News Embeddings</title>
+    <updated>2026-11-24T21:31:59Z</updated>
+    <link href="https://arxiv.org/abs/2611.33458v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.33458v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Does the predictive success of news embeddings reflect a better measure of news surprises or other sources of return predictability in text? We decompose news embeddings by content into event-category, firm-identity, and idiosyncratic components, and by timing into historical levels and current deviations. At short horizons, event categories account for most of the predictive power of embedding forecasts, and simple forecasts based on historical average returns after news in each event category outperform them. At longer horizons, firm information already present in earlier news coverage accounts for a substantial share of return predictability, even after residualization on firm characteristics. The dominance of event categories persists, and historical levels still contribute in the first months, when using a language model pretrained entirely before our sample period. For Llama-2, even embeddings constructed from news more than three years old predict returns at long horizons. However, its predictive advantage over RoBERTa is concentrated in firm identity and the historical level, and its advantage in these components largely disappears by its pretraining cutoff. A calibration shows that pretraining memory, a source of look-ahead bias, can account for this pattern. Describing news more fully is not the same as measuring news surprises, and persistent return predictability from news text does not by itself establish slow incorporation of news into prices.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-24T21:31:59Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Chun He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31491v1</id>
+    <title>Pretrained Tabular Features and the Measurement of Financial Proximity</title>
+    <updated>2026-11-23T20:03:55Z</updated>
+    <link href="https://arxiv.org/abs/2611.31491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spatial arbitrage pricing theory (S-APT) extends factor models to allow returns to spill over between connected firms, beyond what common risk factors explain. In recent years, tabular foundation models (TFMs) have matched or outperformed tuned gradient-boosted and bagged ensembles on small and medium-sized tabular benchmarks. Although their predictive performance is strong, these models reveal little about what they have learned, which limits their use in regulated financial applications that require explanation. Internal representations are widely used to probe what neural networks learn and to measure similarity. In this paper, we use the frozen representations of four TFMs as a measure of financial dissimilarity in a spatial asset-pricing model of US equities from 2011 to 2025, and find that their estimated gains over a direct distance between the same disclosures become consistently positive once broad SEC filing data are included. This reframes tabular foundation models from black-box predictors into instruments for measuring economic structure, with immediate applications to peer selection, risk attribution and network-based asset pricing. More broadly, our findings suggest that the internal representations of foundation models, not only their predictions, deserve study as economic objects, opening a new line of research on what pretrained models know about firms.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T20:03:55Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Marcus Gawronsky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30982v1</id>
+    <title>Design an Algorithmic Stablecoin based on a Predictive PID Controller</title>
+    <updated>2026-11-23T16:40:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.30982v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30982v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cryptocurrencies issued based on blockchain technology have attracted increasing attention in recent years. However, their high volatility makes it difficult for them to become circulating currencies. This led to the creation of stablecoins. Existing stablecoins can be divided into three main categories: stablecoins pegged to fiat currencies, stablecoins collateralized by crypto assets, and algorithmically controlled stablecoins. Most existing stablecoins are either of the first two types. We design an algorithmic stablecoin controlled only by a predictive Proportional-Integral-Derivative (PID) controller, which uses the price forecasted by Autoregressive Integrated Moving Average (ARIMA) model as part of its input. Simulation experiments show that, under ideal market conditions, the stablecoin can achieve long-term goals that fluctuate within a pre-defined range. Furthermore, it consistently restores prices to the anchor interval in the presence of exogenous disturbances.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T16:40:51Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Yuqiao Zhao</name>
+    </author>
+    <author>
+      <name>Wai-Ki Ching</name>
+    </author>
+    <author>
+      <name>Chi-Wing Wong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29576v1</id>
+    <title>Political Orientation and Participation in Prediction Markets: Large Stakes Converge, Small Stakes Diverge</title>
+    <updated>2026-11-22T15:55:42Z</updated>
+    <link href="https://arxiv.org/abs/2611.29576v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29576v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Prediction markets offer a way to study collective expectations and beliefs: people express their views on various events and, by putting money behind their predictions, take on the risks of their judgments. As a result, the scale of investment can reveal additional dimensions of individual behavior and beliefs. In this study, we use a complex network approach to examine the structure of user participation, drawing on roughly 1.14 billion transaction records from the Polymarket platform, covering more than 3.1 million wallet addresses and 764,000 prediction events. To do this, we build a bipartite network of users and events and analyze patterns of investment concentration, connections between topics, and the network's community structure. Our findings show a highly skewed distribution of financial participation: 1\% of events account for 64\% of total transaction volume, while 1\% of wallets account for 79.2\% of total financial participation. We also examine how investment scale and political orientation shape user participation patterns. Focusing on the 2024 U.S. presidential election, we compare users who invested exclusively in a Trump victory or exclusively in a Harris victory, grouping wallets by purchase size rather than by retail or institutional status. The results show that among large-scale investors, capital allocation patterns across topics are more similar between the two political groups; in contrast, these patterns diverge more and vary more among small-scale investors. This result holds across six different ways of representing and comparing the networks, and four of these differences are also statistically supported.</summary>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T15:55:42Z</published>
+    <arxiv:primary_category term="physics.soc-ph"/>
+    <author>
+      <name>Ali Hosseinzadeh</name>
+    </author>
+    <author>
+      <name>Ali Hosseiny</name>
+    </author>
+    <author>
+      <name>Reza Jafari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29552v1</id>
+    <title>Gated Payoff-Weighted Net Profit Maximization For Online Portfolio Selection With Transaction Costs</title>
+    <updated>2026-11-22T15:30:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.29552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we study online portfolio selection (OLPS) problems. The net profit maximization (NPM) acting upon Adaptive Online Moving Average (AOLMA), namely the AOLNPM strategy in portfolio selection, trades when forecast gain exceeds the transaction cost. In essence, this method relies heavily on calibrated forecasts. Indeed, we show that AOLMA forecasts overstate the realized relative returns. We therefore design a gate that adjusts how strongly an AOLMA forecast is used; for each asset, it learns the recent mixture proportion assigned to AOLMA from predictive likelihoods against a neutral forecast (no change). The proportion therefore estimates the extent to which the forecast is realized. We then feed the resulting forecast into the NPM portfolio rule, where the gate acts as an asset-specific cost threshold. A payoff-weighted fund combines gated NPM experts with fixed decay factors in proportion to their wealth and needs no learning rate. On nine datasets with a transaction cost rate of 0.1%, our method produces 5.9 times the wealth of AOLNPM in geometric mean and sits above AOLNPM on every dataset, with its preponderance growing with the cost rate.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T15:30:01Z</published>
+    <arxiv:comment>16 pages, 1 figure, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Grace Chengrong Xie</name>
+    </author>
+    <author>
+      <name>Alvey Qianli Lin</name>
+    </author>
+    <author>
+      <name>Wai Ki Ching</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.27210v2</id>
+    <title>The Rise of Agents and the Labor Market</title>
+    <updated>2026-11-23T12:23:41Z</updated>
+    <link href="https://arxiv.org/abs/2611.27210v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.27210v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We provide the first economy-wide and cross-AI model evidence on the effects of agentic AI on labor demand. We combine proprietary OpenRouter data covering about two quadrillion tokens of realized AI consumption (2 percent of global AI token consumption) across more than 400 AI models, including 1.1 quadrillion agentic tokens, with the full text of 34.8 million U.S. job postings for public firms from Lightcast. We compute our measure of firm-level exposure to aggregate agentic AI consumption (agentic beta) using the comovement of U.S. public firms' stock returns with realized weekly aggregate agentic AI token consumption. We find that a one-standard-deviation increase in a firm's exposure to agentic AI predicts 2.11 percent lower growth in job postings over the next six months and 3.20 percent over nine months. We then conduct an event study based on the release of Claude Code 2.0, which significantly expanded the capabilities of AI agents, and show that a one-standard-deviation higher pre-release exposure to agentic AI predicts 4.73 percent lower posting growth over six months post the release. Furthermore, we show that the decrease in job postings is concentrated among non-senior jobs and is statistically insignificant for senior jobs. In contrast, we find no statistically significant relation between broad AI realized consumption exposure and subsequent job posting growth once agentic exposure is controlled for. Finally, we validate our market-implied agentic exposure measure using independent evidence from firms' mentions of AI deployment in securities filings and earnings calls.</summary>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-20T06:50:23Z</published>
+    <arxiv:primary_category term="econ.GN"/>
+    <author>
+      <name>Nicola Borri</name>
+    </author>
+    <author>
+      <name>Anton Cheremukhin</name>
+    </author>
+    <author>
+      <name>Yukun Liu</name>
+    </author>
+    <author>
+      <name>Aleh Tsyvinski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26716v1</id>
+    <title>Are Calibrated Decision Models Calibrated on Markets? Geolocated News, Markov Switching and a System One Model for Nasdaq-100 Allocation</title>
+    <updated>2026-11-19T19:15:23Z</updated>
+    <link href="https://arxiv.org/abs/2611.26716v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26716v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Portfolio allocation is driven by probabilities of losses, not only by forecasts of the direction (up/down) of the market. A decision model such as Jev returns a probability for a yes/no question and has been reported to be well calibrated on a set of benchmarks. However, the model's calibration against realised market outcomes has not been tested. In this study, every Friday we ask whether the Nasdaq-100 will close lower four weeks later and compare a two-regime Markov-switching model estimated on data from 1990 to 2026, Jev reading weekly headlines and geolocated news features computed with spatial queries in PostGIS, and their combination. A knowledge probe shows that Jev knows events up to late 2024, so we evaluate it on 88 weeks from January 2025 onwards. None of the models predicts the direction better than the historical base rate. A key finding is that raw Jev overestimates the probability of a decline: its mean forecast is 0.48 against an observed frequency of 0.38, and its ECE is 0.10. A prior shift to the historical base rate, which uses no outcomes from the test period, lowers the ECE to 0.015. In contrast, Platt scaling, isotonic regression and the combination with the Markov model all make the forecasts worse. In a half-Kelly allocation, the raw Jev strategy returns 3.1% per year, whereas after the prior shift it returns 14.5%; a simple buy-and-hold strategy in QQQ returns 15.3% per year. The Markov model forecasts large declines (more than 10%) well, with an AUC of 0.81, and its strategy has the highest Sharpe ratio over 1999-2026. Asked about such a large decline (base rate 4%), raw Jev forecasts 16-24% on average, and the same prior shift removes this offset. The practical lesson is that decision-model probabilities must be anchored to the base rate of the market event before they are used to size positions.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T19:15:23Z</published>
+    <arxiv:comment>14 pages, 4 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Jakub Zając</name>
+    </author>
+    <author>
+      <name>Michał Dyrek</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26180v1</id>
+    <title>Stablecoin Runs as Safe-Asset Stress Signals: Episode-Level Evidence for Central Bank Surveillance</title>
+    <updated>2026-11-19T14:30:28Z</updated>
+    <link href="https://arxiv.org/abs/2611.26180v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26180v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper asks whether stablecoin runs carry information about U.S. Treasury yields. Using daily data on USDT, USDC and BUSD from 2021 to 2025 and five stress episodes, it measures flows from changes in token units rather than market capitalisation, which removes the phantom inflows the standard measure records when tokens lose their peg. Flows have no stable relationship with yields in normal periods. During the three panic-driven runs, a one-billion-dollar five-day redemption is associated with an 8.5 basis point fall in the three-month bill yield within ten trading days, while two regulatory episodes carry no such signal. The response is broad across maturities and has the opposite sign to what reserve liquidation predicts, which points to flight to quality. The effect is led by the TerraUSD collapse and corroborated by the USDC/SVB run. Five-day redemptions of roughly USD 2 to 3 billion during a panic mark the scale at which stablecoin stress becomes informative for surveillance.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T14:30:28Z</published>
+    <arxiv:comment>26 pages, 4 figures, 15 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Ahmad Qadi</name>
+    </author>
+    <author>
+      <name>Hui Gong</name>
+    </author>
+    <author>
+      <name>Francesca Medda</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.24028v1</id>
+    <title>Algorithmic Market Making Can Lead to Rough Volatility Through the Order Book</title>
+    <updated>2026-11-18T08:16:22Z</updated>
+    <link href="https://arxiv.org/abs/2611.24028v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.24028v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing work suggests that markets can show volatility with paths rougher than those of Brownian motion. In theory this can happen when the order flow is close to instability with memory that decays as a power law. However, it is not fully clear how such order flow could arise from the predominantly algorithmic market making that characterizes order book dynamics. We show one such consistent mechanism. We treat each market maker as a desk that uses a first-order gradient rule to move the distances of its orders from the mid price toward target distances provided by an unknown oracle. We assume that distinct desks do not act synchronously in time but act whenever new information relevant to their respective oracles arrives, which each desk samples over its own characteristic lookback horizon. Across all desks the rule therefore takes the form of stochastic gradient descent (SGD) with information-driven (mini-batch) noise. In the continuum limit this update rule makes the volume of the order book follow a conservative stochastic partial differential equation (the Dean--Kawasaki equation) whose fluctuations drive the order flow. The distinct horizons of the desks further induce a persistent memory in the order flow that decays as a power law. Standard scaling arguments then lead to rough volatility. We confirm the key predictions of the model on simulated agents and on six months of Binance data with about 790 million orders. In liquid markets governed mainly by market makers, such as the perpetual futures of Binance, the order books are consistent with how our desks change the book.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T08:16:22Z</published>
+    <arxiv:comment>65 pages (including appendix) , 2 figures, 20 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sai Niranjan Ramachandran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23723v1</id>
+    <title>When Price Charts Rhyme: Historical Visual Retrieval for Stock Return Prediction</title>
+    <updated>2026-11-18T02:27:12Z</updated>
+    <link href="https://arxiv.org/abs/2611.23723v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23723v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether visually similar price histories predict similar future returns, using a vision model to retrieve each stock's most similar charts from three decades of U.S. price histories. A representation pretrained only on natural images already retrieves neighbors whose realized returns predict the cross-section of stock returns. Aligning the representation with subsequent returns more than doubles the strategy's Sharpe ratio and outperforms a convolutional neural network trained directly on chart images. The predictability is concentrated among stocks with greater limits to arbitrage. Returns and order imbalances around portfolio formation indicate that the signal identifies temporary selling pressure that partially reverts. A sparse autoencoder traces the return-aligned signal to recurring visual states that determine which historical charts are retrieved. Our approach traces each forecast to dated historical charts, making it more transparent than direct image-to-return models and linking rule-based technical analysis with machine-learning chart reading.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T02:27:12Z</published>
+    <arxiv:comment>155 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Hui Chen</name>
+    </author>
+    <author>
+      <name>Haoyu Liu</name>
+    </author>
+    <author>
+      <name>Ke Wu</name>
+    </author>
+    <author>
+      <name>Dexin Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23126v1</id>
+    <title>Which Past Matters? Training History and Multi-Forecast Horizon in Equity Transformers</title>
+    <updated>2026-11-17T17:44:41Z</updated>
+    <link href="https://arxiv.org/abs/2611.23126v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23126v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>More historical data can improve estimation while introducing relationships that transfer poorly to current market conditions. We therefore examine how training quantity and historical selection interact with forecast horizon in intraday equity prediction. We deploy twelve configurations which combine four sampling and validation policies with 6, 12 and 24 month training quantities under a fixed cross-sectional Transformer and feature set. A monthly walk-forward experiment produces 264 refits and eight cumulative return forecasts from 5 to 120 minutes. Evaluation covers January 2025 through 20 October 2026 and uses cross-sectional Spearman information coefficients against future five-factor residual returns. Six-month recency sampling leads individual models at 5-15 minutes, while multi recency configurations lead at 20-30 minutes and uniform configurations at 60-120 minutes. Increasing training quantity does not uniformly improve accuracy while an equal-weight ensemble of all twelve models exceeds every individual mean at 15, 20 and 25 minutes, but not at the remaining horizons. These findings support evaluating historical selection jointly with forecast horizon without identifying a universal policy or a causal benefit from recency.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T17:44:41Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Chariton Chalvatzis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23057v1</id>
+    <title>Integrating market sentiments for stock price prediction: A comparative study of Bi-LSTM and multilayer perceptions</title>
+    <updated>2026-11-17T16:51:24Z</updated>
+    <link href="https://arxiv.org/abs/2611.23057v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23057v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study investigates the integration of sentiment analysis with machine learning models to forecast stock price movements using the Nvidia Corporation as a case study. Sentiment scores were derived from Nvidia-related financial news headlines using two sentiment analysis tools: FinBERT, a domain-specific tool, and TextBlob, a general-purpose tool. These scores were integrated into predictive frameworks based on bidirectional long short-term memory (Bi-LSTM) networks and multilayer perceptrons (MLPs) developed alongside historical stock price data. This study assesses the predictive performance over the entire observation period and across distinct market phases: bullish, stagnation, and strong bullish conditions. The findings indicate that sentiment features enhance predictive accuracy in specific contexts, particularly during stagnation phases, with TextBlob demonstrating superior performance to FinBERT in specific scenarios. In addition, Bi-LSTM models exhibit consistently superior performance in capturing temporal dependencies compared to MLPs. However, the impact of sentiment features diminished during strongly directional trends, such as those observed in strong bullish markets. The combination of FinBERT and TextBlob in the same dataset allows for a dual-perspective approach to sentiment analysis, thereby providing new insights into the dynamic relationship between market sentiment and stock price behavior. This research contributes to the existing literature on applying sentiment analysis to financial forecasting by advancing the integration of complementary sentiment tools and phase-specific evaluations.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T16:51:24Z</published>
+    <arxiv:comment>23 pages. Published in Istanbul Business Research, 54(1), 99-121 (2025), under the CC BY-NC 4.0 license. DOI: 10.26650/ibr.2025.54.1470756</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <arxiv:journal_ref>Istanbul Business Research, 54(1), 99-121 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Ahmet Akusta</name>
+    </author>
+    <arxiv:doi>10.26650/ibr.2025.54.1470756</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.26650/ibr.2025.54.1470756" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22730v1</id>
+    <title>Covariate-Indexed Inclusion Probabilities on Unbalanced Panels</title>
+    <updated>2026-11-17T13:02:42Z</updated>
+    <link href="https://arxiv.org/abs/2611.22730v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22730v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We estimate the probability that an item with given covariates belongs to a set when the cross-section changes over time and items and periods are dependent. We propose two convex models whose fitted probabilities are nonnegative by construction and remain valid whatever the dependence between items, for which we establish consistency, finite-sample bounds and limit distributions for serially dependent panels. One suits events of moderate or high probability, the other rare events, and half the disagreement between their fits estimates a lower bound on the misspecification error of the worse fit, without knowledge of the true probabilities. On monthly US stock failures, the rare-event model predicts better than the ordinary logit and the classical failure logit. With the eight classical predictors, most of the gain comes from basis functions of the rank angle of each predictor and summary.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T13:02:42Z</published>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Paul Schneider</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.21326v2</id>
+    <title>Neural Marked Point Processes for Health Insurance Claims</title>
+    <updated>2026-11-23T15:10:59Z</updated>
+    <link href="https://arxiv.org/abs/2611.21326v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.21326v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Health insurance claims exhibit temporal dependence, as previous claims may provide information about the timing, type and amount of subsequent claims. Such dependencies are difficult to capture with traditional actuarial models based on aggregated claim counts. We investigate a neural marked point process in which a causal Transformer represents individual claim histories and determines type-specific conditional intensities, allowing for self-excitation and interactions between claim types. The framework also incorporates conditional severity distributions, reporting delays and stochastic medical-cost inflation. We develop a likelihood-based calibration procedure that accounts for incomplete claim reporting and evaluate the model using both simulated and empirical data. A simulation study with 10,000 insurance contracts examines the recovery of known claim dynamics, while an application to MEPS-derived medical-event data assesses predictive performance. The fitted model reproduces the main patterns in claim frequencies and severities, although some discrepancies remain in the tails of the distributions. On the MEPS data, the neural model achieves better predictive performance than two generalized linear model benchmarks in terms of claim-count deviance and expenditure discrimination.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-16T16:17:57Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Eva Flonner</name>
+    </author>
+  </entry>
+</feed>

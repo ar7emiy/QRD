@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2607.19497\",\n  \"idea_id\": \"ewma-trend-following-us-market\",\n  \"testable\": true,\n  \"score\": 0.85,\n  \"reason\": \"The paper provides an explicit, closed-form construction of trend-following rules (European TF using variance-preserving EWMA and long-short EWMA filters on volatility-normalized daily returns). This can be cleanly adapted to a long/cash unlevered strategy on the US stock market index versus T-bills at daily rebalancing.\",\n  \"brief_markdown\": \"# Brief: EWMA volatility-normalized trend-following on US equities\\n\\n**Origin:** adaptation of a published futures trend-following framework to an unlevered long/cash equity account.\\n\\n**Source:** Artur Sepp and Vladimir Lucic, \\\"The Science and Practice of Trend-Following Systems\\\", arXiv:2607.19497 (July 2026).\\n\\n**Claim to test:** filtering volatility-normalized returns with an exponentially weighted moving average (EWMA) or long-short EWMA filter identifies persistent drift and low-frequency spectral mass, generating positive risk-adjusted excess returns over buy-and-hold.\\n\\n**Our constraints:**\\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\\n- No leverage, no shorting: weight between 0 and 1. The paper tests levered long-short futures contracts; restricting the portfolio to unlevered long/cash positions scales down drawdowns and eliminates short alpha, testing whether the timing signal alone adds value over a long-only benchmark.\\n- Decisions at close t-1, executed at close t; trading costs included.\\n- A small, predeclared set of lookbacks, with the primary fixed before testing.\\n- Historical window from 1990 to the end of 2025; the prospective (paper-forward) period starts after July 2026.\\n\\n**What would count against it:** no factor-adjusted alpha against market, size, value, and momentum factors; underperforming a static portfolio with the same average market exposure; or signal performance collapsing after transaction costs.\\n\\n**Implementation details:**\\n- Daily returns $r_t$ of the US market.\\n- Rolling realized volatility $\\\\sigma_t$ estimated via EWMA of squared daily returns: $\\\\sigma_t^2 = (1-\\\\nu_\\\\sigma) r_t^2 + \\\\nu_\\\\sigma \\\\sigma_{t-1}^2$, using a span of 33 days ($\\nu_\\\\sigma = 1 - 2/(33+1)$).\\n- Volatility-normalized daily return: $z_t = r_t / \\\\sigma_{t-1}$.\\n- Signal $S_t$ generated using either a single variance-preserving EWMA or long-short EWMA filter on $z_t$:\\n  - Single filter: $S_t = \\\\sqrt{\\\\frac{1+\\\\nu}{1-\\\\nu}} L^{(\\\\nu)}(z_t)$, where $L^{(\\\\nu)}(z_t) = (1-\\\\nu) z_t + \\\\nu L^{(\\\\nu)}(z_{t-1})$ with $\\\\nu = 1 - 2/(\\\\text{span} + 1)$.\\n  - Long-short filter: $S_t = l_1 L^{(\\\\nu_1)}(z_t) - l_2 L^{(\\\\nu_2)}(z_t)$ with coefficients as defined in equation (2.10) for spans $(N_1, N_2)$.\\n- Adaptation to long/cash [0, 1]: mapping raw signal $S_t$ to an allocation weight $w_t \\\\in [0, 1]$ via a standard indicator $w_t = 1$ if $S_t > 0$ else $0$, or proportional scaling $w_t = \\\\max(0, \\\\min(1, 0.5 + 0.5 S_t))$. Binary entry $w_t = \\\\mathbf{1}_{\\\\{S_t > 0\\\\}}$ is the standard unconstrained baseline.\\n- Rebalancing: daily at close.\\n\\n**Predeclared trials:**\\n- Trial 1 (Primary): Long-short EWMA filter with $N_1 = 250$ days and $N_2 = 20$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\\n- Trial 2: Single EWMA filter with span $= 250$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\\n- Trial 3: Single EWMA filter with span $= 125$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\\n- Trial 4: Long-short EWMA filter ($N_1 = 250, N_2 = 20$) with continuous clipped weight $w_t = \\\\max(0, \\\\min(1, 0.5 + 0.5 S_t))$.\\n\\nTesting on the single cash US market equity index is strictly out-of-sample relative to the paper's universe of diversified futures contracts.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3urZpYOXcH0qIDuto5dSpYzeDokhj1MEFCXOxoWCsA6piSje0uHbRU76dDY2ucSfRpn8Xw24U8yvP5i9bbEAWA0gMpSp_7wgvSkH7CW0saEb9WyzIy7zL-NvEgdV9KFVBEcW836D-Xh9Pp-6WT7_UtUPUZzTsPxoX1dHzKeFq2pyamfJiQ3bN9iWkMdhNIjYPdLwZ-C0brY"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 1199,
+  "prompt_token_count": 13336,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 13336
+   }
+  ],
+  "total_token_count": 14535
+ }
+}

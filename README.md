@@ -89,33 +89,37 @@ Ground rules, enforced in code:
    are checked exactly; charts are drawn from the data, not from the script.
 8. **Services authenticate to each other** with a per-environment token; A2A traffic is HTTPS.
 
-## First result (2026-11-29)
+## Results
 
-**Unlevered volatility-managed US equity: REJECT.** Full report:
-[reports/run-20261129T173333Z-4a24.md](reports/run-20261129T173333Z-4a24.md).
+Every verdict so far is **reject**. That is the expected outcome for most published ideas, and the
+reports say why in plain numbers.
 
-| | Strategy (primary, 22-day vol) | Buy and hold | Same average exposure, constant |
-|---|---|---|---|
-| Sharpe, 1990 to 2016 | 0.51 | 0.45 | 0.45 |
-| Sharpe, holdout 2016 to 2025 | 0.76 | 0.70 | 0.70 |
-| Max drawdown, holdout | 16% | 34% | 27% |
+**Autonomous session, 2026-11-30** (`qrd research --target 3`, about 25 minutes, $1.43 in model calls).
+The Research Lead ran the Scout twice; the Scout read 14 recent arXiv papers, judged 10 untestable with
+this data (futures panels, single stocks, intraday prices, macro predictors, theory only) and queued 4.
+One never got an approved spec; three were frozen and tested. Each strategy below was written by the Spec
+Writer as a building-block program, not as new engine code.
 
-It cut drawdowns and nudged the Sharpe ratio up, but its four-factor alpha is not distinguishable from
-zero (t = 0.64; the gate needs 2.0). It passed the other four checks.
+| Idea (source, first posted) | Primary rule | Sharpe 1990-2016 / holdout | Failed checks | Report |
+|---|---|---|---|---|
+| EWMA trend following (Sepp and Lucic, [arXiv:2607.19497](https://arxiv.org/abs/2607.19497), July 2026) | long when the 250-day average of volatility-scaled returns is above the 20-day one | 0.28 / 0.14 | Deflated Sharpe 0.79, alpha t -1.17, holdout below exposure-matched | [17df](reports/run-20261130T130144Z-17df.md) |
+| Dampened time-series momentum (Butler, Zawadzki and Butler, [arXiv:2611.15646](https://arxiv.org/abs/2611.15646), Nov 2026) | long when the 1-year risk-adjusted return is positive, scaled down when it is extreme | 0.60 / 0.53 | alpha t 0.59, holdout below exposure-matched | [0dd6](reports/run-20261130T130805Z-0dd6.md) |
+| Short-term trend ensemble (Benhamou et al., [arXiv:2507.15876](https://arxiv.org/abs/2507.15876), July 2025) | exposure from clipped 10 to 60-day trend scores | 0.28 / 0.71 | Deflated Sharpe 0.84, alpha t -1.12 | [d5ea](reports/run-20261130T131528Z-d5ea.md) |
+
+Buy and hold over the same periods: Sharpe 0.45 / 0.70. Each run also produced a vertical short and a
+landscape explainer (kept out of git: their charts plot series derived from licensed data).
+
+**First manual run, 2026-11-29.** Unlevered volatility-managed US equity: **reject** (alpha t-stat 0.64; the
+gate needs 2.0). It cut the holdout drawdown from 34% to 16% and nudged the Sharpe ratio up, which is not
+the same as skill. [Report](reports/run-20261129T173333Z-4a24.md). Not a replication: Moreira and Muir scale
+by inverse variance with leverage, the engine by inverse volatility capped at 1.
 
 What to keep in mind:
-- **Not a replication.** Moreira and Muir scale by inverse *variance* with leverage; the engine scales by
-  inverse *volatility*, capped at 1. The Skeptic flagged this; the report says so.
-- **Frozen with open issues.** The Skeptic still had 4 major issues in round 3; the rule allows majors on
-  the last round. Two were false claims in the spec text (data called point-in-time; "9 trials" from
-  review drafts that were never run). The code charged the 3 real trials. Code checks now enforce the
-  version number from the ledger.
-- The Deflated Sharpe check compares with cash, so any equity exposure passes it. The alpha and
-  exposure-matched checks are what test skill.
-- Cost of the run: $0.23 for 19 model calls. The recorded replies in
-  [recordings/live-2026-11-29](recordings/live-2026-11-29) replay offline at $0 to the same frozen spec
-  and verdict. The review trail differs slightly with today's code, because a check added after the
-  run rejects one draft; the original trail is in the report.
+- **Specs frozen with open issues.** The Skeptic often still had major issues in round 3; the rule allows
+  majors on the last round, and each report lists them.
+- **Recent papers are not out-of-sample here.** Their authors saw most of 1990 to 2025; the reports show the
+  period after publication separately, and the prospective period is the real test.
+- **Model costs are upper bounds** (cache discounts ignored). Recorded replies replay the session at $0.
 
 ## Run it
 
@@ -129,27 +133,46 @@ docker compose -f docker-compose.yml -f compose.offline.yml -p qrd-offline up -d
 docker compose -f docker-compose.yml -f compose.offline.yml -p qrd-offline run --rm desk qrd run ideas/vol-managed-equity.md
 ```
 
+**Replay the recorded autonomous session, $0** (real data, recorded model replies, silent narration):
+
+```powershell
+$env:QRD_MODEL_MODE="replay"; $env:QRD_REPLAY_DIR="/app/recordings/research-official"; $env:QRD_LITERATURE_MODE="cache"
+docker compose -p qrd-replay up -d --build --wait
+docker compose -p qrd-replay run --rm desk qrd research --target 3
+```
+
 **Live** (real models, real data):
 
-1. Copy `.env.example` to `.env` and add API keys for Gemini and OpenAI (Anthropic is optional; the
-   default roles do not use it). Use paid tiers: Gemini's free tier allows 20 requests per model per
-   day and may use your prompts to improve Google products. Set a spend limit on
-   each key in the provider's console too. `QRD_BUDGET_USD` is the system's own hard cap.
+1. Copy `.env.example` to `.env`: add API keys for Gemini and OpenAI (Anthropic is optional; the default roles
+   do not use it), a random `QRD_INTERNAL_TOKEN`, and `QRD_BUDGET_USD`. Use paid tiers: Gemini's free tier
+   allows 20 requests per model per day and may use your prompts to improve Google products. Set a spend
+   limit in each provider's console too. Each environment keeps its own ledger, so each has its own cap.
 2. Start the services and run:
 
 ```powershell
 docker compose up -d --build --wait
-docker compose run --rm desk qrd smoke
-docker compose run --rm desk qrd eval-skeptic
-docker compose run --rm desk qrd run ideas/vol-managed-equity.md
+docker compose run --rm desk qrd smoke                          # one call per provider
+docker compose run --rm desk qrd research --target 3            # scout, test, report, videos
+docker compose run --rm desk qrd run ideas/vol-managed-equity.md   # one brief through the desk
+docker compose run --rm desk qrd queue                          # every idea the Scout looked at, and why
+docker compose run --rm desk qrd costs
 ```
 
-Reports land in the `qrd-data` volume under `/data/reports/`. Copy one out with
+Reports, results, videos and the ledger live in the `qrd-data` volume under `/data`. Copy them out with
 `docker compose cp lab:/data/reports ./reports`.
 
-**Without Docker** (development): `python -m venv .venv`, `pip install -e .[dev]`, then start
-`python -m qrd.servers.data_mcp`, `python -m qrd.servers.backtest_mcp` and `python -m qrd.lab.server`
-in three terminals and run `qrd run ideas/vol-managed-equity.md`. Tests: `pytest`.
+**Kubernetes** (Docker Desktop's cluster) and **GKE**: see [docs/learning/06-kubernetes.md](docs/learning/06-kubernetes.md)
+and [docs/learning/07-gke.md](docs/learning/07-gke.md).
+
+```powershell
+.\scripts\k8s.ps1 up
+.\scripts\k8s.ps1 mode replay /app/recordings/research-official
+.\scripts\k8s.ps1 run qrd research --target 3
+```
+
+**Acceptance** (everything above, checked, $0): `.\scripts\acceptance.ps1`.
+
+**Without Docker** (development): `python -m venv .venv`, `pip install -e .[dev]`, `pytest`.
 
 ## Choosing models
 
@@ -180,6 +203,7 @@ sound spec, so these cases are no longer unseen.
 | Kenneth R. French Data Library | Downloaded at run time for private research; copyrighted, never committed or republished |
 | FRED / ALFRED | Not used, not even as an aggregator: its terms restrict use in connection with software or machine-learning development and caching |
 | Primary US agencies (BLS, BEA, Federal Reserve Board, Treasury, Census) | The source for any macro data: pulled directly from the issuing agency. Each agency's terms are checked before first use. Point-in-time values must come from the agency's own release archives, because later revisions replace history |
+| arXiv | Metadata (CC0) stored and shared; paper text read for research only, per arXiv's API terms, kept in the private data volume, never committed or served |
 | Broker or platform market data | Not used in the public repo |
 
 Results built on licensed data stay private unless the rights allow sharing.
@@ -187,15 +211,22 @@ Results built on licensed data stay private unless the rights allow sharing.
 ## Layout
 
 ```
-src/qrd/desk/      ADK agents for the desk (loop, gates, freezer, reporter)
+src/qrd/research/  Research Lead (LLM coordinator) and Scout (screener + per-paper readers)
+src/qrd/desk/      the desk: spec loop, code checks, freezer, reporter, studio call
 src/qrd/lab/       Quant Lab agent and its A2A server
-src/qrd/servers/   MCP servers: data catalog, backtest
-src/qrd/quant/     engine, strategies, study, verdict gate, validation statistics
+src/qrd/studio/    fact sheet, script checks, Manim rendering, narration; A2A server
+src/qrd/servers/   MCP servers (data, backtest, literature) and service-token auth
+src/qrd/quant/     engine, building blocks, strategies, study, verdict gate, statistics
+src/qrd/data/      Ken French download, arXiv client
 src/qrd/llm/       model routing and the spend guard plugin
-config/            models, prices, budget, gate thresholds
-ideas/             research briefs
-recordings/        model replies for offline replay
-docs/learning/     notes on Docker, ADK, MCP and A2A tied to this code
+config/            models, roles, prices, budget, reasoning levels, gate thresholds
+ideas/             hand-written research briefs
+recordings/        model replies (and arXiv metadata) for $0 replays
+reports/           published run reports
+k8s/               Kubernetes base, local and GKE overlays, Job template
+scripts/           k8s.ps1, gke.ps1, acceptance.ps1, check_public.py
+docs/learning/     notes on every part of the stack, tied to this code
+docs/build-log.md  what was built, what broke, how it was fixed
 ```
 
 ## License

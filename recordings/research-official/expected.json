@@ -1,0 +1,21 @@
+{
+ "target": 3,
+ "recorded": "2026-11-30",
+ "verdicts": {
+  "ewma-trend-following-us-market": {
+   "verdict": "reject",
+   "spec_hash": "55accbe6fe4691b91ade0096ec6a99b0ebdc9251876903edc7e9fa59cc395c81",
+   "run_id": "run-20261130T130144Z-17df"
+  },
+  "market-tsmom-kernel": {
+   "verdict": "reject",
+   "spec_hash": "771d92d58f87d89a63748c7f77444cbcff14e8e1bc3114b3e7d43994f1905424",
+   "run_id": "run-20261130T130805Z-0dd6"
+  },
+  "lookback-straddle-trend-exposure": {
+   "verdict": "reject",
+   "spec_hash": "a998f3a6bf815915e9ba8f4febd616b07e13b6f8bb7c0233937fcd34007572b2",
+   "run_id": "run-20261130T131528Z-d5ea"
+  }
+ }
+}

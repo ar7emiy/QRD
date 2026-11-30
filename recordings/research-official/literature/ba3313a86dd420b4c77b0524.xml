@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/k8TQtpY6aIYwDrJgEp3sQzUMv3I</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"trend" AND abs:"volatility" AND abs:"trading strategy")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22trend%22+AND+(abs:%22volatility%22+AND+abs:%22trading+strategy%22))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>13</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.19504v1</id>
+    <title>Generating Alpha: A Hybrid AI-Driven Trading System Integrating Technical Analysis, Machine Learning and Financial Sentiment for Regime-Adaptive Equity Strategies</title>
+    <updated>2026-01-27T11:44:47Z</updated>
+    <link href="https://arxiv.org/abs/2601.19504v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.19504v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The intricate behavior patterns of financial markets are influenced by fundamental, technical, and psychological factors. During times of high volatility and regime shifts causes many traditional strategies like trend-following or mean-reversion to fail. This paper proposes a hybrid AI-based trading strategy that combines (1) trend-following and directional momentum capture via EMA and MACD, (2) detection of price normalization through mean-reversion using RSI and Bollinger Bands, (3) market psychological interpretation through sentiment analysis using FinBERT, (4) signal generation through machine learning using XGBoost and (5)dynamically adjusting exposure with market regime filtering based on volatility and return environments. The system achieved a final portfolio value of $235,492.83, yielding a return of 135.49% on initial investment over a period of 24 months. The hybrid model outperformed major benchmark indexes like S&amp;P 500 and NASDAQ-100 over the same period showing strong flexibility and lower downside risk with superior profits validating the use of multi-modal AI in algorithmic trading.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-27T11:44:47Z</published>
+    <arxiv:comment>Preprint. Full version of an accepted conference paper (ComSIA 2026)</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Varun Narayan Kannan Pillai</name>
+    </author>
+    <author>
+      <name>Akshay Ajith</name>
+    </author>
+    <author>
+      <name>Sumesh K J</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.20216v1</id>
+    <title>Quantitative Financial Modeling for Sri Lankan Markets: Approach Combining NLP, Clustering and Time-Series Forecasting</title>
+    <updated>2025-12-23T10:16:00Z</updated>
+    <link href="https://arxiv.org/abs/2512.20216v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.20216v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This research introduces a novel quantitative methodology tailored for quantitative finance applications, enabling banks, stockbrokers, and investors to predict economic regimes and market signals in emerging markets, specifically Sri Lankan stock indices (S&amp;P SL20 and ASPI) by integrating Environmental, Social, and Governance (ESG) sentiment analysis with macroeconomic indicators and advanced time-series forecasting. Designed to leverage quantitative techniques for enhanced risk assessment, portfolio optimization, and trading strategies in volatile environments, the architecture employs FinBERT, a transformer-based NLP model, to extract sentiment from ESG texts, followed by unsupervised clustering (UMAP/HDBSCAN) to identify 5 latent ESG regimes, validated via PCA. These regimes are mapped to economic conditions using a dense neural network and gradient boosting classifier, achieving 84.04% training and 82.0% validation accuracy. Concurrently, time-series models (SRNN, MLP, LSTM, GRU) forecast daily closing prices, with GRU attaining an R-squared of 0.801 and LSTM delivering 52.78% directional accuracy on intraday data. A strong correlation between S&amp;P SL20 and S&amp;P 500, observed through moving average and volatility trend plots, further bolsters forecasting precision. A rule-based fusion logic merges ESG and time-series outputs for final market signals. By addressing literature gaps that overlook emerging markets and holistic integration, this quant-driven framework combines global correlations and local sentiment analysis to offer scalable, accurate tools for quantitative finance professionals navigating complex markets like Sri Lanka.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-23T10:16:00Z</published>
+    <arxiv:comment>08 Pages, 9 Figures, Published in the Proceedings of the 32'nd IET Sri Lanka Annual Technical Conference 2025 of the IET Sri Lanka Network; Second Runner Up Paper of the Conference</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <arxiv:journal_ref>Proc. 32nd IET Sri Lanka Annual Technical Conference (IETSL ATC 2025), Colombo, Sri Lanka, 2025, pp. 70-77. ISSN 2345-9564</arxiv:journal_ref>
+    <author>
+      <name>Linuk Perera</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.09739v1</id>
+    <title>Enhancing Trading Performance Through Sentiment Analysis with Large Language Models: Evidence from the S&amp;P 500</title>
+    <updated>2025-07-13T18:30:57Z</updated>
+    <link href="https://arxiv.org/abs/2507.09739v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.09739v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study integrates real-time sentiment analysis from financial news, GPT-2 and FinBERT, with technical indicators and time-series models like ARIMA and ETS to optimize S&amp;P 500 trading strategies. By merging sentiment data with momentum and trend-based metrics, including a benchmark buy-and-hold and sentiment-based approach, is evaluated through assets values and returns. Results show that combining sentiment-driven insights with traditional models improves trading performance, offering a more dynamic approach to stock trading that adapts to market changes in volatile environments.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-13T18:30:57Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Haojie Liu</name>
+    </author>
+    <author>
+      <name>Zihan Lin</name>
+    </author>
+    <author>
+      <name>Randall R. Rojas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.15757v3</id>
+    <title>TLOB: A Novel Transformer Model with Dual Attention for Price Trend Prediction with Limit Order Book Data</title>
+    <updated>2025-05-07T21:14:14Z</updated>
+    <link href="https://arxiv.org/abs/2502.15757v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.15757v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Price Trend Prediction (PTP) based on Limit Order Book (LOB) data is a fundamental challenge in financial markets. Despite advances in deep learning, existing models fail to generalize across different market conditions and assets. Surprisingly, by adapting a simple MLP-based architecture to LOB, we show that we surpass SoTA performance; thus, challenging the necessity of complex architectures. Unlike past work that shows robustness issues, we propose TLOB, a transformer-based model that uses a dual attention mechanism to capture spatial and temporal dependencies in LOB data. This allows it to adaptively focus on the market microstructure, making it particularly effective for longer-horizon predictions and volatile market conditions. We also introduce a new labeling method that improves on previous ones, removing the horizon bias. We evaluate TLOB's effectiveness across four horizons, using the established FI-2010 benchmark, a NASDAQ and a Bitcoin dataset. TLOB outperforms SoTA methods in every dataset and horizon. Additionally, we empirically show how stock price predictability has declined over time, -6.68 in F1-score, highlighting the growing market efficiency. Predictability must be considered in relation to transaction costs, so we experimented with defining trends using an average spread, reflecting the primary transaction cost. The resulting performance deterioration underscores the complexity of translating trend classification into profitable trading strategies. We argue that our work provides new insights into the evolving landscape of stock price trend prediction and sets a strong foundation for future advancements in financial AI. We release the code at https://github.com/LeonardoBerti00/TLOB.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-12T12:41:10Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Leonardo Berti</name>
+    </author>
+    <author>
+      <name>Gjergji Kasneci</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.07585v1</id>
+    <title>Reinforcement Learning Framework for Quantitative Trading</title>
+    <updated>2024-11-12T06:44:28Z</updated>
+    <link href="https://arxiv.org/abs/2411.07585v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.07585v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The inherent volatility and dynamic fluctuations within the financial stock market underscore the necessity for investors to employ a comprehensive and reliable approach that integrates risk management strategies, market trends, and the movement trends of individual securities. By evaluating specific data, investors can make more informed decisions. However, the current body of literature lacks substantial evidence supporting the practical efficacy of reinforcement learning (RL) agents, as many models have only demonstrated success in back testing using historical data. This highlights the urgent need for a more advanced methodology capable of addressing these challenges. There is a significant disconnect in the effective utilization of financial indicators to better understand the potential market trends of individual securities. The disclosure of successful trading strategies is often restricted within financial markets, resulting in a scarcity of widely documented and published strategies leveraging RL. Furthermore, current research frequently overlooks the identification of financial indicators correlated with various market trends and their potential advantages.
+  This research endeavors to address these complexities by enhancing the ability of RL agents to effectively differentiate between positive and negative buy/sell actions using financial indicators. While we do not address all concerns, this paper provides deeper insights and commentary on the utilization of technical indicators and their benefits within reinforcement learning. This work establishes a foundational framework for further exploration and investigation of more complex scenarios.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-12T06:44:28Z</published>
+    <arxiv:comment>8 pages, 9 figures, 3 tables, accepted at ICAIF 2024 FM4TS Workshop</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Alhassan S. Yasin</name>
+    </author>
+    <author>
+      <name>Prabdeep S. Gill</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.15730v1</id>
+    <title>Deep Reinforcement Learning for Quantitative Trading</title>
+    <updated>2023-12-25T13:58:53Z</updated>
+    <link href="https://arxiv.org/abs/2312.15730v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.15730v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Artificial Intelligence (AI) and Machine Learning (ML) are transforming the domain of Quantitative Trading (QT) through the deployment of advanced algorithms capable of sifting through extensive financial datasets to pinpoint lucrative investment openings. AI-driven models, particularly those employing ML techniques such as deep learning and reinforcement learning, have shown great prowess in predicting market trends and executing trades at a speed and accuracy that far surpass human capabilities. Its capacity to automate critical tasks, such as discerning market conditions and executing trading strategies, has been pivotal. However, persistent challenges exist in current QT methods, especially in effectively handling noisy and high-frequency financial data. Striking a balance between exploration and exploitation poses another challenge for AI-driven trading agents. To surmount these hurdles, our proposed solution, QTNet, introduces an adaptive trading model that autonomously formulates QT strategies through an intelligent trading agent. Incorporating deep reinforcement learning (DRL) with imitative learning methodologies, we bolster the proficiency of our model. To tackle the challenges posed by volatile financial datasets, we conceptualize the QT mechanism within the framework of a Partially Observable Markov Decision Process (POMDP). Moreover, by embedding imitative learning, the model can capitalize on traditional trading tactics, nurturing a balanced synergy between discovery and utilization. For a more realistic simulation, our trading agent undergoes training using minute-frequency data sourced from the live financial market. Experimental findings underscore the model's proficiency in extracting robust market features and its adaptability to diverse market conditions.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-25T13:58:53Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Maochun Xu</name>
+    </author>
+    <author>
+      <name>Zixun Lan</name>
+    </author>
+    <author>
+      <name>Zheng Tao</name>
+    </author>
+    <author>
+      <name>Jiawei Du</name>
+    </author>
+    <author>
+      <name>Zongao Ye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.04876v1</id>
+    <title>News-driven Expectations and Volatility Clustering</title>
+    <updated>2023-09-09T21:05:07Z</updated>
+    <link href="https://arxiv.org/abs/2309.04876v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.04876v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Financial volatility obeys two fascinating empirical regularities that apply to various assets, on various markets, and on various time scales: it is fat-tailed (more precisely power-law distributed) and it tends to be clustered in time. Many interesting models have been proposed to account for these regularities, notably agent-based models, which mimic the two empirical laws through a complex mix of nonlinear mechanisms such as traders' switching between trading strategies in highly nonlinear way. This paper explains the two regularities simply in terms of traders' attitudes towards news, an explanation that follows almost by definition of the traditional dichotomy of financial market participants, investors versus speculators, whose behaviors are reduced to their simplest forms. Long-run investors' valuations of an asset are assumed to follow a news-driven random walk, thus capturing the investors' persistent, long memory of fundamental news. Short-term speculators' anticipated returns, on the other hand, are assumed to follow a news-driven autoregressive process, capturing their shorter memory of fundamental news, and, by the same token, the feedback intrinsic to the short-sighted, trend-following (or herding) mindset of speculators. These simple, linear, models of traders' expectations, it is shown, explain the two financial regularities in a generic and robust way. Rational expectations, the dominant model of traders' expectations, is not assumed here, owing to the famous no-speculation, no-trade results</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-09T21:05:07Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <arxiv:journal_ref>J. Risk Financial Manag. 2020, 13(1), 17</arxiv:journal_ref>
+    <author>
+      <name>Sabiou Inoua</name>
+    </author>
+    <arxiv:doi>10.3390/jrfm13010017</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3390/jrfm13010017" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2307.13422v2</id>
+    <title>VolTS: A Volatility-based Trading System to forecast Stock Markets Trend using Statistics and Machine Learning</title>
+    <updated>2023-08-17T07:11:32Z</updated>
+    <link href="https://arxiv.org/abs/2307.13422v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.13422v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Volatility-based trading strategies have attracted a lot of attention in financial markets due to their ability to capture opportunities for profit from market dynamics. In this article, we propose a new volatility-based trading strategy that combines statistical analysis with machine learning techniques to forecast stock markets trend.
+  The method consists of several steps including, data exploration, correlation and autocorrelation analysis, technical indicator use, application of hypothesis tests and statistical models, and use of variable selection algorithms. In particular, we use the k-means++ clustering algorithm to group the mean volatility of the nine largest stocks in the NYSE and NasdaqGS markets. The resulting clusters are the basis for identifying relationships between stocks based on their volatility behaviour. Next, we use the Granger Causality Test on the clustered dataset with mid-volatility to determine the predictive power of a stock over another stock. By identifying stocks with strong predictive relationships, we establish a trading strategy in which the stock acting as a reliable predictor becomes a trend indicator to determine the buy, sell, and hold of target stock trades.
+  Through extensive backtesting and performance evaluation, we find the reliability and robustness of our volatility-based trading strategy. The results suggest that our approach effectively captures profitable trading opportunities by leveraging the predictive power of volatility clusters, and Granger causality relationships between stocks.
+  The proposed strategy offers valuable insights and practical implications to investors and market participants who seek to improve their trading decisions and capitalize on market trends. It provides valuable insights and practical implications for market participants looking to.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-25T11:41:00Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Ivan Letteri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.11012v1</id>
+    <title>Parameters identification for an inverse problem arising from a binary option using a Bayesian inference approach</title>
+    <updated>2022-05-23T02:59:41Z</updated>
+    <link href="https://arxiv.org/abs/2205.11012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.11012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>No--arbitrage property provides a simple method for pricing financial derivatives. However, arbitrage opportunities exist among different markets in various fields, even for a very short time. By knowing that an arbitrage property exists, we can adopt a financial trading strategy. This paper investigates the inverse option problems (IOP) in the extended Black--Scholes model. We identify the model coefficients from the measured data and attempt to find arbitrage opportunities in different financial markets using a Bayesian inference approach, which is presented as an IOP solution. The posterior probability density function of the parameters is computed from the measured data.The statistics of the unknown parameters are estimated by a Markov Chain Monte Carlo (MCMC) algorithm, which exploits the posterior state space. The efficient sampling strategy of the MCMC algorithm enables us to solve inverse problems by the Bayesian inference technique. Our numerical results indicate that the Bayesian inference approach can simultaneously estimate the unknown trend and volatility coefficients from the measured data.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-23T02:59:41Z</published>
+    <arxiv:comment>16 pages, 8 figures and 4 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Yasushi Ota</name>
+    </author>
+    <author>
+      <name>Yu Jiang</name>
+    </author>
+    <author>
+      <name>Daiki Maki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.01499v1</id>
+    <title>Event-Driven LSTM For Forex Price Prediction</title>
+    <updated>2021-01-29T13:23:31Z</updated>
+    <link href="https://arxiv.org/abs/2102.01499v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.01499v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The majority of studies in the field of AI guided financial trading focus on purely applying machine learning algorithms to continuous historical price and technical analysis data. However, due to non-stationary and high volatile nature of Forex market most algorithms fail when put into real practice. We developed novel event-driven features which indicate a change of trend in direction. We then build long deep learning models to predict a retracement point providing a perfect entry point to gain maximum profit. We use a simple recurrent neural network (RNN) as our baseline model and compared with short-term memory (LSTM), bidirectional long short-term memory (BiLSTM) and gated recurrent unit (GRU). Our experiment results show that the proposed event-driven feature selection together with the proposed models can form a robust prediction system which supports accurate trading strategies with minimal risk. Our best model on 15-minutes interval data for the EUR/GBP currency achieved RME 0.006x10^(-3) , RMSE 2.407x10^(-3), MAE 1.708x10^(-3), MAPE 0.194% outperforming previous studies.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-29T13:23:31Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>2020 IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE), Gold Coast, QLD, Australia, 16-18 December 2020</arxiv:journal_ref>
+    <author>
+      <name>Ling Qi</name>
+    </author>
+    <author>
+      <name>Matloob Khushi</name>
+    </author>
+    <author>
+      <name>Josiah Poon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2003.11352v5</id>
+    <title>Cryptocurrency Trading: A Comprehensive Survey</title>
+    <updated>2022-01-28T12:59:17Z</updated>
+    <link href="https://arxiv.org/abs/2003.11352v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2003.11352v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In recent years, the tendency of the number of financial institutions including cryptocurrencies in their portfolios has accelerated. Cryptocurrencies are the first pure digital assets to be included by asset managers. Although they have some commonalities with more traditional assets, they have their own separate nature and their behaviour as an asset is still in the process of being understood. It is therefore important to summarise existing research papers and results on cryptocurrency trading, including available trading platforms, trading signals, trading strategy research and risk management. This paper provides a comprehensive survey of cryptocurrency trading research, by covering 146 research papers on various aspects of cryptocurrency trading (e.g., cryptocurrency trading systems, bubble and extreme conditions, prediction of volatility and return, crypto-assets portfolio construction and crypto-assets, technical trading and others). This paper also analyses datasets, research trends and distribution among research objects(contents/properties) and technologies, concluding with some promising opportunities that remain open in cryptocurrency trading.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-03-25T12:10:59Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Fan Fang</name>
+    </author>
+    <author>
+      <name>Carmine Ventre</name>
+    </author>
+    <author>
+      <name>Michail Basios</name>
+    </author>
+    <author>
+      <name>Leslie Kanthan</name>
+    </author>
+    <author>
+      <name>Lingbo Li</name>
+    </author>
+    <author>
+      <name>David Martinez-Regoband</name>
+    </author>
+    <author>
+      <name>Fan Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.10107v1</id>
+    <title>Deep Reinforcement Learning for Trading</title>
+    <updated>2019-11-22T16:10:45Z</updated>
+    <link href="https://arxiv.org/abs/1911.10107v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.10107v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We adopt Deep Reinforcement Learning algorithms to design trading strategies for continuous futures contracts. Both discrete and continuous action spaces are considered and volatility scaling is incorporated to create reward functions which scale trade positions based on market volatility. We test our algorithms on the 50 most liquid futures contracts from 2011 to 2019, and investigate how performance varies across different asset classes including commodities, equity indices, fixed income and FX markets. We compare our algorithms against classical time series momentum strategies, and show that our method outperforms such baseline models, delivering positive profits despite heavy transaction costs. The experiments show that the proposed algorithms can follow large market trends without changing positions and can also scale down, or hold, through consolidation periods.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-22T16:10:45Z</published>
+    <arxiv:comment>16 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Zihao Zhang</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1202.2447v2</id>
+    <title>Ensemble properties of high frequency data and intraday trading rules</title>
+    <updated>2013-07-15T09:40:16Z</updated>
+    <link href="https://arxiv.org/abs/1202.2447v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1202.2447v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Regarding the intraday sequence of high frequency returns of the S&amp;P index as daily realizations of a given stochastic process, we first demonstrate that the scaling properties of the aggregated return distribution can be employed to define a martingale stochastic model which consistently replicates conditioned expectations of the S&amp;P 500 high frequency data in the morning of each trading day. Then, a more general formulation of the above scaling properties allows to extend the model to the afternoon trading session. We finally outline an application in which conditioned forecasting is used to implement a trend-following trading strategy capable of exploiting linear correlations present in the S&amp;P dataset and absent in the model. Trading signals are model-based and not derived from chartist criteria. In-sample and out-of-sample tests indicate that the model-based trading strategy performs better than a benchmark one established on an asymmetric GARCH process, and show the existence of small arbitrage opportunities. We remark that in the absence of linear correlations the trading profit would vanish and discuss why the trading strategy is potentially interesting to hedge volatility risk for S&amp;P index-based products.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-02-11T14:38:01Z</published>
+    <arxiv:comment>21 pages, 10 figures. Throughout revision and correction of the first version. Extension of the trading strategy to the whole day</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Fulvio Baldovin</name>
+    </author>
+    <author>
+      <name>Francesco Camana</name>
+    </author>
+    <author>
+      <name>Massimiliano Caporin</name>
+    </author>
+    <author>
+      <name>Michele Caraglio</name>
+    </author>
+    <author>
+      <name>Attilio L. Stella</name>
+    </author>
+  </entry>
+</feed>

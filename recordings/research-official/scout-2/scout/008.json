@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_10928067861288112385",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"stop-loss\" OR abs:\"stop loss\" OR abs:\"trailing stop\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3uzl7uSnVWdrKyzrjdkY-nnqB_MPD1mS4B25G76QxSm3v-ha-XAnR3ICM40lyAgINxjpKB7GrAgEIAE2IxF37_GvotEgsZ6dqY-3zoVOi8C8Zr9MBQ9DCMKHTdkldGndeibVQCLdV0-a7zZhU6iPRTfVng4J3vw47XpXl9qtGFpAU5BrQXUO9uUTsc_DQeB_P0TiOshx8Z_"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15781
+   }
+  ],
+  "cached_content_token_count": 15781,
+  "candidates_token_count": 48,
+  "prompt_token_count": 18441,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 18441
+   }
+  ],
+  "total_token_count": 18489
+ }
+}

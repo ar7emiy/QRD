@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2603.01298\",\n  \"idea_id\": \"adaptive-vol-feedback-control\",\n  \"testable\": true,\n  \"score\": 0.88,\n  \"reason\": \"The paper provides an explicit, closed-form proportional-control rule for volatility targeting using only trailing daily equity and cash returns. All formulas, parameters (half-life, gain, smoothing factor, clipping bounds), and rebalancing steps are fully specified and directly testable on the US market dataset.\",\n  \"brief_markdown\": \"# Brief: Adaptive Feedback-Controlled Volatility Targeting on US Equities\\n\\n**Origin:** replication of a published result, adapted to an unlevered cash account.\\n\\n**Source:** Nikhil Devanathan, Dylan Rueter, Stephen Boyd, Emmanuel Candès, Trevor Hastie, Mykel J. Kochenderfer, Arpit Apoorv, David Soronow, and Igor Zamkovsky, \\\"Single-Asset Adaptive Leveraged Volatility Control\\\", arXiv:2603.01298, March 2026.\\n\\n**Claim to test:** In a single-asset volatility-targeting strategy, introducing a proportional feedback-control loop that penalizes realized index volatility tracking error relative to a target volatility substantially reduces volatility tracking error and improves risk-adjusted returns (Sharpe and Kalmar ratios) compared to conventional open-loop inverse-volatility scaling, even in the presence of rebalancing transaction costs.\\n\\n**Our constraints:**\\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\\n- No leverage, no shorting: weight between 0 and 1. The paper tests an upper leverage limit $L = 1.5$. In our setup, leverage is clamped at $L = 1.0$. This means that during low-volatility regimes, the portfolio cannot gear up beyond 100% equity; the test evaluates whether the closed-loop tracking error correction improves downside protection, Sharpe ratio, and Kalmar ratio without relying on leveraged amplification.\\n- Decisions at daily close, trades executed at next close; standard trading costs included.\\n- A small, predeclared set of gain/smoothing parameter pairs, with the primary fixed before testing.\\n- Historical window from 1990 to the end of 2025; prospective testing begins after today.\\n- The US market total return index serves as an out-of-sample asset relative to the paper's ETF cohort (IVV and 43 other ETFs).\\n\\n**Exact Rule & Specification:**\\n1. Target volatility: $\\\\sigma_{\\\\text{tar}} = 0.15 / \\\\sqrt{252}$ (15% annualized).\\n2. Estimator: For both the risky asset and the portfolio index, volatility $\\\\hat{\\\\sigma}_k$ and $\\\\hat{\\\\sigma}^{\\\\text{ind}}_k$ are computed as the square root of an EWMA of squared daily returns with half-life $h = 126$ trading days: $\\\\beta = \\\\exp(-\\\\ln(2)/h)$, $(\\\\hat{\\\\sigma}_k)^2 = (1-\\\\beta)/(1-\\\\beta^k) \\\\sum_{j=1}^k \\\\beta^{k-j} r_j^2$.\\n3. Instantaneous tracking error: $e_k = \\\\ln(\\\\hat{\\\\sigma}^{\\\\text{ind}}_k / \\\\sigma_{\\\\text{tar}})$.\\n4. Control state: $\\\\kappa_k = (1 - \\\\theta) \\\\text{clip}(-g e_k; [\\\\kappa_{\\\\min}, \\\\kappa_{\\\\max}]) + \\\\theta \\\\kappa_{k-1}$, initialized at $\\\\kappa_0 = 0$, with bounds $\\\\kappa_{\\\\min} = -1.0, \\\\kappa_{\\\\max} = 1.0$.\\n5. Target allocation: $w_k = \\\\min(\\\\exp(\\\\kappa_k) \\\\sigma_{\\\\text{tar}} / \\\\hat{\\\\sigma}_k, L)$, with $L = 1.0$ (cash weight $c_k = 1 - w_k$). For the first 10 trading days, run open-loop ($w_k = \\\\min(\\\\sigma_{\\\\text{tar}}/\\\\hat{\\\\sigma}_k, L)$) before engaging feedback control.\\n6. Order execution: Daily decision at close $t$, executed at close $t+1$.\\n\\n**Trials:**\\n- Trial 1 (Primary): $g = 55, \\\\theta = 0.6, h = 126$, target $\\\\sigma_{\\\\text{tar}} = 15\\\\%$, $L = 1.0$.\\n- Trial 2: $g = 90, \\\\theta = 0.8, h = 126$, target $\\\\sigma_{\\\\text{tar}} = 15\\\\%$, $L = 1.0$ (higher gain with higher smoothing).\\n- Trial 3: $g = 0$ (Open-loop Moreira-Muir benchmark with $h = 126$, target $\\\\sigma_{\\\\text{tar}} = 15\\\\%$, $L = 1.0$).\\n\\n**What would count against it:** no factor-adjusted alpha against the Fama-French 3-factor plus Momentum model, failure to achieve lower volatility tracking error or a higher Sharpe/Kalmar ratio than the open-loop benchmark (Trial 3) or a constant-exposure buy-and-hold portfolio after transaction costs, or deterioration in performance over the 1990-2025 sample.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3udn84OEXYtSPFdH6Cg_2b2Xy946ym4dreoISh05roLkdF23WgjBwdAr62e1act9pEU7t8ASQ25QrfD3fnH0rEaPKiUSVc-wiWA8ZfsJpqsEB7C60-AP1mNxYdJDOE3EdqRx7_JnMnE3Ti-ckQj6csGghKpv6BWtkNNAAV8582_-sp-Q12Kmy6ZKXKKFXNq95iVWWCV0plo"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 1256,
+  "prompt_token_count": 10909,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 10909
+   }
+  ],
+  "total_token_count": 12165
+ }
+}

@@ -75,3 +75,15 @@ def test_trial_claims_and_number_words(run):
     assert fs.check_claims(["We ran three trials and charged three trials."], {**f, "trials": 3, "trials_charged": 3}) == []
     assert fs.check_claims(["Penalized across nine cumulative research trials."], {**f, "trials": 3, "trials_charged": 3})
     assert fs.check_script_numbers(["It beat the market by forty percent."], f["allowed_numbers"]) == ["forty"]
+
+
+def test_checker_false_positives_from_the_first_official_run(run):
+    """Drafts rejected wrongly in the first official run: these must pass now."""
+    s, ledger, f, res = run
+    f2 = {**f, "trials": 4, "trials_charged": 4}
+    assert fs.check_claims(["The primary Sharpe was 0.786 across 4 trials."], f2) == []
+    assert fs.check_claims(["Four trials run, 4 charged trials."], f2) == []
+    assert fs.check_claims(["Every trial is accounted for, from 1990 through 2025."], f2) == []
+    assert fs.check_claims(["We ran nine trials."], f2)                       # a real misstatement still fails
+    assert fs._as_number("two-hundred") == 200 and fs._as_number("twenty-one") == 21
+    assert 0.0181 in fs.allowed_numbers({"alpha_annual": 0.0181}, {})

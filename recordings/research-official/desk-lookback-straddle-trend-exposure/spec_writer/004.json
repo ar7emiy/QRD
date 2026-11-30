@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_173784152376701664",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"lookback-straddle-trend-exposure\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n  \"economic_mechanism\": \"Option-pricing lookback straddles replicate scale-free drift filters capturing path-dependent trends. In an unlevered equity account, multi-horizon trend signals scale equity exposure during upward momentum and de-risk into T-bills during sustained downturns, seeking to preserve capital and improve risk-adjusted returns net of trading friction.\",\n  \"falsification\": [\n    \"The trend timing strategy fails to produce a higher Sharpe ratio or lower maximum drawdown than passive buy-and-hold across the historical period.\",\n    \"The strategy fails to produce statistically significant positive factor alpha against an exposure-matched benchmark.\",\n    \"The Deflated Sharpe Ratio falls below 0.95 or probability of backtest overfitting exceeds 0.20.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2507.15876\"\n  ],\n  \"publication_date\": \"2025-07-17\",\n  \"universe\": [\n    \"US broad equity market (CRSP value-weighted)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"daily total returns (decimal)\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"Compute trailing compound returns over lookback horizons representing short-term trend (N = 60 days) and long-term trend (N = 500 days). When trailing return is positive, generate an active equity signal; otherwise signal zero equity exposure.\",\n  \"entry_rule\": \"Enter or hold full equity exposure when the trailing trend return over the lookback horizon is strictly positive.\",\n  \"exit_rule\": \"Exit equity exposure and move 100% to T-bills when the trailing trend return over the lookback horizon is zero or negative.\",\n  \"sizing_rule\": \"Binary allocation: target equity weight is 1.0 when trailing trend is positive, and 0.0 (100% in T-bills) when negative.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"exposure_matched_t_bills\"\n  ],\n  \"primary_metric\": \"Sharpe ratio net of transaction costs\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio < 0.95\",\n    \"Probability of backtest overfitting (PBO) > 0.20\",\n    \"Holdout return fails to beat exposure-matched benchmark\",\n    \"Factor alpha t-statistic < 2.0\"\n  ],\n  \"max_trials\": 3,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"time_series_momentum\",\n    \"trials\": {\n      \"stt_ensemble\": {\n        \"lookback_days\": 60\n      },\n      \"ltt_single\": {\n        \"lookback_days\": 500\n      },\n      \"combined_trend\": {\n        \"lookback_days\": 120\n      }\n    },\n    \"primary\": \"stt_ensemble\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vUMZYZ1tJomW6cr36evee6bqfi8xBs6dDbO0zvVqzGw0i7vUIyhQh0CKzcHNbbi0Re7-h8B2HDSfk6FSHhYV3uaW1i8k46O2ItOSoWESIe9rvDQcAOngmNZixcWKGiB8NSG0f7AKYOxA5Psujtl2n_8KkE8HjP6wUiFuyflyZdD3ol5xdbT-WwpmTNu56DSDHys9cf5qFj"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4786
+   }
+  ],
+  "cached_content_token_count": 4786,
+  "candidates_token_count": 1003,
+  "prompt_token_count": 8027,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 8027
+   }
+  ],
+  "total_token_count": 9030
+ }
+}

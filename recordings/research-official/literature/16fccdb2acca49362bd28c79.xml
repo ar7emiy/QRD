@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/KFPimu5UrKqxHMWv5CMEyatWAtQ</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"timing" AND abs:"equity" AND (abs:"moving average" OR abs:"volatility") )&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:14Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22timing%22+AND+(abs:%22equity%22+AND+(abs:%22moving+average%22+OR+abs:%22volatility%22)))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>122</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.25047v1</id>
+    <title>A joint framework for SPX, VIX and VXX</title>
+    <updated>2026-11-18T19:00:45Z</updated>
+    <link href="https://arxiv.org/abs/2611.25047v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.25047v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Options on VXX bring the dynamics of the VIX futures curve into the joint SPX-VIX calibration problem. We construct a common model by specifying the VIX and then recovering instantaneous SPX variance from the requirement that its risk-neutral conditional expected average over the next thirty days equals the squared VIX. With truncated signatures of time-extended polynomial diffusions, this recovery reduces to finite-dimensional linear algebra and gives explicit access to the futures underlying VXX. The same specification therefore governs equity variance and rolling volatility exposure. To accommodate flexible specifications while respecting variance nonnegativity, we develop a regularized model and quantify the pricing errors of its tractable VIX and VXX proxies. Applications to short-dated option smiles illustrate joint calibration across the three markets, with Monte Carlo estimates of the proxy error bounds well below quoted bid-ask spreads.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-18T19:00:45Z</published>
+    <arxiv:comment>37 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Martino Grasselli</name>
+    </author>
+    <author>
+      <name>Andrea Stanghellini</name>
+    </author>
+    <author>
+      <name>Sara Svaluto-Ferro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04533v1</id>
+    <title>How market volatility responds to a preceding price trend: a lag-resolved measurement in cryptocurrencies and equities</title>
+    <updated>2026-11-03T09:03:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.04533v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04533v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We quantify the response of market volatility to a preceding price trend as a function of lag at minute resolution. The asymmetry of the response is investigated. The sample consists of trades in three of the largest cryptocurrencies on a single exchange and in three large US stocks and the S&amp;P 500 exchange-traded fund between 2020 and 2026. For the cryptocurrencies the asymmetry is positive, matching the sign of the leverage effect. It follows the trend: it is greatest at the first measurable lag, 20 minutes, and weak at negative lags, where the trend follows the volatility. At those lags a scan over window lengths resolves a small component of opposite sign that has not yet been disentangled from what the statistic itself generates. For Bitcoin and Ether the asymmetry decays to one half by a lag of roughly an hour and a half. Decomposition under time reversal divides the asymmetry into a T-even part and a T-odd part. Only the latter carries an arrow of time. For Bitcoin and Ether the T-odd part is detected. At the first lag it is between 0.4 and 0.9 of the T-even part at windows of 10 and 20 minutes. At 20 minutes this is the ratio produced by a purely one-sided response in this statistic: at that window the response is consistent with being wholly one-sided in time. None of the equities exhibits a detectable T-odd part at 20 minutes in the straight-line fit over 2.5 trend scales. This fit is the shared instrument of comparison. The fund's return-variance correlation displays an arrow of time; the cryptocurrencies' asymmetry is independent of the shapes of the fits, and Bitcoin's and Ether's of their ranges. On simulated and shuffled data without coupling, the analysis yields zero with errors of the correct size. It also recovers the time scale of a one-sided response embedded in a simulated market.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T09:03:08Z</published>
+    <arxiv:comment>37 pages, 8 figures, to be submitted to "Physica A: Statistical Mechanics and its Applications"</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Gulsah Bicki</name>
+    </author>
+    <author>
+      <name>Taylan Akdogan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.03022v1</id>
+    <title>Interpretable Allocation and Model-Predictive Rebalancing of Equity Portfolios, Tested on Real and Synthetic Markets</title>
+    <updated>2026-11-02T12:20:25Z</updated>
+    <link href="https://arxiv.org/abs/2611.03022v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.03022v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A live equity portfolio poses three problems: which stocks to hold, when to trade, and whether the strategy holds up beyond the observed market. We built one system for all three and tested it on 373 US equities, calibrated on 2014-2024 and traded from January 2025 to September 2026. A selection rule chose stocks by score, by a bandit, or at random, and one of seven weighting rules, four consumer-theory utilities, and three standard portfolios, set share counts under limits on budget, single-stock weight, portfolio volatility, and turnover, with each stock's preference weight a bounded score of its trend, market beta, and the market's recent direction. A model-predictive controller forecasts portfolio value with a multi-asset geometric Brownian motion and re-planned at its horizon, when the value left its forecast band, or at a drawdown stop. To probe deeper declines than the real window held, we also ran the system on simulated markets from per-asset hidden Markov generators with jumps, linked by market and sector factors. On real prices, the stocks chosen mattered more to terminal wealth than the weighting rule, and the early re-plans shrank the worst drawdown in most rule combinations against a fixed calendar without consistently raising wealth. In the deepest simulated declines, every combination, random picks included, ended above simulated SPY and the equal-weight universe in the median, even without early re-plans, so the margin came from shared parts of the system, not from stock selection or re-plan timing. A market hedge that tightened a beta cap as the market weakened cost wealth on real prices but paid off in the most sustained simulated declines, and the generator's persistent trends favored score-based selection more than the real market did, which suggests a synthetic test judges stock selection fairly only if its generator does not build in that persistence.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T12:20:25Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Jeffrey D. Varner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.39205v1</id>
+    <title>Sparse Autoencoders as Implicit Diversification Regularisers for Cross-Sectional Cryptocurrency Returns</title>
+    <updated>2026-10-29T02:28:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.39205v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.39205v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Factor models are central to asset pricing and portfolio construction, but neural factors are often difficult to interpret, and their effect on portfolio risk is unclear. A sparse autoencoder (SAE) may address both concerns by describing daily returns across many assets with only a few active features. We ask whether this sparse representation produces stable financial factors and better-diversified portfolios. We study cryptocurrency returns, use equities as a secondary test, and compare the SAE with common benchmarks in a time-ordered evaluation. We find consistently lower volatility in SAE portfolios and link this result to lower correlations among the selected assets. However, the SAE does not outperform a simple contrarian strategy on risk-adjusted return, and its factor identities are not stable across training runs. Our contribution is to show that sparse coding can support portfolio diversification, while clearly separating this risk effect from claims about alpha or stable factor identities.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-29T02:28:10Z</published>
+    <arxiv:comment>8 pages, 4 figures. Accepted at the 7th ACM International Conference on AI in Finance (ICAIF '26)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Weijia Han</name>
+    </author>
+    <author>
+      <name>Lisha Qu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.38056v1</id>
+    <title>What Language Models Add to Healthcare-Equity Rankings, and What They Could Have Known</title>
+    <updated>2026-10-27T23:11:53Z</updated>
+    <link href="https://arxiv.org/abs/2610.38056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.38056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In healthcare equities, much of what moves a single name arrives as text: filings, trial and regulatory records, news and analyst commentary. We evaluate how screened non-market features and language-model representations improve market-based equity rankings for US healthcare firms over 2020-2025. Adding balance-sheet and attention features improves the resulting hybrid's price- and liquidity-neutral rank information coefficient (IC) at one, three and twelve months. At twelve months, neutral IC rises from 0.063 to 0.093, a 48% increase, while raw IC rises from 0.289 to 0.298. Language models contribute most clearly at three months: among company-months with scientific-text coverage, a current embedding model raises the hybrid's neutral IC from 0.046 to 0.056. This increment is nominally significant (t = 2.8; paired 95% bootstrap interval [+0.006, +0.015]) and remains exploratory. A larger post hoc gain occurs in months containing trial or regulatory records, consistent with text complementing prices and financial statements at that horizon. Across all text, pre-2020 and current representations yield small positive three-month increments in both neutral and raw IC but no established twelve-month gain. Much of their ranking performance survives within-company time shuffling, consistent with a persistent company component. Rater-cutoff comparisons find negligible pre-cutoff advantages for current models over the pre-2020 rater at one and three months that do not shrink after the cutoffs; twelve-month hindsight attribution remains inconclusive. At twelve months, balance-sheet signals lead after rallies and in volatile markets, while attention leads after declines. Retrospective state-dependent blending improves on a static blend without an established advantage over the full hybrid. Results apply to a survivor-only sector sample and remain unadjusted for the full exploratory search.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T23:11:53Z</published>
+    <arxiv:comment>27 pages, 3 figures. Accepted at the AI4F Workshop, ACM ICAIF 2026, Milan</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Haotong Fu</name>
+    </author>
+    <author>
+      <name>Xiyue Zhang</name>
+    </author>
+    <author>
+      <name>Jack Rose</name>
+    </author>
+    <author>
+      <name>Ding Sun</name>
+    </author>
+    <author>
+      <name>Erich Scheller</name>
+    </author>
+    <author>
+      <name>Eric Rose</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.33438v1</id>
+    <title>Compiling and forecasting implied volatility surfaces via survey sampling, tempered inverse-probability sequence learning, and causal activity clocks</title>
+    <updated>2026-10-24T04:27:14Z</updated>
+    <link href="https://arxiv.org/abs/2610.33438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.33438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Compiling implied volatility (IV) surfaces and forecasting derivative risk from high-frequency equity and options feeds requires addressing contract heterogeneity, schema shifts, volatility clustering, and non-stationary trading activity. Using a split-adjusted NVIDIA (NVDA) equity and options panel (2018-2025), this study integrates finite-population survey sampling, tempered inverse-probability sequence learning, and causal activity clocks. Four findings emerge. First, cross-sectional surface accuracy depends on matching the sampling design to the target functional: plug-in stratified allocations using lagged cell dispersion improve equal-weighted surface reconstruction with full grid coverage, whereas liquidity-weighted probability proportional to size (PPS) sampling excels on liquidity-weighted targets by construction yet inflates error when misapplied. Second, in longitudinal LSTM sequence training, PPS and Neyman designs retain more tail-volatility windows than simple random sampling (SRS); all three designs are equivalent to full-census training within chosen margins while cutting training time, though incremental forecasting gains of informative selection over SRS are not established. Third, out-of-sample evaluation shows a predictability contrast: short-horizon prices are not forecastable beyond a random walk with drift among tested models, whereas forward IV shows descriptive mean-reversion skill concentrated in a few post-shock reversal sessions (insignificant under session-clustered tests), with sequence models not beating a linear HAR-IV benchmark and feature pruning driving stability. Fourth, across a 6.3x start-to-end (nearly twentyfold trough-to-peak) price expansion, rolling volume and dollar clocks stabilize bar rates and compress intraday return kurtosis beyond diurnal scaling.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-24T04:27:14Z</published>
+    <arxiv:comment>26 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Deepak Bastola</name>
+    </author>
+    <author>
+      <name>Eli Prushansky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.17732v1</id>
+    <title>Structured SDEs for Realized GARCH: Continuous-Time Volatility Modelling and Component-Level Analysis</title>
+    <updated>2026-10-13T05:11:12Z</updated>
+    <link href="https://arxiv.org/abs/2610.17732v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.17732v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a structured continuous-time stochastic volatility model for one-day-ahead integrated-variance forecasting. The model introduces a jointly evolving realized-measure state that feeds directly into latent variance dynamics, while correlated Brownian innovations capture return-linked dependence. Parameters are estimated through simulation-based predictive learning, and Monte Carlo simulation forecasts integrated variance. Across 17 equity indices, the proposed model shows strong out-of-sample performance relative to GARCH, GARCH-Itô, Realized GARCH, HAR, and HEAVY benchmarks under QLIKE, MSE, and MAE. Ablation results show that realized-measure feedback provides substantial incremental forecasting value within the proposed framework, while return-linked Brownian dependence contributes more modest complementary gains. The results support incorporating measurement-driven information directly into continuous-time latent volatility dynamics to improve integrated-variance forecasting.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T05:11:12Z</published>
+    <arxiv:comment>Accepted at the NeurIPS 2026 Workshop on STODY</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Hongyu Yao</name>
+    </author>
+    <author>
+      <name>Zhengyang Chi</name>
+    </author>
+    <author>
+      <name>Junbin Gao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.30446v1</id>
+    <title>End-to-End Neural Shrinkage of Indefinite Pairwise Correlation Matrices for Small-Cap-Inclusive Portfolios</title>
+    <updated>2026-08-31T08:36:09Z</updated>
+    <link href="https://arxiv.org/abs/2608.30446v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.30446v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Small-cap-inclusive equity universes contain recently listed and intermittently traded securities, so enforcing a common look-back discards a substantial fraction of the available information. Pairwise-complete estimation preserves the longest overlap for each asset pair, but the resulting correlation matrix can be indefinite because its entries are computed on different samples. This prevents direct use in Markowitz optimization and falls outside the assumptions of standard random-matrix shrinkage. We adapt a rotation-invariant neural covariance estimator to this setting. The model computes mask-aware marginal moments and a pairwise correlation matrix proxy, processes its signed spectrum, and uses a bidirectional gated recurrent unit conditioned on factor-aligned effective sample lengths derived from the overlap matrix and eigenvector loadings. It maps all eigenvalues, including negative ones, to a positive inverse spectrum. The reconstructed covariance is positive definite and is trained end-to-end to minimize five-day realized global-minimum-variance risk. We evaluate 26 expanding-window models from 2000 to 2025 on up to 1,500 U.S. equities in a closing-auction simulator with point-in-time selection, commissions, financing, corporate actions, and market impact. Across the 26-year out-of-sample period, the neural estimator reduces annualized five-day volatility by approximately 20\% and increases the Sharpe ratio by approximately 40\% relative to the next-best covariance estimator. These improvements are consistent across realized risk, risk-adjusted performance, and drawdown control, remain after the modeled execution frictions, and are supported by a 99.9\% Model Confidence Set that retains only the neural estimator.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T08:36:09Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Christian Bongiorno</name>
+    </author>
+    <author>
+      <name>Lorenzo Villassero</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.05373v1</id>
+    <title>Velocity- and Regime-Aware Detection of Intraday Options Market Manipulation, with Explainable Attribution</title>
+    <updated>2026-08-05T19:51:54Z</updated>
+    <link href="https://arxiv.org/abs/2608.05373v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.05373v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Intraday market manipulation is hard to detect because its footprint is brief, buried in millions of quotes, and statistically similar to ordinary volatility. Detectors reach high recall only by flagging so many other days that measured precision collapses, producing alerts no regulator can act on. We show that this manipulation leaves a distinctive dynamic signature: a pump-and-crash pattern visible in the velocity of market state, rather than its level.
+  We build a minute-level detection pipeline, strictly partitioned in time, based on smoothed state velocity: option-Delta velocity for index options and price velocity for equities. We explain every alert with SHAP attribution. We hold the test period strictly out-of-sample and fix all thresholds before evaluation. On the locked Indian BANKNIFTY index-options test, the plain autoencoder recovers 10 of 10 regulator-identified manipulation days.
+  Conditioning detection on market regimes inferred by a hidden Markov model yields an instructive negative result. The regimes are descriptively distinct, but using them trades recall for precision. Under the closed-world assumption that unlabeled days are normal, precision remains near 25%.
+  The same dynamic appears in thinly traded U.S. equities (SEC v. Patel). The shape of the signature survives the transfer; its velocity magnitude does not. A pump-reversal shape score ranks the complaint's alleged manipulation days with AUC 0.91 (ARQQ) and 0.81 (ACY). On the ARQQ worked example, the score peaks inside the complaint's documented minute window.
+  Finally, exact SHAP attribution over every alert shows that unconfirmed alerts share the regulator-identified days' attribution profile (cosine similarity 0.99). The precision ceiling is consistent with incomplete enforcement labels rather than detector failure. What transfers across markets and instrument types is the dynamic signature itself.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-05T19:51:54Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Alex Chen</name>
+    </author>
+    <author>
+      <name>Maria Hybinette</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.02828v4</id>
+    <title>Proper-Score Observation-Driven Filters: Tracking Efficiency, Estimation, and Continuous-Time Limits</title>
+    <updated>2026-11-23T08:59:14Z</updated>
+    <link href="https://arxiv.org/abs/2608.02828v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.02828v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Observation-driven filters usually update a time-varying parameter with the score of the predictive log density. Replacing the logarithmic score by another proper scoring rule changes both the target the filter tracks and the precision with which it tracks it. These filters form a subclass of the PRADA models of de Punder (2026), and we study their properties at the level of the filtered path.
+  In an in-fill framework, the local tracking error is an Ornstein--Uhlenbeck process. Optimised over the gain, its invariant variance is the geometric mean of the target's volatility and an effective observation noise determined by the scoring rule. Tracking efficiency is the squared correlation between the scoring-rule driver and the true score at the rule's own target. In scale models it equals the asymptotic relative efficiency of the corresponding static minimum-score estimator.
+  The resulting frontier quantifies the robustness--efficiency trade-off. Under Gaussian innovations, density-power and CRPS volatility filters raise minimal tracking risk by 3% and 11%. Under Student-$t_5$ innovations, the Gaussian log-score filter raises it by 58% in the limit, and by more at daily frequency.
+  We also give primitive conditions for bounded scale-invariant drivers, a matrix version, a population self-tuning result for the gain, minimum-score estimation theory whose invertibility conditions hold at the fitted values, and diffusion limits. An international equity application separates the roles of the predictive density and the scoring rule.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T19:40:59Z</published>
+    <arxiv:comment>131 pages, 11 figures, 20 tables</arxiv:comment>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Giulia Livieri</name>
+    </author>
+    <author>
+      <name>Gianluca Palmari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.08500v3</id>
+    <title>Estimating the Stochastic Discount Factor from Option Prices and Predicting the Equity Premium</title>
+    <updated>2026-09-26T13:37:07Z</updated>
+    <link href="https://arxiv.org/abs/2607.08500v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.08500v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a stochastic discount factor (SDF) scaled by time-varying volatility. By utilizing prices and market data implied solely from S\&amp;P 500 options, the proposed framework recovers a stable, non-monotonic SDF that captures the pure forward-looking expectations of market participants while mitigating observation noise. Our empirical analysis reveals that the SDF exhibits a distinctive hump on the shallow put side, which transitions into a more clearly defined W-shape as the time to maturity increases, identifying maturity as a key factor influencing the intensity of the central hump. We show that this structural feature can be theoretically rationalized by stochastic volatility dynamics under a constant market price of risk. The equity premium derived from the time-varying volatility scaled SDF demonstrates superior out-of-sample predictive performance relative to existing benchmarks, such as the Martin bounds.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-09T13:59:19Z</published>
+    <arxiv:comment>34 page, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Kenichiro Shiraya</name>
+    </author>
+    <author>
+      <name>Tomohisa Yamakami</name>
+    </author>
+    <author>
+      <name>Akira Yamazaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.05291v2</id>
+    <title>Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks</title>
+    <updated>2026-11-20T16:11:24Z</updated>
+    <link href="https://arxiv.org/abs/2607.05291v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.05291v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series foundation models (TSFMs) are pretrained on large collections of series and forecast a new series without being trained on it. We compare nine TSFMs, used in this zero-shot setting, with eight econometric models, including the Heterogeneous Autoregressive (HAR) family. We forecast the realized volatility of 50 assets in equities, currencies and futures from the VOLARE dataset one, five and 22 days ahead, and compare the forecasts with pairwise and multi-model tests. The foundation models do not outperform the econometric benchmarks as a class. Only Tiny Time Mixers (TTM), the smallest of them, has a lower average QLIKE loss than the logarithmic HAR (Log-HAR) at every tested horizon, by a narrow margin. For most assets, the Model Confidence Set (MCS) contains TTM together with Log-HAR and several other models. Accuracy differs far more across the foundation models than between the best of them and Log-HAR, so which foundation model one chooses matters more than whether one uses a foundation model or an econometric one. For an investor who targets a constant volatility, TTM's edge is worth a few basis points a year before trading costs. Since TTM and Log-HAR make different errors, their equal-weight average matches the best single model and enters the MCS for nearly every asset.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-06T16:30:41Z</published>
+    <arxiv:comment>67 pages, 5 figures, 28 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Alessio Brini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05433v1</id>
+    <title>Perpetual Futures for Stocks: The SpaceX Pre-IPO Market</title>
+    <updated>2026-06-22T19:31:32Z</updated>
+    <link href="https://arxiv.org/abs/2609.05433v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05433v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robert Shiller proposed perpetual futures in 1993 to create derivative markets for assets that are illiquid or whose price cannot be observed directly, such as single family homes, human capital, and the consumer price index. The crypto markets later built the instrument for a different reason and with a different funding rule. We give a single no arbitrage result that nests both designs: the perpetual price is the present value of a benchmark flow discounted at the funding rate, so the funding rule chooses both the benchmark and the discount. We give a random time change representation in which the price is the expected spot at the first event of a clock whose intensity is the funding rate, use it to show that stochastic volatility moves the basis only through the carry, so a volatility risk premium and not volatility itself can break the peg, read price discovery as the convergence of a Doob martingale driven by a stochastic approximation, and give a segmented market equilibrium that makes the pre listing premium structural rather than behavioural. The June 2026 SpaceX pre-IPO market is the first large scale realization of the idea for an equity claim, and we find that the perpetual consensus forecast the secondary clearing price more accurately than the bookbuilt offer. We close with other equity applications.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-22T19:31:32Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Aditya Gupta</name>
+    </author>
+    <author>
+      <name>Nick Polson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.20145v2</id>
+    <title>Volatility Forecasts with Market Trends</title>
+    <updated>2026-11-25T12:30:26Z</updated>
+    <link href="https://arxiv.org/abs/2606.20145v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.20145v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show how volatility forecasts for financial markets can be refined by accounting for the current trends in these markets. Empirically, volatilities tend to increase day after day in times of strong up- or down-trends. This effect is particularly pronounced during down-trends. We find that it can accurately be modeled by including quadratic polynomials of the current trend strength as explanatory factors. Such factors can improve the predictive power of a wide range of volatility models, ranging from linear EWMA-based models over GARCH models and range-based models to stochastic volatility models. Our results are based on a robust statistical analysis of three decades of daily futures prices across equity-, bond-, FX- and commodity markets.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-18T12:07:48Z</published>
+    <arxiv:comment>Significantly revised version with focus exclusively on volatility forecasting. The empirical analysis has been extended to GARCH- and other models. The key finding about the predictive power of trends remains unchanged. Previous sections on correlations, skewness, and kurtosis have been removed. 32 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Sara A. Safari</name>
+    </author>
+    <author>
+      <name>Christoph Schmidhuber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.12099v1</id>
+    <title>Bayesian Dynamic Modeling of Realized Volatility in Financial Asset Price Forecasting</title>
+    <updated>2026-05-12T13:15:09Z</updated>
+    <link href="https://arxiv.org/abs/2605.12099v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.12099v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new class of Bayesian dynamic models for bivariate price-realized volatility time series in financial forecasting. A novel dynamic gamma process model adopted for realized volatility is integrated with traditional Bayesian dynamic linear models (DLMs) for asset price series. This represents reduced-form volatility leverage and feedback effects through use of realized volatility proxies in conditional DLMs for prices or returns, coupled with the synthesis of higher frequency data to track and anticipate volatility fluctuations. Analysis is computationally straightforward, extending conjugate-form Bayesian analyses for sequential filtering and model monitoring with simple and direct simulation for forecasting. A main applied setting is equity return forecasting with daily prices and realized volatility from high-frequency, intraday data. Detailed empirical studies of multiple S&amp;P sector ETFs highlight the improvements achievable in asset price forecasting relative to standard models and deliver contextual insights on the nature and practical relevance of volatility leverage and feedback effects. The analytic structure and negligible extra computational cost will enable scaling to higher dimensions for multivariate price series forecasting for decouple/recouple portfolio construction and risk management applications.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-12T13:15:09Z</published>
+    <arxiv:comment>20 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Patrick Woitschig</name>
+    </author>
+    <author>
+      <name>Mike West</name>
+    </author>
+  </entry>
+</feed>

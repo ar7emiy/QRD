@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_15403239680580453679",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"market timing\" OR abs:\"equity premium\" OR abs:\"predictability\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3s08x8ZtK3mUmv6uBa687A4MU4-pqSvzEPuHox0m1r6M4VwtDfVU3SmIZYe2mAa7Je9kWGHZ6OROJXRKParq5tmZvAGqxzbdwdLphCm7dMP5ksInUecjBHSixeHjJnbu_LFsrsN-BUf1JqD23JzmXM35pSfkwySSJzX7XwsY8A2Dxfoide9WOLHQ-TmXm6IyPHLRCkBVElx"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 14048
+   }
+  ],
+  "cached_content_token_count": 14048,
+  "candidates_token_count": 47,
+  "prompt_token_count": 16883,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 16883
+   }
+  ],
+  "total_token_count": 16930
+ }
+}

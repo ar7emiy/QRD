@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/dpsEGUeGKI8k8WcCJf2yIL1AqIs</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"turn of the month" OR abs:calendar OR abs:seasonal OR abs:halloween)&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22turn+of+the+month%22+OR+(abs:calendar+OR+(abs:seasonal+OR+abs:halloween)))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>181</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26670v1</id>
+    <title>A Solvency II-Based Framework for Pricing Structural Longevity Risk under an Affine Mortality Model</title>
+    <updated>2026-11-19T12:06:50Z</updated>
+    <link href="https://arxiv.org/abs/2611.26670v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26670v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper develops a Solvency II-based pricing framework for structural longevity risk in incomplete longevity markets. The valuation scheme relies on the Cost-of-Capital principle underlying the Risk Margin and combines it with a continuous-time affine mortality model. Mortality dynamics are specified in calendar time, with age-dependent mortality patterns linked to a latent longevity factor driving long-term mortality improvements. The affine structure preserves closed-form survival probabilities and provides a tractable basis for repeated Best Estimate, Solvency Capital Requirement and Risk Margin calculations. We derive the conditional distribution of one-year discounted Best Estimate variations, obtaining analytical expressions for their asymmetry and Value-at-Risk under the Gaussian affine specification. Within this setting, we introduce a stress-based assessment by applying adverse shocks to the deterministic parameters governing the longevity trend. The trend-based stress is compared with a mortality-level stress and with a Value-at-Risk-based capital assessment. The methodology links stochastic mortality modelling, prudential capital valuation and longevity-linked payoff assessment within a unified actuarial framework. A numerical application based on Belgian mortality data illustrates the implementation and shows that the mortality-level stress produces substantially larger scenario-based capital-cost measures than the trend-based stress. These findings highlight the sensitivity of longevity risk valuation to the specification of adverse mortality scenarios. The approach offers a transparent and operational basis for assessing and pricing structural longevity risk under a Solvency II Cost-of-Capital perspective.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T12:06:50Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Madiha Bouhouche</name>
+      <arxiv:affiliation>INSEA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Said Khalil</name>
+      <arxiv:affiliation>TREE, INSEA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Fadoua Badaoui</name>
+      <arxiv:affiliation>INSEA</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19028v1</id>
+    <title>Optimal Capital Injections in a Microlending Group under External Shocks</title>
+    <updated>2026-11-13T23:59:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.19028v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19028v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by static models of group default in microlending, we study a dynamic problem in which the members of a lending group are exposed to external shocks, such as droughts or floods, and the manager of a common emergency fund decides at each shock how much capital to inject into the members who were hit. Shocks arrive at random times, the set of members that a shock hits may depend on which members the previous shock hit, and the losses may spill over to members who were not hit directly. Between shocks, the members' wealth follows a linear stochastic differential equation in which members support each other, and the fund grows with interest and member contributions up to a cap. The cost balances the members' shortfall below a poverty line, a welfare measure that contains a standard poverty measure as a special case, against the administrative cost of the injections and the benefit of keeping money in the fund. We formulate the problem as a Markov decision process embedded at the shock times and prove that the embedded process is Markov with a weakly continuous transition kernel. When the discount rate exceeds a growth rate determined by the wealth dynamics, we show that the expected total cost is finite under every policy, that the finite-horizon optimal values converge to the infinite-horizon one at an explicit rate, and that there exists a stationary optimal injection policy, which can be chosen independent of calendar time.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T23:59:29Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Héctor Jasso-Fuentes</name>
+    </author>
+    <author>
+      <name>Alejandra Quintos</name>
+    </author>
+    <author>
+      <name>Xinta Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18937v1</id>
+    <title>Implied volatility models without static arbitrage</title>
+    <updated>2026-11-13T20:46:34Z</updated>
+    <link href="https://arxiv.org/abs/2611.18937v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18937v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the absence of static arbitrage in models describing the stochastic evolution of implied volatility surfaces. For Gaussian factor models, we derive explicit formulas for the probabilities of calendar spread, call spread and butterfly arbitrage, showing that these probabilities are strictly positive under suitable non-degeneracy conditions. We then develop a framework based on bounded stochastic factors and establish deterministic necessary and sufficient conditions for the absence of static arbitrage, together with simpler sufficient conditions. As an application, we construct an arbitrage free modification of the Cont and Vuletić model using Jacobi diffusions, preserving its main empirical features while eliminating static arbitrage.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T20:46:34Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Michał Barski</name>
+    </author>
+    <author>
+      <name>Maciej Wiśniewolski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15657v1</id>
+    <title>Global Seasonality Factor Investing</title>
+    <updated>2026-11-11T16:06:34Z</updated>
+    <link href="https://arxiv.org/abs/2611.15657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study seasonality as a factor for predicting risk-adjusted returns across global futures markets. We document five seasonality anomalies that, in aggregate, are pervasive across bond, commodity and equity markets. We demonstrate that each seasonality factor produces excess returns that are not reasonably explained by established global time series carry, momentum and skewness factors. We apply recent innovations in statistical learning and fit nonlinear seasonality models at the individual market level, thereby allowing each feature-market pair to express its unique seasonal prediction pattern. We discuss candidate economic rationales for the existence and persistence of each seasonality anomaly. Walk-forward out-of-sample testing demonstrates that fast-moving seasonal patterns, such as day-of-week and day-of-month, produce strong gross performance but with extremely high turnover, resulting in negative performance net of transaction costs. In contrast, slower-moving seasonal patterns, such as day-of-quarter, day-of-half-year and day-of-year, produce positive gross performance and, with the exception of day-of-quarter, positive net performance. An equal-weight ensemble of seasonality models produces an out-of-sample Sharpe ratio that is competitive with, and uncorrelated to, established global time series factor portfolios. Empirical results demonstrate that adding seasonality to a global factor portfolio increases the out-of-sample Sharpe ratio by approximately $30\%$ over the full evaluation period.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T16:06:34Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.03022v1</id>
+    <title>Interpretable Allocation and Model-Predictive Rebalancing of Equity Portfolios, Tested on Real and Synthetic Markets</title>
+    <updated>2026-11-02T12:20:25Z</updated>
+    <link href="https://arxiv.org/abs/2611.03022v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.03022v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A live equity portfolio poses three problems: which stocks to hold, when to trade, and whether the strategy holds up beyond the observed market. We built one system for all three and tested it on 373 US equities, calibrated on 2014-2024 and traded from January 2025 to September 2026. A selection rule chose stocks by score, by a bandit, or at random, and one of seven weighting rules, four consumer-theory utilities, and three standard portfolios, set share counts under limits on budget, single-stock weight, portfolio volatility, and turnover, with each stock's preference weight a bounded score of its trend, market beta, and the market's recent direction. A model-predictive controller forecasts portfolio value with a multi-asset geometric Brownian motion and re-planned at its horizon, when the value left its forecast band, or at a drawdown stop. To probe deeper declines than the real window held, we also ran the system on simulated markets from per-asset hidden Markov generators with jumps, linked by market and sector factors. On real prices, the stocks chosen mattered more to terminal wealth than the weighting rule, and the early re-plans shrank the worst drawdown in most rule combinations against a fixed calendar without consistently raising wealth. In the deepest simulated declines, every combination, random picks included, ended above simulated SPY and the equal-weight universe in the median, even without early re-plans, so the margin came from shared parts of the system, not from stock selection or re-plan timing. A market hedge that tightened a beta cap as the market weakened cost wealth on real prices but paid off in the most sustained simulated declines, and the generator's persistent trends favored score-based selection more than the real market did, which suggests a synthetic test judges stock selection fairly only if its generator does not build in that persistence.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T12:20:25Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Jeffrey D. Varner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.00958v3</id>
+    <title>Quantifying Repair Risk in Crypto Option Surfaces</title>
+    <updated>2026-11-17T10:01:17Z</updated>
+    <link href="https://arxiv.org/abs/2611.00958v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.00958v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Option desks adjust crypto option quotes into price surfaces that remain within bid-ask intervals and satisfy standard no-arbitrage restrictions across strikes before computing Greeks, hedge quantities, or risk measures. For the same quote panel, however, these constraints may admit multiple such surfaces, which we call admissible repairs, with different downstream outputs. We define the resulting variation as repair risk and propose repair-risk validation, a matched framework for quantifying dispersion in Greeks, hedge quantities, and risk measures. The mechanism is finite-difference amplification: two admissible repairs within price distance $\varepsilon$ can differ in local normalized-strike curvature by $4\varepsilon/h^2$, where $h$ is local normalized-strike spacing. We evaluate repair risk on Deribit BTC and ETH option chains, using $L_1$ and $L_2$ projections of midpoint prices onto the same admissible set as matched controls. Across 108 matched evaluations spanning 18 sampled calendar months, the median 90th percentile of the scaled spot-gamma gap for $L_2$ versus the $ρ=10$ smoothness-penalized repair is nearly twenty times the matched $L_1$--$L_2$ control. We also instantiate NN-Proj, a neural-projection repair, to test whether learned repairs exhibit repair risk. Despite good held-out fit, its downstream outputs remain distinct from those of classical repairs. Across five seeds with the same training window and architecture, its curvature dispersion exceeds the matched $L_1$--$L_2$ control in 17 of 18 months ($p=1.45\times10^{-4}$). For a USD 1 million risk reversal, switching from $L_2$ to the $ρ=10$ repair shifts the median 90th-percentile hedge notional by 18.62 basis points of gross spot notional. VaR-style estimates also exhibit greater dispersion across repairs. The repair rule is therefore part of the risk model, not merely a feasibility check.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-31T14:00:39Z</published>
+    <arxiv:comment>9 pages, 6 figures. Accepted for oral presentation at ACM ICAIF 2026. Contributions: quantifies uncertainty from choosing among admissible option price curves, provides approaches for identifying option chains with potentially large curvature differences, and evaluates the effects on Greeks, hedges, and risk estimates using Deribit BTC and ETH option data</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <arxiv:journal_ref>In 7th ACM International Conference on AI in Finance (ICAIF '26), November 14-17, 2026, Milan, Italy. ACM, New York, NY, USA, 9 pages</arxiv:journal_ref>
+    <author>
+      <name>Tenghan Zhong</name>
+    </author>
+    <arxiv:doi>10.1145/3858063.3858699</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3858063.3858699" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.38084v1</id>
+    <title>CADENCE: Distributional Next-Transaction Forecasting for Business Cash-Flow Underwriting</title>
+    <updated>2026-10-27T23:57:25Z</updated>
+    <link href="https://arxiv.org/abs/2610.38084v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.38084v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recurring cash flows are the backbone of cash-flow underwriting: they separate durable revenue from one-off deposits, expose standing obligations, and ultimately determine ability to pay. For small businesses, recurrence is both indispensable and hard to estimate, because much of their income arrives as ambiguous transfers, most payment streams are short, and schedules follow calendar conventions that frequency-domain methods treat as noise. We present CADENCE, Calendar-Aware Distributional Event Network for Cash-Flow Estimation, a compact causal Transformer that treats each transaction as a token and predicts the amount and a full, nonparametric timing distribution of every cash flow's next payment. Inheriting transaction semantics from an external labeler and a frozen text encoder keeps CADENCE compact yet general across the long tail of small-business counterparties, while predicting a calibrated distribution rather than an opaque embedding makes its outputs interpretable enough to feed existing underwriting models and power credit decisions. Ablations confirm the role of each design choice, with counterparty semantics driving recall on short histories, calendar inputs driving timing accuracy, and no-event supervision driving precision. Against the production FFT baseline, CADENCE improves one-day timing accuracy by 93.3% and next-event F1 by 6.7%, while producing calibrated distributions that serve directly as a confidence gate for downstream decisions. In an end-to-end credit evaluation on production applications, replacing FFT recurrence features with CADENCE features raises KS by 4.8%, raises the approval rate at a fixed loss rate by 18.2%, and lowers the loss rate at a fixed approval rate by 13.1%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T23:57:25Z</published>
+    <arxiv:comment>19 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alexander Wu</name>
+    </author>
+    <author>
+      <name>Jingchao Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35702v1</id>
+    <title>Weekend Crypto Volatility and Monday Market Risk</title>
+    <updated>2026-10-26T16:27:42Z</updated>
+    <link href="https://arxiv.org/abs/2610.35702v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35702v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cryptocurrencies trade continuously while major traditional markets close over the weekend. We examine whether weekend cryptocurrency volatility predicts Monday variance in equity, commodity and fixed-income markets. Using daily range-based variance measures for Bitcoin, Ether, XRP, the S&amp;P 500, gold and a US Treasury ETF over 2017-2026, we augment heterogeneous autoregressive models with a common weekend cryptocurrency factor. Predictive content is weak before 2024 but significant thereafter. In the post-2024 sample, a one-standard-deviation increase in the factor is associated with 27-54% higher fitted Monday variance. Adding the factor reduces out-of-sample QLIKE losses by 11-22%, although statistical evidence varies across markets. Friday cryptocurrency volatility does not reproduce the result, and coin-specific variation adds no significant predictive information beyond the common factor. An endogenous procedure estimates a break in late 2023, during growing anticipation of US spot-Bitcoin ETF approval. However, ETF-flow interactions provide no evidence of amplification through greater measured Monday flow activity, leaving the mechanism unresolved. The findings suggest that calendar-specific volatility measures reveal predictive information that aggregate connectedness measures may obscure.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T16:27:42Z</published>
+    <arxiv:comment>35 pages, 9 figures, 12 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Pedram Ebadollahyvahed</name>
+    </author>
+    <author>
+      <name>Nneka Umeorah</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.28071v1</id>
+    <title>Arithmetic Models for Commodity Futures, Vanilla, and Calendar Spread Options</title>
+    <updated>2026-10-20T11:52:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.28071v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.28071v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop an arithmetic multi-factor stochastic volatility model for commodity futures and options. The arithmetic specification yields a low-dimensional Markovian representation of the futures curve and semi-closed-form pricing formulas for vanilla and basket options, including calendar spread options. These properties make the model suitable for large-scale empirical estimation.
+  We estimate the model using an unscented Kalman filter on a panel of WTI crude oil futures, vanilla options, and calendar spread options spanning 2013-2024. We find that three stochastic volatility factors are needed to capture both the level and slope of the volatility term structure, and that hedges based on these factors remove almost all of the daily risk of a portfolio of vanilla options. Calendar spread options provide information about the dependence structure of futures prices that is not captured by futures and vanilla options alone. A model estimated without calendar spread options systematically overprices them by overstating the decorrelation between adjacent futures contracts. Including these options in the estimation brings the model's decorrelation close to the observed decorrelation, which removes the overpricing and improves their hedges, at only a small loss of accuracy in the pricing and hedging of vanilla options. Finally, we show that the arithmetic model fits futures and vanilla options better than its geometric counterpart and hedges the vanilla options slightly better.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T11:52:29Z</published>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Malthe Rauh Johansen</name>
+    </author>
+    <author>
+      <name>Nina Lange</name>
+    </author>
+    <author>
+      <name>David Skovmand</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.23619v1</id>
+    <title>Cross-product Modelling in Continuous Intraday Electricity Markets via Hawkes Processes</title>
+    <updated>2026-10-16T15:30:01Z</updated>
+    <link href="https://arxiv.org/abs/2610.23619v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.23619v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As renewable energy integration accelerates, intraday continuous (IDC) electricity markets have become essential for short-term balancing. However, the simultaneous trading of overlapping contracts with varying granularities creates complex, hidden liquidity dependencies that are critical to market stability but remain poorly understood. This paper proposes a multivariate State-Dependent Hawkes Process (SDHP) to model cross-product liquidity dynamics between Quarter-Hourly and Hourly IDC contracts. To determine how cross-product effects vary under different market conditions, we classify the trading sessions into two distinct regimes: 'Normal' and 'Stressed', based on a composite metric of the bid-ask spread, mid-price volatility and queue imbalance. The model is calibrated on the first month of each quarter of 2024 using level 3 limit order book (LOB) data from the Dutch EPEX SPOT IDC market. We find that order flow is overwhelmingly self-driven, with roughly 95\% of orders arriving in reaction to earlier orders in both regimes. Cross-excitation runs mainly from the Quarter-Hourly to the Hourly contract, but this leadership weakens under stress: the ratio of cumulative cross-excitation falls from 2.8 to 1.5, so the two contracts influence each other almost equally. Stress also makes the Quarter-Hourly to Hourly channel much faster, cutting its mean lag from 6.05 to 0.93 seconds. The strong seasonal variation found in calm periods largely disappears under stress, where all four months converge to the same structure.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T15:30:01Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Ayoub Jhabli</name>
+    </author>
+    <author>
+      <name>Tarek Alskaif</name>
+    </author>
+    <author>
+      <name>Kwabena E. Bennin</name>
+    </author>
+    <author>
+      <name>Bedir Tekinerdogan</name>
+    </author>
+    <author>
+      <name>Joost M. E. Pennings</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.21145v1</id>
+    <title>Pricing American Commodity Options Under the Schwartz Two-Factor Model Using the Alternating Direction Explicit (ADE) Method</title>
+    <updated>2026-10-15T03:00:50Z</updated>
+    <link href="https://arxiv.org/abs/2610.21145v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.21145v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This project investigates the valuation of American commodity options using the Schwartz two-factor model. We employ the double-sweep Alternating Direction Explicit (ADE) method, an unconditionally stable (for diffusion) finite difference scheme that provides the efficiency of explicit marching with the stability typically reserved for implicit methods, and compare it with the single-sweep alternating variant of Saul'yev. We derive the governing partial differential equation (PDE) and transform the semi-infinite domain into a rectangular computational domain. Furthermore, we apply Fichera theory to determine boundary conditions at the limits of the spot price. Finally, we implement the solver in C++, validating the results first against the closed-form solution of the PDE and Monte Carlo as a European option, then apply the American early exercise constraint and benchmark against Longstaff-Schwartz Monte Carlo to analyze numerical accuracy and convergence. The framework is then extended, following feedback from a commodities trader to exercise on futures prices and use seasonal parameters.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-15T03:00:50Z</published>
+    <arxiv:comment>46 pages, 5 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Sanjith Prabhu</name>
+    </author>
+    <author>
+      <name>Daniel J. Duffy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.18435v1</id>
+    <title>How Well Do LLMs Perform in Peer Review? Evidence from Finance and Accounting</title>
+    <updated>2026-10-13T14:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.18435v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.18435v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Referees increasingly use large language models (LLMs), while finance and accounting journals disagree about whether to allow it. We ask which part of a referee's job the models can do. GPT-4o, whose training data end before the 2024 conference season, referees the papers presented at the 2024 AFA and NBER finance meetings, and we compare its verdicts with publication in the top-three finance journals over the next two years. Papers the model scores one standard deviation higher are 44\% more likely to be published, net of author reputation. The result is not driven by look-ahead bias, as the model does not recall the outcomes. The information comes from its judgements of correctness and exposition. Its judgements of originality and significance carry none, and a referee guide that stresses importance does not help. The split between correctness and contribution holds for accounting papers and for a newer model, GPT-5. LLMs can check whether research is right, but not whether it matters. The technical check can go to the model, while the judgement of contribution stays with people.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T14:11:35Z</published>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Hai Lu</name>
+    </author>
+    <author>
+      <name>Yichen Luo</name>
+    </author>
+    <author>
+      <name>Luping Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.17231v1</id>
+    <title>The Buffett Effect</title>
+    <updated>2026-10-12T18:02:01Z</updated>
+    <link href="https://arxiv.org/abs/2610.17231v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.17231v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether stock disclosures by recognizable investors generate abnormal market reactions beyond the reactions produced by comparable but non-recognizable managers. We define the Buffett effect as the incremental abnormal return to a disclosed new position that is attributable to the public recognition of the disclosing investor. We construct a recognition index from Wikipedia pageviews and ProQuest news mentions. Using data from 2000 to 2025 we compare market reaction to disclosures of 24 recognizable discretionary funds with disclosures of 24 matched control funds. New-position disclosures by recognizable managers generate a positive disclosure premium over the filing date and the following trading days, and the premium increases with investor recognition. We construct calendar-time portfolios that mechanically copy each group's disclosed purchases and find that copying the most recognized investors earns a significant alpha that persists for months and does not reverse. The evidence is most consistent with an entangled attention-information channel: investor recognition directs scarce investor attention toward selected disclosures, and the information revealed in those disclosures is then capitalized into prices.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T18:02:01Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Pawel Robert Smolinski</name>
+    </author>
+    <author>
+      <name>Siddharth Saridevi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.07985v2</id>
+    <title>A Finite Bid--Ask Spread from Replenishment Displaced from the Quote</title>
+    <updated>2026-10-14T11:30:27Z</updated>
+    <link href="https://arxiv.org/abs/2610.07985v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.07985v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give a unified analytic account of a finite bid--ask spread in a two-field reaction--diffusion order book. The model retains separate bid and ask densities in operational time, with diffusion, cancellation, reaction and external order creation. On the symmetric equal-coefficient branch, the imbalance field determines the reaction price, while the total standing density carries the spread geometry. A market-making source is introduced by withholding order placement over a finite interval around the reaction boundary, representing round-trip replenishment displaced from the quote. Under a separated, quasistationary and weak-overlap approximation, transport penetrates inward from the placement edges over the cancellation length, giving the quoted spread as the sub-threshold core of the placement-source-free interval. Market orders remove standing density at the observed quote, whereas replenishment is delivered outside it and must diffuse back across the penetration depth. We derive the resulting delayed and attenuated quote-level response in operational time. On that branch, finite spread and price impact arise from distinct response sectors, while their calendar-time appearance requires a separate observation clock.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-06T08:47:57Z</published>
+    <arxiv:comment>6 pages, 1 figure. Minor corrections and formating. Reproducibility code and computational supplement: https://github.com/timgebbie/two-field-spread-reproducibility</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Christopher Angstmann</name>
+    </author>
+    <author>
+      <name>Derick Diana</name>
+    </author>
+    <author>
+      <name>Tim Gebbie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.05740v2</id>
+    <title>Latent Continuum of Regimes in Limit Order Book Dynamics</title>
+    <updated>2026-10-06T11:37:27Z</updated>
+    <link href="https://arxiv.org/abs/2610.05740v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.05740v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Market-regime models typically assume a finite set of discrete latent states. We examine whether high frequency limit-order-book dynamics exhibit distinct regime separation or apparent regimes result from discretising an underlying continuum, analysing deep limit-order book data for EURO STOXX 50 index futures across 987 clean trading days from 2022 to 2025 using 30, 45 and 60-second aggregation windows. Market states are represented by symmetric positive definite covariance matrices and analysed under Log-Euclidean and affine-invariant geometries; the resulting state cloud has an effective dimension of approximately 1.4. A causal anomaly layer filters statistical, calendar and rollover contamination, while label-free economic validation evaluates market-state separation independently of volatility-based proxy labels. A 17-method zoo spanning conventional and Riemannian representations, reinforced by full-cloud geometric certificates, consistently favours a continuum over a discrete regime structure. A dominant latent coordinate captures between 83.66% and 85.27% of variation in the covariance-state geometry and tracks VSTOXX without regime labels, remaining stable across years although its average level shifts with market conditions, indicating that conventional regimes are coarse quantisations. A divisive hierarchy spanning macro, macro-subregime, micro and micro-subregime tiers is evaluated using expanding-year walk-forward tests, with out-of-sample performance strongest at the macro tier while finer tiers fail to generalise; continuous fine-scale information nonetheless remains predictive, and its discretisation causes the performance loss. Forecasting performance peaks near ten minutes, reaching a maximum pooled R2_OOS of 0.7483. Overall, the latent stress coordinate defines a stable, low-dimensional geometric continuum that captures market stress and its predictive dynamics.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-05T03:44:47Z</published>
+    <arxiv:comment>45 pages, 16 figures, 18 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Anjali Thawait</name>
+    </author>
+  </entry>
+</feed>

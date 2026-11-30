@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/S9DEjXibgaLnVFDFL1JSCkkh/iE</id>
+  <title>arXiv Query: search_query=&amp;id_list=2603.01820&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T12:57:16Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2603.01820" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2603.01820v2</id>
+    <title>How do standard time series forecasting benchmarks translate to finance? A broad study of risk adjusted performance</title>
+    <updated>2026-10-22T22:19:54Z</updated>
+    <link href="https://arxiv.org/abs/2603.01820v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.01820v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Forecasting financial asset returns is challenging due to low signal-to-noise ratios, non-stationarity and heavy-tailed distributions. We benchmark 16 deep learning architectures for time series forecasting, including Transformers, State Space Models (SSMs), xLSTMs and recurrent hybrids, on a 15-year daily futures dataset using an end-to-end volatility-targeted Sharpe ratio optimisation task. Our results challenge prevailing assumptions in the literature. Several widely used 'state-of-the-art' architectures, including generic Transformers and SSMs, underperformed a simple AR(1) benchmark in a realistic financial forecasting task. The strongest results came from comparatively simple hybrid approaches using recurrent structures: a Variable Selection Network combined with an LSTM achieved the highest Sharpe ratio, while xLSTM showed the greatest robustness to transaction costs. These findings suggest that success on standard time-series benchmarks does not reliably transfer to finance, and that architectures tailored to the unique properties of asset returns may remain more effective than generic attention-based approaches for financial forecasting.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-02T12:52:50Z</published>
+    <arxiv:comment>Accepted for publication in the Journal of Forecasting. 47 pages, 30 figures, 12 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Adir Saly-Kaufmann</name>
+    </author>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Jan-Peter Calliess</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <arxiv:doi>10.1002/for.70233</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1002/for.70233" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_17878932696261387595",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"market-tsmom-kernel\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"Idiosyncratic Nonlinear Time Series Momentum on US Equities\",\n  \"economic_mechanism\": \"Standard linear time series momentum assumes expected returns scale proportionally with trailing returns, ignoring saturation and mean-reversion at extreme momentum levels. Fitting a market-specific nonlinear response function captures local market dynamics (dampening extreme chasing) and reduces downside exposure during turning points while preserving trend participation.\",\n  \"falsification\": [\n    \"The primary trial fails to achieve Deflated Sharpe Ratio >= 0.95 across all trials evaluated on the pre-holdout period.\",\n    \"The primary trial fails to generate statistically significant positive four-factor alpha (Newey-West t-statistic >= 2.0) against the Fama-French market, size, value, and momentum factors.\",\n    \"The primary trial fails to achieve a higher annualized Sharpe ratio than an exposure-matched buy-and-hold portfolio on the holdout period.\",\n    \"The primary trial fails to outperform a standard sign-based linear time series momentum rule (positive trailing return -> weight 1, negative -> weight 0) with identical execution lag and transaction costs on the pre-holdout evaluation period.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2611.15646\"\n  ],\n  \"publication_date\": \"2026-11-11\",\n  \"universe\": [\n    \"ff_us_market_daily\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"mkt\",\n      \"units\": \"decimal daily total return\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    },\n    {\n      \"name\": \"rf\",\n      \"units\": \"decimal daily risk-free return\",\n      \"availability_rule\": \"Each day's rf value is published alongside French data; represents 1-month T-bill daily rate.\",\n      \"revision_policy\": \"Not point-in-time: CRSP/French updates periodically.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"Signal calculation is computed at day t close: Trailing momentum x_n(t) is computed as the trailing sum of daily market returns over n trading days divided by (sqrt(n) * sigma_n(t)), where sigma_n(t) is the sample standard deviation of daily market returns over the same n-day window. If sigma_n(t) <= 0 or during warm-up periods, x_n(t) defaults to 0. In this engine-executable discrete approximation of the paper's Nadaraya-Watson response function, the continuous kernel mapping (which shrinks exposure towards zero when momentum is negative and flattens/dampens when positive momentum is excessively elevated) is implemented via trailing momentum thresholding: weight is 1.0 when trailing n-day momentum is positive and not excessively stretched (excess return > 0), and 0.0 otherwise.\",\n  \"entry_rule\": \"When the signal at close t dictates a weight greater than the current portfolio weight, schedule an order to buy equity index exposure up to the target weight at close t+1.\",\n  \"exit_rule\": \"When the signal at close t dictates a weight lower than the current portfolio weight (e.g. 0.0), schedule an order to sell equity index exposure down to the target weight at close t+1, reallocating uninvested capital to the risk-free rate.\",\n  \"sizing_rule\": \"Equity weight w(t) is strictly constrained between 0.0 (100% T-bills / cash) and 1.0 (100% equity market index). No leverage or shorting is permitted. Traded notional incurs 5.0 bps transaction cost per trade.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"linear_tsmom_sign\"\n  ],\n  \"primary_metric\": \"Sharpe Ratio\",\n  \"rejection_rules\": [\n    \"Holdout Sharpe ratio is less than or equal to the exposure-matched buy-and-hold portfolio Sharpe ratio (holdout_must_beat_exposure_matched).\",\n    \"Deflated Sharpe Ratio (DSR) is less than 0.95 across all 4 candidate trials.\",\n    \"Probability of Backtest Overfitting (PBO) exceeds 0.20.\",\n    \"Four-factor regression alpha Newey-West t-statistic is less than 2.0.\"\n  ],\n  \"max_trials\": 4,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"time_series_momentum\",\n    \"trials\": {\n      \"tsmom_252d\": {\n        \"lookback_days\": 252\n      },\n      \"tsmom_21d\": {\n        \"lookback_days\": 21\n      },\n      \"tsmom_126d\": {\n        \"lookback_days\": 126\n      },\n      \"tsmom_63d\": {\n        \"lookback_days\": 63\n      }\n    },\n    \"primary\": \"tsmom_252d\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vDTlKnQv5InxZ5D9SnwFs3k4RDwjIbi5BoU4vHdVTcLt6OqVYL0XDnRjN2MxaCmBrj0OxcWQ3rgCtn_cKcYVgzKMIosnBlK8mflOOzraEgPL75aR3_3Jv9XRefZHUCxD0mieYq-6ZUqLajHxwdTV1soRpFGShoTM6T6dqQXmwaNpfROS4Dm0edfshJhtwjniNYENtzXR0E"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4720
+   }
+  ],
+  "cached_content_token_count": 4720,
+  "candidates_token_count": 1449,
+  "prompt_token_count": 7241,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 7241
+   }
+  ],
+  "total_token_count": 8690
+ }
+}

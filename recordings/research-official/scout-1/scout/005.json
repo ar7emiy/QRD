@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_13061588475593928762",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"turn of the month\" OR abs:calendar OR abs:seasonal OR abs:halloween"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3uA9i1FehVP-3Qut2ry9diWZYrCAlaB6s5l526SqBcT8exXLqHRjzXDglelvAU7ZrakYTXoboCaVI8mkHKH-ZxFjPk4hYISZ2IWHtrB75L-jkumM9IA1lHpnm3X1ubqPgFP8AIG7vT-Rmqu_fJ9FxgBcoKqFy3MHNCZTxI7gpVjxArhuiaofw_wn8bbwbAsCtNOVo1HFQcA"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 8275
+   }
+  ],
+  "cached_content_token_count": 8275,
+  "candidates_token_count": 49,
+  "prompt_token_count": 11173,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 11173
+   }
+  ],
+  "total_token_count": 11222
+ }
+}

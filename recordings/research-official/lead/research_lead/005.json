@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_996834392189982791",
+     "args": {
+      "idea_id": "adaptive-vol-feedback-control"
+     },
+     "name": "test_idea"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3ssLPjzWEd4aCAiCBGhqInig608cKVSIB1kQjIFTuPx6Lk5YQm5xzwduxPpDRODdxyVPhN4FltJulPy2845jBgj3SW5QYWXm5hUwv0gb1jZC3n6CkR3ERUlEmSbjFoZhkyZNJXR4ryMSHdcWG24-n9YhmodebFyQD6Ka2hdJoOR1aE2iHH-HneCv_T1tnWjLSPvbqpthOd8"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 552
+   }
+  ],
+  "cached_content_token_count": 552,
+  "candidates_token_count": 24,
+  "prompt_token_count": 2586,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2586
+   }
+  ],
+  "total_token_count": 2610
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_16015637416955712785",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"adaptive-vol-feedback-control\",\n  \"version\": 1,\n  \"origin\": \"replication\",\n  \"title\": \"Adaptive Feedback-Controlled Volatility Targeting on US Equities\",\n  \"economic_mechanism\": \"Conventional open-loop volatility targeting scales exposure inversely with trailing realized volatility, but experiences persistent tracking errors due to volatility clustering, non-stationarity, and estimation lag. A proportional feedback controller dynamically adjusts target exposure based on exponentially smoothed realized tracking error between the portfolio index's realized volatility and the target volatility. When realized portfolio volatility exceeds target, negative feedback dampens exposure below the inverse-volatility benchmark; when realized portfolio volatility is below target, positive feedback increases exposure up to the cash constraint. This closed-loop control tightens volatility tracking and mitigates sequence-of-returns drawdown risk.\",\n  \"falsification\": [\n    \"The primary trial achieves no statistically significant positive factor alpha against the Fama-French 3-factor plus Momentum model (t-stat < 2.0) over the pre-holdout evaluation period.\",\n    \"The primary trial fails to beat an exposure-matched buy-and-hold benchmark in risk-adjusted performance (Sharpe ratio) over the holdout period.\",\n    \"Pre-holdout Deflated Sharpe Ratio (DSR) is below 0.95 or Probability of Backtest Overfitting (PBO) exceeds 0.20 when evaluating the primary trial against trial variants.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2603.01298\"\n  ],\n  \"publication_date\": \"2026-03-01\",\n  \"universe\": [\n    \"US Equities\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"daily return decimal\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"freeze_new_risk\"\n    }\n  ],\n  \"signal_rule\": \"At daily close t, compute the asset trailing realized volatility over the last 126 trading days. A warm-up period of at least 126 trading days runs open-loop (target = min(1.0, sigma_tar / sigma_asset)) before engaging feedback control. For the closed-loop controller, realized strategy returns are observed from executed positions held over each trading day interval (net of costs). Realized strategy volatility is calculated over trailing 126 trading days. The instantaneous log tracking error is e_t = ln(sigma_strat / sigma_tar). The control state kappa_t is updated via exponential smoothing of clipped proportional feedback: kappa_t = (1 - theta) * clip(-g * e_t, -1.0, 1.0) + theta * kappa_{t-1}, with kappa_0 = 0. Target weight before clipping is exp(kappa_t) * (sigma_tar / sigma_asset).\",\n  \"entry_rule\": \"Daily rebalance evaluated at close t. Allocate portfolio weight w_t to US Equities and 1 - w_t to cash / T-bills.\",\n  \"exit_rule\": \"If target equity weight drops to 0 or during liquidation, allocate 100% to T-bills (cash).\",\n  \"sizing_rule\": \"Clamp equity allocation to [0.0, 1.0]: w_t = max(0.0, min(1.0, exp(kappa_t) * sigma_tar / sigma_asset)). For the open-loop benchmark (Trial 3), g = 0 so kappa_t = 0 and w_t = min(1.0, sigma_tar / sigma_asset). Orders are staged at close t and executed at close t+1.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"volatility_managed\"\n  ],\n  \"primary_metric\": \"Sharpe\",\n  \"rejection_rules\": [\n    \"Pre-holdout Deflated Sharpe Ratio (DSR) < 0.95.\",\n    \"Pre-holdout Probability of Backtest Overfitting (PBO) > 0.20.\",\n    \"Pre-holdout primary trial annualized Sharpe ratio <= open-loop benchmark (Trial 3) annualized Sharpe ratio.\",\n    \"Pre-holdout primary trial volatility tracking RMSE >= open-loop benchmark (Trial 3) volatility tracking RMSE.\",\n    \"Holdout performance fails to beat the exposure-matched buy-and-hold benchmark after stress costs (stress_cost_multiplier = 2.0).\",\n    \"Factor-adjusted alpha t-statistic < 2.0 in the pre-holdout period against Fama-French 3-factor + Momentum.\"\n  ],\n  \"max_trials\": 3,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"volatility_managed\",\n    \"trials\": {\n      \"trial_1_primary\": {\n        \"lookback_days\": 126,\n        \"min_history_days\": 252\n      },\n      \"trial_2_responsive\": {\n        \"lookback_days\": 63,\n        \"min_history_days\": 252\n      },\n      \"trial_3_smooth\": {\n        \"lookback_days\": 252,\n        \"min_history_days\": 252\n      }\n    },\n    \"primary\": \"trial_1_primary\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3tKwIhPGWtbU9BVEin_7SagsT9o1Wt2mZjKNPk9K428pbtpUG7xgriTYiyjQfF96vOhH6yBke8GYKTerjxF466-LsV8ikvxLD6Nk_AQQyYbwSq6-Q9kjOMe8zQrR7J39Wx55hZkTo05s8A_lBL6VmKjEGNvGlKDSR-luQPTAGdUFDyhfKIOyw7nl51-OnECYfA4VxOof-1F"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4980
+   }
+  ],
+  "cached_content_token_count": 4980,
+  "candidates_token_count": 1476,
+  "prompt_token_count": 7502,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 7502
+   }
+  ],
+  "total_token_count": 8978
+ }
+}

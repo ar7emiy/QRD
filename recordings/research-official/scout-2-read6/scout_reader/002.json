@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"arxiv_id\": \"2507.15876\",\n  \"idea_id\": \"lookback-straddle-trend-exposure\",\n  \"testable\": true,\n  \"score\": 0.85,\n  \"reason\": \"The paper provides a closed-form lookback-straddle delta formula (using running min/max and realized volatility over specified horizons) to score trend and drive asset exposure. This exact rule can be mapped directly to the US equity market versus cash.\",\n  \"brief_markdown\": \"# Brief: lookback-straddle trend exposure for US equities\\n\\n**Origin:** adaptation of a published lookback-straddle drift filter / trend factor to an unlevered long-only US equity account.\\n\\n**Source:** Eric Benhamou, Jean-Jacques Ohana, Alban Etienne, Béatrice Guez, Ethan Setrouk, and Thomas Jacquot, \\\"Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach\\\", arXiv:2507.15876, July 2025.\\n\\n**Claim to test:** Replicating the delta of an option-pricing lookback straddle across distinct lookback horizons creates a scale-free drift filter that captures directional momentum, delivers convex payoffs, and improves risk-adjusted returns compared to passive buy-and-hold.\\n\\n**Our constraints:**\\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\\n- No leverage, no shorting: weight between 0 and 1. The original paper deploys long/short positions in multi-asset futures (with signal bounds in [-1, 1]); mapping this to an unlevered [0, 1] allocation tests whether the straddle delta functions effectively as a long/cash equity market-timing and de-risking filter.\\n- Decisions at close $t$, executed at close $t+1$; transaction costs included.\\n- Historical window: January 1990 to December 2025; prospective period starts after today.\\n\\n**Trading rule details:**\\nFor a given lookback window $n$ (in trading days) and index level $S_t$ (reconstructed from daily total returns):\\n1. Compute running extremums over $[t-n+1, t]$: $M_{t,n} = \\\\max_{t-n+1 \\\\le j \\\\le t} S_j$ and $m_{t,n} = \\\\min_{t-n+1 \\\\le j \\\\le t} S_j$.\\n2. Compute trailing daily return volatility $\\\\sigma_n$ over $[t-n+1, t]$ using $\\\\sigma_n^2 = \\\\frac{1}{n-1} \\\\sum_{j=t-n+1}^t [\\\\ln(S_j / S_{j-1})]^2$.\\n3. Calculate the lookback-straddle score: \\n   $$T_{t,n} = \\\\Phi\\\\left(\\\\frac{\\\\ln(S_t / m_{t,n})}{\\\\sigma_n \\\\sqrt{n}}\\\\right) - \\\\Phi\\\\left(\\\\frac{\\\\ln(M_{t,n} / S_t)}{\\\\sigma_n \\\\sqrt{n}}\\\\right)$$\\n   where $\\\\Phi(\\\\cdot)$ is the standard normal cumulative distribution function.\\n4. For a horizon set $N$, the composite trend score is $F_t = \\\\frac{1}{|N|} \\\\sum_{n \\\\in N} T_{t,n}$. Note that $F_t \\\\in [-1, 1]$.\\n5. Transform $F_t$ to an unlevered equity weight $w_{t+1} \\\\in [0, 1]$ via the linear mapping: $w_{t+1} = \\\\max(0, \\\\min(1, \\\\frac{F_t + 1}{2}))$, with the remainder $1 - w_{t+1}$ in 1-month T-bills.\\n6. Daily rebalancing at next close.\\n\\n**Trials:**\\n- Trial 1 (Primary - Multi-horizon STT): $N = \\\\{10, 20, 40, 60\\\\}$ (the paper's Short-Term Trend ensemble).\\n- Trial 2: $N = \\\\{500\\\\}$ (the paper's Long-Term Trend horizon).\\n- Trial 3: $N = \\\\{10, 20, 40, 60, 500\\\\}$ (equal-weighted combination of short- and long-term horizons).\\n\\n**What would count against it:** failure to generate risk-adjusted outperformance (Sharpe ratio, Return/MaxDD) or positive factor-adjusted alpha against passive buy-and-hold or a static fixed-allocation benchmark with identical average exposure after accounting for trading costs.\"\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3uolLoxC_hwljiiujM46OpY4_bro78jSbwLL0pHwzP6XI-xFQ7pHs90QyTfplScU9XeAML8xmbwQXVVL0NKmyazRiqmFmm_vqnTDwTAAWcrT3vDQrPPPYFTudw7y0T5LdgzZyZRW1h-2yMQD5v6Jk-l09VTSYZRFbwHUsMyNlk4Slf5ZADJmsHxLDUe8AH_8QSFV1dQwS0K"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 1088,
+  "prompt_token_count": 15468,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 15468
+   }
+  ],
+  "total_token_count": 16556
+ }
+}

@@ -1,0 +1,335 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Fvh6vNCJeZk2FQrx6ZeEjaRva+s</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"market timing" OR abs:"time series momentum")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:54:41Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22market+timing%22+OR+abs:%22time+series+momentum%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>49</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15646v1</id>
+    <title>Idiosyncratic Market Effects in Global Time Series Momentum</title>
+    <updated>2026-11-11T15:56:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.15646v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15646v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series momentum is a pervasive explanatory factor in financial markets whereby a market's recent historical average return positively predicts future returns. Recent applications of statistical learning augment the traditional linear model definition with a more descriptive global nonlinear factor model. We extend the work of \citet{MoskowitzNonlinear} and demonstrate that models fit at the individual market level exhibit response curves that are distinct from the global factor model. We highlight the heterogeneity of forward market returns as a function of time series momentum and provide a framework that enables each feature-market pair to express its unique prediction behaviour. Empirical results demonstrate that, despite substantially smaller sample sizes, fitting nonlinear models to individual markets is a robust and often overlooked modelling approach that can result in a marginal improvement in out-of-sample performance.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T15:56:37Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.21081v2</id>
+    <title>StochLOB: Heavy-Tailed Score Matching for Robust Limit Order Book Trend Prediction</title>
+    <updated>2026-10-24T20:30:31Z</updated>
+    <link href="https://arxiv.org/abs/2610.21081v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.21081v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Score-based diffusion methods usually perturb data with Brownian Gaussian noise, corresponding to a light-tailed forward stochastic differential equation (SDE). For market time series this SDE can be a poor abstraction: limit order book (LOB) order flow is heavy-tailed, bursty, and occasionally jump-like. We study STOCHLOB, a training-only score-matching framework that changes the forward diffusion corruption law while leaving the deployed predictor deterministic. Instead of Brownian-only Gaussian corruption, the noising process uses two non-Gaussian SDE-inspired alternatives: jump-Lévy noise through a compound-Poisson variance mixture, and clipped $α$-stable noise through a positive-stable Gaussian scale mixture. These corruptions inject finite jumps and heavy-tailed residuals into training without requiring reverse-time diffusion sampling at inference. The resulting score target has a useful interpretation: its radial factor $h_t(r)$ is the posterior expected corruption precision, so large residuals are weighted according to the latent corruption scale that most plausibly generated them. On chronologically held-out Coinbase LOB data, the proposed variants remain competitive on uncorrupted BTC and altcoin test horizons and improve several realized tail-window stress diagnostics. An exploratory Feishu A-share transfer study further tests whether the probability outputs remain usable under transaction costs and trading-rule constraints. Code and configuration files are available at https://github.com/ArshiAbolghasemi/Penny.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-15T01:33:30Z</published>
+    <arxiv:comment>32 pages, 5 figures. NeurIPS 2026 Workshop: AI for Stochastic Dynamics</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Arshia Abolghasemi</name>
+    </author>
+    <author>
+      <name>Seyed Reza Tavakoli</name>
+    </author>
+    <author>
+      <name>Parsa Naderi</name>
+    </author>
+    <author>
+      <name>Nazanin Mirzaei</name>
+    </author>
+    <author>
+      <name>Behrad Jahani</name>
+    </author>
+    <author>
+      <name>Saba Yousefzadeh</name>
+    </author>
+    <author>
+      <name>Tahereh Javaheri</name>
+    </author>
+    <author>
+      <name>Mohammad Hosein Rohban</name>
+    </author>
+    <author>
+      <name>Gholamali Aminian</name>
+    </author>
+    <author>
+      <name>Ali Habibnia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.19497v1</id>
+    <title>The Science and Practice of Trend-Following Systems</title>
+    <updated>2026-07-21T18:16:01Z</updated>
+    <link href="https://arxiv.org/abs/2607.19497v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.19497v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a unified approach to designing trend-following (TF) systems and classify them into European, American, and Time Series Momentum categories. For European TF systems, we derive an exact relationship between profit-and-loss, autocorrelation, and drift in volatility-normalized returns. We analyze the expected return under fractional ARFIMA processes and show that TF systems are profitable when the long-term autocorrelation is positive, even under short-term mean reversion. In the frequency domain, the expected return is represented as a Poisson-kernel reading of the analytical or empirical spectrum of the volatility-normalized returns: the system profits at zero drift when the kernel-weighted spectral mass exceeds one, so trend-following alpha is excess spectral mass at low frequencies. Longer lookbacks benefit in addition from the squared drift of the return process. We derive the closed-form Sharpe ratio, with the excess kurtosis of the innovations entering through a single loading, and the net Sharpe ratio and cost-optimal span under trading costs. Under white noise, we derive the closed-form skewness of aggregated TF returns, which is positive at every horizon and peaks near half the filter span. Monte Carlo experiments confirm the analytical results. We show that the positive skewness of TF returns is structural under various model assumptions. Empirically, we evaluate the systems on liquid contracts, and show that all TF systems are strongly correlated and our analytical results can be applied for their performance attribution. Our results enable design, simulation, and performance attribution of TF systems from trend persistence, mean reversion, drift, and skewness.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-21T18:16:01Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Artur Sepp</name>
+    </author>
+    <author>
+      <name>Vladimir Lucic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00475v1</id>
+    <title>End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?</title>
+    <updated>2026-07-01T05:49:41Z</updated>
+    <link href="https://arxiv.org/abs/2607.00475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Timing-based tilts across asset classes can drive much of the risk and return of a diversified cross-asset portfolio. The standard approach forecasts returns and then optimizes weights. We instead study an end-to-end AI-based policy that maps market states directly to portfolio weights, and we then ask when this one-step modeling approach outperforms simple rules-based strategies. We train these policies on the sixteen most liquid CME futures, where an edge is unlikely to be due to illiquidity, using a differentiable Sharpe ratio loss function, and we benchmark them against equal weighting, risk parity, and time-series momentum. The learned policies rank above the rules on the pooled cross-asset portfolio and in several sub-asset classes, but not uniformly. In gross terms, an LSTM and a transformer-based architecture perform comparably out-of-sample, but diverge when we consider transaction costs. The transformer generates the stronger learned policy, trades far less than the LSTM, and matches or exceeds equal weighting through moderate cost.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T05:49:41Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Austin Pollok</name>
+    </author>
+    <author>
+      <name>Kevin Robik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.20636v2</id>
+    <title>Continuous Timing Signals for Growth-Defensive Style Allocation: Factor Attribution, Risk Matching, and Out-of-Sample Evidence</title>
+    <updated>2026-05-29T03:38:46Z</updated>
+    <link href="https://arxiv.org/abs/2605.20636v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.20636v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper studies conditional allocation between a growth/technology ETF basket, denoted by $G$, and a defensive income/value-oriented ETF basket, denoted by $D$. The objective is not to discover a new standalone alpha factor, but to examine whether known style exposures can be dynamically allocated using macro-market timing signals. Fama-French five-factor plus momentum attribution shows that the relative portfolio $G-D$ is a recognizable style portfolio: its market beta is 0.273, its HML beta is -0.552, its momentum beta is 0.117, and its annualized alpha is 1.95\% with a Newey-West t-statistic of only 0.81. The empirical object is therefore interpreted as a growth-versus-defensive style allocation problem rather than a new return anomaly.
+  The allocation framework replaces discrete regime labels and if-then trading rules with a continuous smooth score. The score combines rate relief, SPY drawdown depth, high-VIX stress relief, and a growth-crowding penalty. Interaction terms are smoothed with softplus functions, the total score is mapped to G/D weights through a hyperbolic tangent function, and realized weights are smoothed with EWMA. In the main aligned comparison window from June 28, 2017 to May 15, 2026, with 10bp transaction costs, the selected smooth-score policy uses a 50\% maximum active tilt and obtains a 19.24\% CAGR, a Sharpe ratio of 1.01, and a maximum drawdown of -31.63\%. It improves over 50/50 G/D, matched TNX-only, matched core-only, SPY, and volatility-matched 100\% G benchmarks. It does not, however, exceed 100\% G or the best high-G static portfolios in raw CAGR. Walk-forward and post-2022 validations provide additional evidence of drawdown reduction and risk-adjusted allocation value. Overall, the evidence supports continuous, interpretable style timing, while also showing that high static growth exposure remains a strong benchmark.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-20T02:45:07Z</published>
+    <arxiv:comment>19 pages, 10 figures, 18 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Zheli Xiong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.08896v1</id>
+    <title>XGBoost Forecasting of NEPSE Index Log Returns with Walk Forward Validation</title>
+    <updated>2026-01-13T15:22:08Z</updated>
+    <link href="https://arxiv.org/abs/2601.08896v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.08896v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study develops a robust machine learning framework for one-step-ahead forecasting of daily log-returns in the Nepal Stock Exchange (NEPSE) Index using the XGBoost regressor. A comprehensive feature set is engineered, including lagged log-returns (up to 30 days) and established technical indicators such as short- and medium-term rolling volatility measures and the 14-period Relative Strength Index. Hyperparameter optimization is performed using Optuna with time-series cross-validation on the initial training segment. Out-of-sample performance is rigorously assessed via walk-forward validation under both expanding and fixed-length rolling window schemes across multiple lag configurations, simulating real-world deployment and avoiding lookahead bias. Predictive accuracy is evaluated using root mean squared error, mean absolute error, coefficient of determination (R-squared), and directional accuracy on both log-returns and reconstructed closing prices. Empirical results show that the optimal configuration, an expanding window with 20 lags, outperforms tuned ARIMA and Ridge regression benchmarks, achieving the lowest log-return RMSE (0.013450) and MAE (0.009814) alongside a directional accuracy of 65.15%. While the R-squared remains modest, consistent with the noisy nature of financial returns, primary emphasis is placed on relative error reduction and directional prediction. Feature importance analysis and visual inspection further enhance interpretability. These findings demonstrate the effectiveness of gradient boosting ensembles in modeling nonlinear dynamics in volatile emerging market time series and establish a reproducible benchmark for NEPSE Index forecasting.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-13T15:22:08Z</published>
+    <arxiv:comment>9 pages, 4 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sahaj Raj Malla</name>
+    </author>
+    <author>
+      <name>Shreeyash Kayastha</name>
+    </author>
+    <author>
+      <name>Rumi Suwal</name>
+    </author>
+    <author>
+      <name>Harish Chandra Bhandari</name>
+    </author>
+    <author>
+      <name>Rajendra Adhikari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12725v1</id>
+    <title>(Non-Parametric) Bootstrap Robust Optimization for Portfolios and Trading Strategies</title>
+    <updated>2025-10-14T17:06:03Z</updated>
+    <link href="https://arxiv.org/abs/2510.12725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robust optimization provides a principled framework for decision-making under uncertainty, with broad applications in finance, engineering, and operations research. In portfolio optimization, uncertainty in expected returns and covariances demands methods that mitigate estimation error, parameter instability, and model misspecification. Traditional approaches, including parametric, bootstrap-based, and Bayesian methods, enhance stability by relying on confidence intervals or probabilistic priors but often impose restrictive assumptions. This study introduces a non-parametric bootstrap framework for robust optimization in financial decision-making. By resampling empirical data, the framework constructs flexible, data-driven confidence intervals without assuming specific distributional forms, thus capturing uncertainty in statistical estimates, model parameters, and utility functions. Treating utility as a random variable enables percentile-based optimization, naturally suited for risk-sensitive and worst-case decision-making. The approach aligns with recent advances in robust optimization, reinforcement learning, and risk-aware control, offering a unified perspective on robustness and generalization. Empirically, the framework mitigates overfitting and selection bias in trading strategy optimization and improves generalization in portfolio allocation. Results across portfolio and time-series momentum experiments demonstrate that the proposed method delivers smoother, more stable out-of-sample performance, offering a practical, distribution-free alternative to traditional robust optimization methods.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T17:06:03Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Daniel Cunha Oliveira</name>
+    </author>
+    <author>
+      <name>Grover Guzman</name>
+    </author>
+    <author>
+      <name>Nick Firoozye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.23619v2</id>
+    <title>Overparametrized models with posterior drift</title>
+    <updated>2026-05-11T19:39:34Z</updated>
+    <link href="https://arxiv.org/abs/2506.23619v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.23619v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper investigates the impact of posterior drift on out-of-sample forecasting accuracy in overparametrized machine learning models. We document the loss in performance when the loadings of the data generating process change between the training and testing samples. This matters crucially in settings in which regime changes are likely to occur, for instance, in financial markets. Applied to equity premium forecasting, our results underline the sensitivity of a market timing strategy to sub-periods and to the bandwidth parameters that control the complexity of the model. For the average investor, we find that focusing on holding periods of 15 years can generate very heterogeneous returns, especially for small bandwidths. Large bandwidths yield much more consistent outcomes, but are far less appealing from a risk-adjusted return standpoint. All in all, our findings tend to recommend cautiousness when resorting to large linear models for stock market predictions.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-30T08:31:15Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Guillaume Coqueret</name>
+    </author>
+    <author>
+      <name>Martial Laguerre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.12516v1</id>
+    <title>Enhanced Momentum with Momentum Transformers</title>
+    <updated>2024-12-17T04:11:30Z</updated>
+    <link href="https://arxiv.org/abs/2412.12516v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.12516v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The primary objective of this research is to build a Momentum Transformer that is expected to outperform benchmark time-series momentum and mean-reversion trading strategies. We extend the ideas introduced in the paper Trading with the Momentum Transformer: An Intelligent and Interpretable Architecture to equities as the original paper primarily only builds upon futures and equity indices. Unlike conventional Long Short-Term Memory (LSTM) models, which operate sequentially and are optimized for processing local patterns, an attention mechanism equips our architecture with direct access to all prior time steps in the training window. This hybrid design, combining attention with an LSTM, enables the model to capture long-term dependencies, enhance performance in scenarios accounting for transaction costs, and seamlessly adapt to evolving market conditions, such as those witnessed during the Covid Pandemic. We average 4.14% returns which is similar to the original papers results. Our Sharpe is lower at an average of 1.12 due to much higher volatility which may be due to stocks being inherently more volatile than futures and indices.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-17T04:11:30Z</published>
+    <arxiv:comment>7 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Max Mason</name>
+    </author>
+    <author>
+      <name>Waasi A Jagirdar</name>
+    </author>
+    <author>
+      <name>David Huang</name>
+    </author>
+    <author>
+      <name>Rahul Murugan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.02947v1</id>
+    <title>Time-Causal VAE: Robust Financial Time Series Generator</title>
+    <updated>2024-11-05T09:44:15Z</updated>
+    <link href="https://arxiv.org/abs/2411.02947v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.02947v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We build a time-causal variational autoencoder (TC-VAE) for robust generation of financial time series data. Our approach imposes a causality constraint on the encoder and decoder networks, ensuring a causal transport from the real market time series to the fake generated time series. Specifically, we prove that the TC-VAE loss provides an upper bound on the causal Wasserstein distance between market distributions and generated distributions. Consequently, the TC-VAE loss controls the discrepancy between optimal values of various dynamic stochastic optimization problems under real and generated distributions. To further enhance the model's ability to approximate the latent representation of the real market distribution, we integrate a RealNVP prior into the TC-VAE framework. Finally, extensive numerical experiments show that TC-VAE achieves promising results on both synthetic and real market data. This is done by comparing real and generated distributions according to various statistical distances, demonstrating the effectiveness of the generated data for downstream financial optimization tasks, as well as showcasing that the generated data reproduces stylized facts of real financial market data.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-05T09:44:15Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Beatrice Acciaio</name>
+    </author>
+    <author>
+      <name>Stephan Eckstein</name>
+    </author>
+    <author>
+      <name>Songyan Hou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.16563v1</id>
+    <title>Inferring Option Movements Through Residual Transactions: A Quantitative Model</title>
+    <updated>2024-10-21T22:47:49Z</updated>
+    <link href="https://arxiv.org/abs/2410.16563v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.16563v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This research presents a novel approach to predicting option movements by analyzing residual transactions, which are trades that deviate from standard hedging activities. Unlike traditional methods that primarily focus on open interest and trading volume, this study argues that residuals can reveal nuanced insights into institutional sentiment and strategic positioning. By examining these deviations, the model identifies early indicators of market trends, providing a refined framework for forecasting option prices. The proposed model integrates classical machine learning and regression techniques to analyze patterns in high frequency trading data, capturing complex, non linear relationships. This predictive framework allows traders to anticipate shifts in option values, enhancing strategies for better market timing, risk management, and portfolio optimization. The model's adaptability, driven by real time data processing, makes it particularly effective in fast paced trading environments, where early detection of institutional behavior is crucial for gaining a competitive edge. Overall, this research contributes to the field of options trading by offering a strategic tool that detects early market signals, optimizing trading decisions based on predictive insights derived from residual trading patterns. This approach bridges the gap between conventional metrics and the subtle behaviors of institutional players, marking a significant advancement in options market analysis.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-21T22:47:49Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Carl von Havighorst</name>
+    </author>
+    <author>
+      <name>Vincil Bishop</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.01843v1</id>
+    <title>Optimizing Time Series Forecasting: A Comparative Study of Adam and Nesterov Accelerated Gradient on LSTM and GRU networks Using Stock Market data</title>
+    <updated>2024-09-28T08:35:19Z</updated>
+    <link href="https://arxiv.org/abs/2410.01843v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.01843v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Several studies have discussed the impact different optimization techniques in the context of time series forecasting across different Neural network architectures. This paper examines the effectiveness of Adam and Nesterov's Accelerated Gradient (NAG) optimization techniques on LSTM and GRU neural networks for time series prediction, specifically stock market time-series. Our study was done by training LSTM and GRU models with two different optimization techniques - Adam and Nesterov Accelerated Gradient (NAG), comparing and evaluating their performance on Apple Inc's closing price data over the last decade. The GRU model optimized with Adam produced the lowest RMSE, outperforming the other model-optimizer combinations in both accuracy and convergence speed. The GRU models with both optimizers outperformed the LSTM models, whilst the Adam optimizer outperformed the NAG optimizer for both model architectures. The results suggest that GRU models optimized with Adam are well-suited for practitioners in time-series prediction, more specifically stock price time series prediction producing accurate and computationally efficient models. The code for the experiments in this project can be found at https://github.com/AhmadMak/Time-Series-Optimization-Research Keywords: Time-series Forecasting, Neural Network, LSTM, GRU, Adam Optimizer, Nesterov Accelerated Gradient (NAG) Optimizer</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-28T08:35:19Z</published>
+    <arxiv:comment>12 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Ahmad Makinde</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.08742v1</id>
+    <title>DeepUnifiedMom: Unified Time-series Momentum Portfolio Construction via Multi-Task Learning with Multi-Gate Mixture of Experts</title>
+    <updated>2024-06-13T02:03:03Z</updated>
+    <link href="https://arxiv.org/abs/2406.08742v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.08742v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces DeepUnifiedMom, a deep learning framework that enhances portfolio management through a multi-task learning approach and a multi-gate mixture of experts. The essence of DeepUnifiedMom lies in its ability to create unified momentum portfolios that incorporate the dynamics of time series momentum across a spectrum of time frames, a feature often missing in traditional momentum strategies. Our comprehensive backtesting, encompassing diverse asset classes such as equity indexes, fixed income, foreign exchange, and commodities, demonstrates that DeepUnifiedMom consistently outperforms benchmark models, even after factoring in transaction costs. This superior performance underscores DeepUnifiedMom's capability to capture the full spectrum of momentum opportunities within financial markets. The findings highlight DeepUnifiedMom as an effective tool for practitioners looking to exploit the entire range of momentum opportunities. It offers a compelling solution for improving risk-adjusted returns and is a valuable strategy for navigating the complexities of portfolio management.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-13T02:03:03Z</published>
+    <arxiv:comment>21 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Joel Ong</name>
+    </author>
+    <author>
+      <name>Dorien Herremans</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.11686v1</id>
+    <title>Exploiting Distributional Value Functions for Financial Market Valuation, Enhanced Feature Creation and Improvement of Trading Algorithms</title>
+    <updated>2024-05-19T22:08:15Z</updated>
+    <link href="https://arxiv.org/abs/2405.11686v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.11686v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While research of reinforcement learning applied to financial markets predominantly concentrates on finding optimal behaviours, it is worth to realize that the reinforcement learning returns $G_t$ and state value functions themselves are of interest and play a pivotal role in the evaluation of assets. Instead of focussing on the more complex task of finding optimal decision rules, this paper studies and applies the power of distributional state value functions in the context of financial market valuation and machine learning based trading algorithms. Accurate and trustworthy estimates of the distributions of $G_t$ provide a competitive edge leading to better informed decisions and more optimal behaviour. Herein, ideas from predictive knowledge and deep reinforcement learning are combined to introduce a novel family of models called CDG-Model, resulting in a highly flexible framework and intuitive approach with minimal assumptions regarding underlying distributions. The models allow seamless integration of typical financial modelling pitfalls like transaction costs, slippage and other possible costs or benefits into the model calculation. They can be applied to any kind of trading strategy or asset class. The frameworks introduced provide concrete business value through their potential in market valuation of single assets and portfolios, in the comparison of strategies as well as in the improvement of market timing. They can positively impact the performance and enhance the learning process of existing or new trading algorithms. They are of interest from a scientific point-of-view and open up multiple areas of future research. Initial implementations and tests were performed on real market data. While the results are promising, applying a robust statistical framework to evaluate the models in general remains a challenge and further investigations are needed.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-19T22:08:15Z</published>
+    <arxiv:comment>22 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Colin D. Grab</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.14063v1</id>
+    <title>DiffSTOCK: Probabilistic relational Stock Market Predictions using Diffusion Models</title>
+    <updated>2024-03-21T01:20:32Z</updated>
+    <link href="https://arxiv.org/abs/2403.14063v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.14063v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we propose an approach to generalize denoising diffusion probabilistic models for stock market predictions and portfolio management. Present works have demonstrated the efficacy of modeling interstock relations for market time-series forecasting and utilized Graph-based learning models for value prediction and portfolio management. Though convincing, these deterministic approaches still fall short of handling uncertainties i.e., due to the low signal-to-noise ratio of the financial data, it is quite challenging to learn effective deterministic models. Since the probabilistic methods have shown to effectively emulate higher uncertainties for time-series predictions. To this end, we showcase effective utilisation of Denoising Diffusion Probabilistic Models (DDPM), to develop an architecture for providing better market predictions conditioned on the historical financial indicators and inter-stock relations. Additionally, we also provide a novel deterministic architecture MaTCHS which uses Masked Relational Transformer(MRT) to exploit inter-stock relations along with historical stock features. We demonstrate that our model achieves SOTA performance for movement predication and Portfolio management.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-21T01:20:32Z</published>
+    <arxiv:comment>Accepted for presentation to the 2024 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP 2024), Seoul, Korea</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Divyanshu Daiya</name>
+    </author>
+    <author>
+      <name>Monika Yadav</name>
+    </author>
+    <author>
+      <name>Harshit Singh Rao</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_4375142363424257466",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"ewma-trend-following-us-market\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n  \"economic_mechanism\": \"Filtering volatility-normalized returns through single or double moving average filters isolates persistent trend drift and low-frequency spectral mass while damping high-frequency noise and sudden volatility spikes. Sizing down or exiting during negative signal states protects equity capital during prolonged bear markets and macroeconomic contractions without relying on shorting or leverage.\",\n  \"falsification\": [\n    \"Strategy generates no statistically significant positive 4-factor alpha (Mkt-RF, SMB, HML, Mom) over the historical backtest.\",\n    \"Performance in the holdout period fails to outperform a static risk-matched equity portfolio with identical average market exposure.\",\n    \"Excess returns over the benchmark collapse once standard transaction costs (5 bps) or stress costs (10 bps) are incorporated.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2607.19497\"\n  ],\n  \"publication_date\": \"2026-07-21\",\n  \"universe\": [\n    \"US Equity Market Index (CRSP value-weighted)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"decimal daily returns\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"Volatility is estimated via trailing standard deviation over 33 trading days. Daily excess returns are normalized by trailing volatility (lagged 1 day). The trend signal is computed using moving averages of normalized returns (long minus short window for double moving average, or single moving average).\",\n  \"entry_rule\": \"Enter long when the trend signal is positive, setting equity weight to 1 (or proportional scaled weight).\",\n  \"exit_rule\": \"Exit to cash (earning the risk-free rate) when the trend signal is zero or negative.\",\n  \"sizing_rule\": \"For binary trials, allocate weight = 1 when signal > 0, else 0. For continuous trial, allocate weight = clip(0.5 + 0.5 * signal, 0, 1). Maximum allowable weight is 1.0 (no leverage).\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"exposure_matched\"\n  ],\n  \"primary_metric\": \"deflated_sharpe_ratio\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio (DSR) < 0.95 across all trials.\",\n    \"Holdout return fails to beat an exposure-matched buy-and-hold portfolio.\",\n    \"Holdout 4-factor alpha t-statistic < 2.0.\"\n  ],\n  \"max_trials\": 4,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"composite\",\n    \"primary\": \"trial_1_ls_250_20_binary\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0,\n    \"trials\": {\n      \"trial_1_ls_250_20_binary\": {\n        \"program\": {\n          \"vol\": [\"trailing_std\", \"mkt\", 33],\n          \"vol_lag\": [\"lag\", \"vol\", 1],\n          \"z\": [\"div\", \"mkt\", \"vol_lag\"],\n          \"ma_fast\": [\"trailing_mean\", \"z\", 20],\n          \"ma_slow\": [\"trailing_mean\", \"z\", 250],\n          \"signal\": [\"sub\", \"ma_fast\", \"ma_slow\"],\n          \"weight\": [\"gt\", \"signal\", 0]\n        }\n      },\n      \"trial_2_single_250_binary\": {\n        \"program\": {\n          \"vol\": [\"trailing_std\", \"mkt\", 33],\n          \"vol_lag\": [\"lag\", \"vol\", 1],\n          \"z\": [\"div\", \"mkt\", \"vol_lag\"],\n          \"signal\": [\"trailing_mean\", \"z\", 250],\n          \"weight\": [\"gt\", \"signal\", 0]\n        }\n      },\n      \"trial_3_single_125_binary\": {\n        \"program\": {\n          \"vol\": [\"trailing_std\", \"mkt\", 33],\n          \"vol_lag\": [\"lag\", \"vol\", 1],\n          \"z\": [\"div\", \"mkt\", \"vol_lag\"],\n          \"signal\": [\"trailing_mean\", \"z\", 125],\n          \"weight\": [\"gt\", \"signal\", 0]\n        }\n      },\n      \"trial_4_ls_250_20_clipped\": {\n        \"program\": {\n          \"vol\": [\"trailing_std\", \"mkt\", 33],\n          \"vol_lag\": [\"lag\", \"vol\", 1],\n          \"z\": [\"div\", \"mkt\", \"vol_lag\"],\n          \"ma_fast\": [\"trailing_mean\", \"z\", 20],\n          \"ma_slow\": [\"trailing_mean\", \"z\", 250],\n          \"signal\": [\"sub\", \"ma_fast\", \"ma_slow\"],\n          \"scaled\": [\"mul\", \"signal\", 0.5],\n          \"shifted\": [\"add\", \"scaled\", 0.5],\n          \"weight\": [\"clip\", \"shifted\", 0.0, 1.0]\n        }\n      }\n    }\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vOb2yIKVLlqWZKelzhn_MKTqRRzYfYmnKY38fF09egUT9chS5-B9zO7WtdK5fVe-o8GDddKkRLvUXLCPnb38dWSjBFt8hgV7nRbtTu6GgME1scftDOPl40Q8kdzqoGQsDp9aBrnCgaCbXYQnsvKD1sGvhAx0zJsYePx6xXV1nPDP07zC_wTx8yIEjDfu2RNmltV-JyW2ji"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4352
+   }
+  ],
+  "cached_content_token_count": 4352,
+  "candidates_token_count": 1534,
+  "prompt_token_count": 6871,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 6871
+   }
+  ],
+  "total_token_count": 8405
+ }
+}

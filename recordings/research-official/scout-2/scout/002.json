@@ -1,0 +1,31 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_17910354828860936641",
+     "args": {
+      "query": "abs:\"volatility targeting\" OR abs:\"volatility timing\"",
+      "since": "2022-01-01"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3tpPe8WUiEQ7rRP3mZ_x_7godaYT1M0ypXBEM7OVK0w8dYNZwMY0vVXO1bBpJNVHKJ1Aa5Vnus9dLCywxRr35TQSbY3fGfjZvnnXITuZqWsFtoJiR72C5UxuCfv9NjvzfTDXEy6NvJab3zsSdwNV5OjMAQ78Ya8ON4DZtCyMTAwWt7q4VDvUAnUyxxVWZHMU-JO1YT5fS9v"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 43,
+  "prompt_token_count": 3750,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3750
+   }
+  ],
+  "total_token_count": 3793
+ }
+}

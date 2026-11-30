@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/sN0fn2tXP722woR4RRhrMNIjqqE</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"equity" AND (abs:"moving average" OR abs:"crossover") AND abs:"returns")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22equity%22+AND+((abs:%22moving+average%22+OR+abs:%22crossover%22)+AND+abs:%22returns%22))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2605.17275v1</id>
+    <title>A Hybrid Gaussian Process Regression Framework for Stable Volatility-Covariance Estimation: Evidence from Global Equity Indices</title>
+    <updated>2026-05-17T05:52:54Z</updated>
+    <link href="https://arxiv.org/abs/2605.17275v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.17275v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurate forecasting of the Volatility-Covariance Matrix (VCV) is central to regulatory capital adequacy processes such as the Internal Capital Adequacy Assessment Process (ICAAP) and the Comprehensive Capital Analysis and Review (CCAR). Traditional econometric models, including GARCH-family and Exponentially Weighted Moving Average (EWMA) approaches, suffer from parametric rigidity, distributional assumptions, and numerical instability under stress, leading to systematic underestimation of tail risk. This paper proposes and validates a novel Hybrid Gaussian Process Regression-Historical Simulation (GPR-HS) framework for estimating Value-at-Risk (VaR) and Expected Shortfall (ES) across a diversified portfolio of seven major global equity indices. The framework decouples the VCV estimation problem: individual asset volatilities are modelled dynamically using Univariate GPR with a Matern 5/2 kernel, while inter-asset correlations are estimated via stable historical covariance. A key methodological contribution is the Aggressive Noise Initialization (ANI) strategy, which sets the initial White Noise kernel variance equal to the empirical variance of the training returns, ensuring Gram matrix positive-definiteness, regularization, and conservative, regulatory-compliant forecasts. Evaluated using an expanding window forward-chaining cross-validation scheme over June 2020 -June 2025, the GPR-HS framework achieves regulatory compliance in the majority of test splits; including a 100% ES pass rate at the portfolio level, while outperforming the static Historical VaR benchmark in 71.4% of univariate cases by Quadratic Loss and 100% of cases by violation count.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-17T05:52:54Z</published>
+    <arxiv:comment>Working paper. Replication code available at: https://colab.research.google.com/drive/1nrlSqmG10DNerNmEqGIh3EB9CcLWIgH9</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Ujjwala Vadrevu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.26063v1</id>
+    <title>A Volume-Price-Adjusted MACD Trading Strategy with Sensitivity Calibration for U.S. Equity Indices</title>
+    <updated>2026-04-28T18:59:42Z</updated>
+    <link href="https://arxiv.org/abs/2604.26063v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.26063v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Traditional moving average convergence divergence (MACD) trading rules are often constrained by signal lag and susceptibility to false signals. To address these limitations, this study develops a volume-price-adjusted MACD (VP-MACD) framework that incorporates volume, volatility, and intraday price structure into the conventional indicator, and introduces a sensitivity parameter to allow earlier trade entry and improve responsiveness to market movements. Using the S&amp;P 500, Nasdaq-100, and Dow Jones Industrial Average as representative U.S. equity indices, the model is calibrated over historical records from 2018 to 2022 and evaluated out of sample over 2023 to February 2026. The results indicate that the proposed framework generally delivers better economic performance than the baseline MACD strategy in terms of profitability, risk-adjusted return, and downside-risk control, while generating fewer but more selective trading signals. These findings suggest that incorporating additional market information into technical trading rules may enhance signal quality in U.S. equity index markets.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-28T18:59:42Z</published>
+    <arxiv:comment>33 pages, 10 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Luyun Lin</name>
+    </author>
+    <author>
+      <name>Lixing Lin</name>
+    </author>
+    <author>
+      <name>Zhen Zhang</name>
+    </author>
+    <author>
+      <name>Moxuan Zheng</name>
+    </author>
+    <author>
+      <name>Yiqing Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.10483v1</id>
+    <title>Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock Market Behavior</title>
+    <updated>2025-08-29T07:51:01Z</updated>
+    <link href="https://arxiv.org/abs/2509.10483v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.10483v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Through a novel approach, this paper shows that substantial change in stock market behavior has a statistically and economically significant impact on equity risk premium predictability both on in-sample and out-of-sample cases. In line with Auer's ''Bullish ratio'', a ''Bullish index'' is introduced to measure the changes in stock market behavior, which we describe through a ''fluctuation detrending moving average analysis'' (FDMAA) for returns. We consider 28 indicators. We find that a ''positive shock'' of the Bullish Index is closely related to strong equity risk premium predictability for forecasts based on macroeconomic variables for up to six months. In contrast, a ''negative shock'' is associated with strong equity risk premium predictability with adequate forecasts for up to nine months when based on technical indicators.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-29T07:51:01Z</published>
+    <arxiv:comment>36 pages, 69 references, 7 tables, 3 figures ; as prepared for Physica A</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Kuok Sin Un</name>
+    </author>
+    <author>
+      <name>Marcel Ausloos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.19401v2</id>
+    <title>An empirical study of market risk factors for Bitcoin</title>
+    <updated>2024-07-01T04:32:40Z</updated>
+    <link href="https://arxiv.org/abs/2406.19401v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.19401v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The study examines whether fama-french equity factors can effectively explain the idiosyncratic risk and return characteristics of Bitcoin. By incorporating Fama-french factors, the explanatory power of these factors on Bitcoin's excess returns over various moving average periods is tested through applications of several statistical methods. The analysis aims to determine if equity market factors are significant in explaining and modeling systemic risk in Bitcoin.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-24T23:03:19Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Shubham Singh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.04327v1</id>
+    <title>Empirical investigation of state-of-the-art mean reversion strategies for equity markets</title>
+    <updated>2019-09-10T07:16:40Z</updated>
+    <link href="https://arxiv.org/abs/1909.04327v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.04327v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent studies have shown that online portfolio selection strategies that exploit the mean reversion property can achieve excess return from equity markets. This paper empirically investigates the performance of state-of-the-art mean reversion strategies on real market data. The aims of the study are twofold. The first is to find out why the mean reversion strategies perform extremely well on well-known benchmark datasets, and the second is to test whether or not the mean reversion strategies work well on recent market data. The mean reversion strategies used in this study are the passive aggressive mean reversion (PAMR) strategy, the on-line moving average reversion (OLMAR) strategy, and the transaction cost optimization (TCO) strategies. To test the strategies, we use the historical prices of the stocks that constitute S\&amp;P 500 index over the period from 2000 to 2017 as well as well-known benchmark datasets. Our findings are that the well-known benchmark datasets favor mean reversion strategies, and mean reversion strategies may fail even in favorable market conditions, especially when there exist explicit or implicit transaction costs.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-10T07:16:40Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Seung-Hyun Moon</name>
+    </author>
+    <author>
+      <name>Yong-Hyuk Kim</name>
+    </author>
+    <author>
+      <name>Byung-Ro Moon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1206.1380v1</id>
+    <title>Forecasting Value-at-Risk with Time-Varying Variance, Skewness and Kurtosis in an Exponential Weighted Moving Average Framework</title>
+    <updated>2012-06-07T01:11:36Z</updated>
+    <link href="https://arxiv.org/abs/1206.1380v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1206.1380v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper provides an insight to the time-varying dynamics of the shape of the distribution of financial return series by proposing an exponential weighted moving average model that jointly estimates volatility, skewness and kurtosis over time using a modified form of the Gram-Charlier density in which skewness and kurtosis appear directly in the functional form of this density. In this setting VaR can be described as a function of the time-varying higher moments by applying the Cornish-Fisher expansion series of the first four moments. An evaluation of the predictive performance of the proposed model in the estimation of 1-day and 10-day VaR forecasts is performed in comparison with the historical simulation, filtered historical simulation and GARCH model. The adequacy of the VaR forecasts is evaluated under the unconditional, independence and conditional likelihood ratio tests as well as Basel II regulatory tests. The results presented have significant implications for risk management, trading and hedging activities as well as in the pricing of equity derivatives.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-06-07T01:11:36Z</published>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>A. Gabrielsen</name>
+    </author>
+    <author>
+      <name>P. Zagaglia</name>
+    </author>
+    <author>
+      <name>A. Kirchner</name>
+    </author>
+    <author>
+      <name>Z. Liu</name>
+    </author>
+  </entry>
+</feed>

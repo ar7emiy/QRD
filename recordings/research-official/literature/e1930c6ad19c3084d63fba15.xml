@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ESOeuFTfYDLRPTuPa6zd01il7hY</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"tactical asset allocation" OR abs:"volatility scaling")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22tactical+asset+allocation%22+OR+abs:%22volatility+scaling%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>15</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.27751v4</id>
+    <title>Market Regime-Based Multi-Asset Portfolio Optimization Using Nested Clustered Optimization for Tactical Asset Allocation</title>
+    <updated>2026-10-29T12:47:09Z</updated>
+    <link href="https://arxiv.org/abs/2610.27751v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.27751v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the interaction between market regime detection and Nested Clustered Optimization (NCO) for tactical asset allocation across heterogeneous multi-asset portfolios. The central empirical question is whether conditioning the NCO pipeline, encompassing covariance estimation, hierarchical clustering, and weight allocation, on latent market states genuinely enhances risk-adjusted performance, or conversely, whether estimation uncertainty within regime-filtered sub-samples induces severe turnover and performance drag. We implement a causal rolling Gaussian Hidden Markov Model (HMM) coupled with an adaptive rebalancing mechanism that distinguishes regime shifts from portfolio weight drift. The framework is evaluated on a monthly Indonesian multi-asset universe comprising sovereign bond yields (SBN), the LQ45 equity index, spot gold (XAU/IDR), foreign exchange (CNY/IDR), and Bitcoin (BTC/IDR) across a 56-month out-of-sample period (January 2021 to August 2025). Rigorous walk-forward backtesting reveals that standard regime-agnostic NCO achieves remarkable capital preservation and risk-adjusted efficiency, delivering a 29.97% cumulative return (5.78% annualized), a maximum drawdown of only 2.18%, a Calmar ratio of 2.65, and low monthly turnover of 5.41%. In contrast, conditioning NCO on an unconstrained HMM in a small multi-asset universe amplifies parameter estimation noise and induces excessive rebalancing (47 events; 24.58% average monthly turnover), which erodes net cumulative return to 1.60% and increases drawdown to 9.99%. These findings demonstrate that without explicit transition persistence or asymmetric downside objectives, regime-switching frameworks can degrade rather than improve clustered portfolio stability, establishing crucial empirical boundaries for machine learning asset allocation.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T07:13:17Z</published>
+    <arxiv:comment>12 pages, 6 figures, 7 tables. synchronized performance metrics. Code available at: https://github.com/obo-cloud/nco-regime-taa</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name> Supriadi</name>
+    </author>
+    <author>
+      <name>Bambang Siswoyo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.29692v2</id>
+    <title>Portfolio Risk Bounds without Cross-Asset Return Covariances: Distributional Fields from Language-Model Representations</title>
+    <updated>2026-11-05T19:38:51Z</updated>
+    <link href="https://arxiv.org/abs/2608.29692v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.29692v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Portfolio risk assessment ordinarily relies on reliable estimates of cross-asset return covariances, which are difficult to obtain in short, high-dimensional panels. We show that firm-level distribution-valued characteristics can instead provide one-sided certificates of portfolio risk. Under maintained links from characteristics to systematic exposures and from exposures to returns, multi-firm Wasserstein-2 dispersion yields a sharp upper bound on systematic portfolio variance and a corresponding bound for standardized returns. A weighted pairwise relaxation produces an objective that is convex under a checkable condition and requires marginal volatility scales but no cross-asset return covariances. With zero firm-specific slack, the common-map scale changes the certified variance reduction but not the normalized allocation, which depends only on observed information geometry. In a 100-firm panel from 2018-2022, only 0.09%-0.46% of portfolios across four prespecified capped reference populations have in-sample variance no greater than an allocation constructed from Qwen3-Embedding-8B news representations; the corresponding share for equal risk weighting is 28.3%-34.7%. The lower in-sample variance ranking relative to equal risk also appears across the reported frozen language-model representations. The framework therefore converts distribution-valued firm information into a coherent risk bound and an implementable allocation rule constructed without cross-asset return covariances.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T10:01:14Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Marcus Gawronsky</name>
+    </author>
+    <author>
+      <name>Chun-Sung Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.20293v1</id>
+    <title>Beyond Rough Volatility: Decoupling Memory and Scaling via a Generalized Langevin Equation</title>
+    <updated>2026-07-31T06:04:05Z</updated>
+    <link href="https://arxiv.org/abs/2609.20293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.20293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Borrowed from non-equilibrium statistical mechanics, the generalized Langevin equation (GLE) is imported as a framework for stochastic volatility to address the structural limitations of fractional Brownian motion (fBm), the standard engine of rough volatility. The fBm forces a single parameter to set two logically independent properties at once: how volatility scales and how it remembers. The GLE separates them using a memory kernel $K$, a potential $U$, and a noise covariance $C$. Memory becomes a measurable object, and an asymmetric potential supplies a lever on variance skew that the price-variance correlation cannot reach. Physical-measure tests on public datasets decisively reject two constrained corners of the class, a memoryless leverage effect and time-reversal symmetry, while the central rough scaling constraint is left identification-limited rather than refuted. The paper reports these limits honestly, and validation on industry-grade data remains a valuable direction. The risk-neutral construction and the joint SPX--VIX calibration will be developed in a companion paper.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-31T06:04:05Z</published>
+    <arxiv:comment>44 pages, 8 tables, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrey Itkin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.08500v3</id>
+    <title>Estimating the Stochastic Discount Factor from Option Prices and Predicting the Equity Premium</title>
+    <updated>2026-09-26T13:37:07Z</updated>
+    <link href="https://arxiv.org/abs/2607.08500v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.08500v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a stochastic discount factor (SDF) scaled by time-varying volatility. By utilizing prices and market data implied solely from S\&amp;P 500 options, the proposed framework recovers a stable, non-monotonic SDF that captures the pure forward-looking expectations of market participants while mitigating observation noise. Our empirical analysis reveals that the SDF exhibits a distinctive hump on the shallow put side, which transitions into a more clearly defined W-shape as the time to maturity increases, identifying maturity as a key factor influencing the intensity of the central hump. We show that this structural feature can be theoretically rationalized by stochastic volatility dynamics under a constant market price of risk. The equity premium derived from the time-varying volatility scaled SDF demonstrates superior out-of-sample predictive performance relative to existing benchmarks, such as the Martin bounds.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-09T13:59:19Z</published>
+    <arxiv:comment>34 page, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Kenichiro Shiraya</name>
+    </author>
+    <author>
+      <name>Tomohisa Yamakami</name>
+    </author>
+    <author>
+      <name>Akira Yamazaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.09478v1</id>
+    <title>Volatility Forecasting and Return Prediction under Market Regimes: Evidence from High-Frequency Chinese Equity Data</title>
+    <updated>2026-06-08T13:36:57Z</updated>
+    <link href="https://arxiv.org/abs/2606.09478v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.09478v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study investigates whether regime-dependent volatility forecasting and machine-learning-based return prediction can be jointly integrated to improve both statistical forecasting performance and economic strategy outcomes in equity markets. Using high-frequency CSI 300 Index data from 2005 to 2023, a sequential twostage framework is developed. In the first stage, realized volatility is modeled using regime-augmented HARQ specifications combined with Markov-switching GJR-GARCH filtering to capture long-memory dynamics, asymmetry, and structural market regimes. In the second stage, volatility forecasts, regime indicators, and return-related predictors are incorporated into an XGBoost return-prediction model estimated through a strictly walk-forward out-of-sample procedure. The empirical results demonstrate that regime-aware volatility forecasting consistently outperforms baseline HARQ models across forecast evaluation metrics and is generally supported by formal forecast comparison tests. In contrast, return predictability remains weak, state-dependent, and concentrated primarily in low-volatility regimes. Although naive predictive trading strategies generally fail after accounting for realistic transaction costs, carefully designed implementations incorporating volatility scaling, low-volatility gating, threshold calibration, and turnover controls can improve defensive economic performance. The findings suggest that the practical value of predictive systems in financial markets may depend less on generating strong unconditional return forecasts and more on transforming weak state-dependent signals into economically robust portfolio allocation rules. Overall, the study contributes by integrating econometric volatility modeling, regime classification, machine-learning return prediction, and implementation realism within a unified framework.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-08T13:36:57Z</published>
+    <arxiv:comment>41 pages, 16 figures, 21 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Xinyue Fang</name>
+    </author>
+    <author>
+      <name>Robert Ślepaczuk</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.27848v1</id>
+    <title>Regime-Based Portfolio Allocation Using Hidden Markov Models and Reinforcement Learning</title>
+    <updated>2026-05-27T02:04:31Z</updated>
+    <link href="https://arxiv.org/abs/2605.27848v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.27848v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study develops a regime-aware portfolio allocation framework that integrates Markov switching models with Reinforcement Learning (RL) to dynamically allocate across equities (SPY), long-term Treasuries (TLT), and gold (GLD). Using daily ETF data from 2004-2025, we first characterize market behavior through a discrete Markov chain and then estimate a three-state Gaussian Hidden Markov Model (HMM) selected by the Bayesian Information Criterion (BIC). The estimated regimes-low-volatility, transitional, and high-volatility-exhibit strong persistence and state-dependent return dynamics consistent with recent findings on nonlinear market states (Ardia et al., 2024; Gupta &amp; Pierdzioch, 2023). State-conditional analysis shows that SPY dominates in stable regimes, while TLT and GLD provide protection during stressed periods, motivating regime-conditioned allocation rules.
+  We evaluate rule-based rotation and RL-driven strategies using a 30% out-of-sample test window with a one-day execution lag to avoid look-ahead bias. Both HMM-based allocations outperform a passive SPY benchmark, while the RL policy achieves the highest risk-adjusted performance, delivering the strongest Sharpe ratio and materially lower drawdowns, yet remains fully interpretable through discrete regime-dependent actions. Sensitivity analysis confirms the robustness of the three-state specification relative to two-state alternatives. Overall, the results demonstrate that RL can systematically enhance HMM-based regime detection, providing a transparent, adaptive, and empirically grounded framework for tactical asset allocation. The combined HMM-RL system provides a transparent, rules-based approach to tactical allocation that improves risk-adjusted performance relative to standard benchmark strategies.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-27T02:04:31Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Ajay Kumar Verma</name>
+    </author>
+    <author>
+      <name>Nunik Srikandi Putri</name>
+    </author>
+    <author>
+      <name>Neo Paul Lesupi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.25217v1</id>
+    <title>Modeling and Forecasting Tail Risk Spillovers: A Component-Based CAViaR Approach</title>
+    <updated>2026-03-26T09:17:14Z</updated>
+    <link href="https://arxiv.org/abs/2603.25217v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.25217v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a new extension of the Conditional Autoregressive Value at Risk (CAViaR) model aimed at improving tail risk forecasting across assets. The proposed component-based model, CAViaR with Spillover Effects (CAViaR-SE), decomposes the conditional Value at Risk into a proper-risk component and a spillover component driven by a linear combination of tail risks from influential assets. These assets are selected via a recursive partial correlation algorithm, allowing multiple spillover sources with minimal parameterization. The spillover component acts as a predictable quantile shifter, directly affecting the conditional quantile dynamics rather than the volatility scale. Empirical results on Dow Jones Industrial Average stocks show that spillover effects account for a substantial share of total tail risk and significantly improve out-of-sample tail risk forecasts. Backtesting procedures, together with Model Confidence Set (MCS) analysis, confirm that CAViaR-SE provides well-calibrated risk measures and statistically superior forecasts compared to standard and augmented CAViaR models.</summary>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-26T09:17:14Z</published>
+    <arxiv:comment>22 pages, 8 tables, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.RM"/>
+    <author>
+      <name>Demetrio Lacava</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.12587v1</id>
+    <title>Dynamic allocation: extremes, tail dependence, and regime Shifts</title>
+    <updated>2025-06-14T17:49:04Z</updated>
+    <link href="https://arxiv.org/abs/2506.12587v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.12587v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>By capturing outliers, volatility clustering, and tail dependence in the asset return distribution, we build a sophisticated model to predict the downside risk of the global financial market. We further develop a dynamic regime switching model that can forecast real-time risk regime of the market. Our GARCH-DCC-Copula risk model can significantly improve both risk- and alpha-based global tactical asset allocation strategies. Our risk regime has strong predictive power of quantitative equity factor performance, which can help equity investors to build better factor models and asset allocation managers to construct more efficient risk premia portfolios.</summary>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-14T17:49:04Z</published>
+    <arxiv:comment>68 pages</arxiv:comment>
+    <arxiv:primary_category term="econ.EM"/>
+    <author>
+      <name>Yin Luo</name>
+    </author>
+    <author>
+      <name>Sheng Wang</name>
+    </author>
+    <author>
+      <name>Javed Jussa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.11499v2</id>
+    <title>Tactical Asset Allocation with Macroeconomic Regime Detection</title>
+    <updated>2025-03-21T12:36:28Z</updated>
+    <link href="https://arxiv.org/abs/2503.11499v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.11499v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper extends the tactical asset allocation literature by incorporating regime modeling using techniques from machine learning. We propose a novel model that classifies current regimes, forecasts the distribution of future regimes, and integrates these forecasts with the historical performance of individual assets to optimize portfolio allocations. Utilizing a macroeconomic data set from the FRED-MD database, our approach employs a modified k-means algorithm to ensure consistent regime classification over time. We then leverage these regime predictions to estimate expected returns and volatilities, which are subsequently mapped into portfolio allocations using various sizing schemes. Our method outperforms traditional benchmarks such as equal-weight, buy-and-hold, and random regime models. Additionally, we are the first to apply a regime detection model from a large macroeconomic dataset to tactical asset allocation, demonstrating significant improvements in portfolio performance. Our work presents several key contributions, including a novel data-driven regime detection algorithm tailored for uncertainty in forecasted regimes and applying the FRED-MD data set for tactical asset allocation.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-14T15:26:10Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Daniel Cunha Oliveira</name>
+    </author>
+    <author>
+      <name>Dylan Sandfelder</name>
+    </author>
+    <author>
+      <name>André Fujita</name>
+    </author>
+    <author>
+      <name>Xiaowen Dong</name>
+    </author>
+    <author>
+      <name>Mihai Cucuringu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.11294v1</id>
+    <title>Network Momentum across Asset Classes</title>
+    <updated>2023-08-22T09:15:43Z</updated>
+    <link href="https://arxiv.org/abs/2308.11294v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.11294v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the concept of network momentum, a novel trading signal derived from momentum spillover across assets. Initially observed within the confines of pairwise economic and fundamental ties, such as the stock-bond connection of the same company and stocks linked through supply-demand chains, momentum spillover implies a propagation of momentum risk premium from one asset to another. The similarity of momentum risk premium, exemplified by co-movement patterns, has been spotted across multiple asset classes including commodities, equities, bonds and currencies. However, studying the network effect of momentum spillover across these classes has been challenging due to a lack of readily available common characteristics or economic ties beyond the company level. In this paper, we explore the interconnections of momentum features across a diverse range of 64 continuous future contracts spanning these four classes. We utilise a linear and interpretable graph learning model with minimal assumptions to reveal the intricacies of the momentum spillover network. By leveraging the learned networks, we construct a network momentum strategy that exhibits a Sharpe ratio of 1.5 and an annual return of 22%, after volatility scaling, from 2000 to 2022. This paper pioneers the examination of momentum spillover across multiple asset classes using only pricing data, presents a multi-asset investment strategy based on network momentum, and underscores the effectiveness of this strategy through robust empirical analysis.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-22T09:15:43Z</published>
+    <arxiv:comment>27 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Xingyue Pu</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+    <author>
+      <name>Xiaowen Dong</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.13665v3</id>
+    <title>Deep Learning for Portfolio Optimization</title>
+    <updated>2021-01-23T18:19:33Z</updated>
+    <link href="https://arxiv.org/abs/2005.13665v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.13665v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We adopt deep learning models to directly optimise the portfolio Sharpe ratio. The framework we present circumvents the requirements for forecasting expected returns and allows us to directly optimise portfolio weights by updating model parameters. Instead of selecting individual assets, we trade Exchange-Traded Funds (ETFs) of market indices to form a portfolio. Indices of different asset classes show robust correlations and trading them substantially reduces the spectrum of available assets to choose from. We compare our method with a wide range of algorithms with results showing that our model obtains the best performance over the testing period, from 2011 to the end of April 2020, including the financial instabilities of the first quarter of 2020. A sensitivity analysis is included to understand the relevance of input features and we further study the performance of our approach under different cost rates and different risk levels via volatility scaling.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-27T21:28:43Z</published>
+    <arxiv:comment>12 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Zihao Zhang</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+    <arxiv:doi>10.3905/jfds.2020.1.042</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3905/jfds.2020.1.042" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.10107v1</id>
+    <title>Deep Reinforcement Learning for Trading</title>
+    <updated>2019-11-22T16:10:45Z</updated>
+    <link href="https://arxiv.org/abs/1911.10107v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.10107v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We adopt Deep Reinforcement Learning algorithms to design trading strategies for continuous futures contracts. Both discrete and continuous action spaces are considered and volatility scaling is incorporated to create reward functions which scale trade positions based on market volatility. We test our algorithms on the 50 most liquid futures contracts from 2011 to 2019, and investigate how performance varies across different asset classes including commodities, equity indices, fixed income and FX markets. We compare our algorithms against classical time series momentum strategies, and show that our method outperforms such baseline models, delivering positive profits despite heavy transaction costs. The experiments show that the proposed algorithms can follow large market trends without changing positions and can also scale down, or hold, through consolidation periods.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-22T16:10:45Z</published>
+    <arxiv:comment>16 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Zihao Zhang</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1904.04912v3</id>
+    <title>Enhancing Time Series Momentum Strategies Using Deep Neural Networks</title>
+    <updated>2020-09-27T14:23:03Z</updated>
+    <link href="https://arxiv.org/abs/1904.04912v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.04912v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While time series momentum is a well-studied phenomenon in finance, common strategies require the explicit definition of both a trend estimator and a position sizing rule. In this paper, we introduce Deep Momentum Networks -- a hybrid approach which injects deep learning based trading rules into the volatility scaling framework of time series momentum. The model also simultaneously learns both trend estimation and position sizing in a data-driven manner, with networks directly trained by optimising the Sharpe ratio of the signal. Backtesting on a portfolio of 88 continuous futures contracts, we demonstrate that the Sharpe-optimised LSTM improved traditional methods by more than two times in the absence of transactions costs, and continue outperforming when considering transaction costs up to 2-3 basis points. To account for more illiquid assets, we also propose a turnover regularisation term which trains the network to factor in costs at run-time.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-09T21:06:55Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>The Journal of Financial Data Science, Fall 2019</arxiv:journal_ref>
+    <author>
+      <name>Bryan Lim</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1602.03011v2</id>
+    <title>Unravelling the trading invariance hypothesis</title>
+    <updated>2016-09-21T08:37:40Z</updated>
+    <link href="https://arxiv.org/abs/1602.03011v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1602.03011v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We confirm and substantially extend the recent empirical result of Andersen et al. \cite{Andersen2015}, where it is shown that the amount of risk $W$ exchanged in the E-mini S\&amp;P futures market (i.e. price times volume times volatility) scales like the 3/2 power of the number of trades $N$. We show that this 3/2-law holds very precisely across 12 futures contracts and 300 single US stocks, and across a wide range of time scales. However, we find that the "trading invariant" $I=W/N^{3/2}$ proposed by Kyle and Obizhaeva is in fact quite different for different contracts, in particular between futures and single stocks. Our analysis suggests $I/{\cal C}$ as a more natural candidate, where $\cal C$ is the average spread cost of a trade, defined as the average of the trade size times the bid-ask spread. We also establish two more complex scaling laws for the volatility $σ$ and the traded volume $V$ as a function of $N$, that reveal the existence of a characteristic number of trades $N_0$ above which the expected behaviour $σ\sim \sqrt{N}$ and $V \sim N$ hold, but below which strong deviations appear, induced by the size of the~tick.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-02-09T14:55:13Z</published>
+    <arxiv:comment>11 pages, 9 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Michael Benzaquen</name>
+    </author>
+    <author>
+      <name>Jonathan Donier</name>
+    </author>
+    <author>
+      <name>Jean-Philippe Bouchaud</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/physics/0506101v1</id>
+    <title>Underlying Dynamics of Typical Fluctuations of an Emerging Market Price Index: The Heston Model from Minutes to Months</title>
+    <updated>2005-06-10T14:56:19Z</updated>
+    <link href="https://arxiv.org/abs/physics/0506101v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/physics/0506101v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We investigate the Heston model with stochastic volatility and exponential tails as a model for the typical price fluctuations of the Brazilian São Paulo Stock Exchange Index (IBOVESPA). Raw prices are first corrected for inflation and a period spanning 15 years characterized by memoryless returns is chosen for the analysis. Model parameters are estimated by observing volatility scaling and correlation properties. We show that the Heston model with at least two time scales for the volatility mean reverting dynamics satisfactorily describes price fluctuations ranging from time scales larger than 20 minutes to 160 days. At time scales shorter than 20 minutes we observe autocorrelated returns and power law tails incompatible with the Heston model. Despite major regulatory changes, hyperinflation and currency crises experienced by the Brazilian market in the period studied, the general success of the description provided may be regarded as an evidence for a general underlying dynamics of price fluctuations at intermediate mesoeconomic time scales well approximated by the Heston model. We also notice that the connection between the Heston model and Ehrenfest urn models could be exploited for bringing new insights into the microeconomic market mechanics.</summary>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-06-10T14:56:19Z</published>
+    <arxiv:comment>20 pages, 9 figures, to appear in Physica A</arxiv:comment>
+    <arxiv:primary_category term="physics.soc-ph"/>
+    <arxiv:journal_ref>Physica A 361 272-288 (2006)</arxiv:journal_ref>
+    <author>
+      <name>Renato Vicente</name>
+    </author>
+    <author>
+      <name>Charles M. de Toledo</name>
+    </author>
+    <author>
+      <name>Vitor B. P. Leite</name>
+    </author>
+    <author>
+      <name>Nestor Caticha</name>
+    </author>
+    <arxiv:doi>10.1016/j.physa.2005.06.095</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physa.2005.06.095" title="doi"/>
+  </entry>
+</feed>

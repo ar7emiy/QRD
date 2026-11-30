@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_14321205755632702127",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"technical trading\" OR abs:\"technical analysis\" OR abs:\"trading rule\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vLuXUf6PVQSGtU3oZgWRVeB6jsn4QaWyNH3zLZLDxk0MsoTo38pMInS-41HlvrT3550cmP-BzorX54-dUiR-UBRL5UJ9SBOWBOlkkvHr4pGoKVYaFohSqzv3RjEeccPCvCloMKMdbmRWCxyvfpCT4tDXYcmSX2W0DkFiuiHShMsOM98HSN_fPwA84ZmkqBS7hbVt0KQGPO"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 22945
+   }
+  ],
+  "cached_content_token_count": 22945,
+  "candidates_token_count": 47,
+  "prompt_token_count": 26641,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 26641
+   }
+  ],
+  "total_token_count": 26688
+ }
+}

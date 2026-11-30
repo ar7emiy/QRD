@@ -1,0 +1,30 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_955713917612277602",
+     "args": {
+      "arxiv_id": "2603.01820"
+     },
+     "name": "paper_text"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3umoN_-IY4pctP-_nPJ_Iur4QBKdc2KY23GEAC7-b8IwyHOC0Pg4vPG3B3Qy9IlZUiEtt3FvGHHV05jJK0IV-DaP9ydx1RrCAmjawqSav5cYm7mvTnxvCZGZhaXpyJe3vGiuqEJV5GEbeePTPRoXZ_6H79Qr3voXhfOImjHX3CKXOO-2ohyYwjydEKb9bmIwX_CHl1Q9v1-"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 27,
+  "prompt_token_count": 1547,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 1547
+   }
+  ],
+  "total_token_count": 1574
+ }
+}

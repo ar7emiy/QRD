@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_11277788849127486719",
+     "args": {
+      "spec_json": "{\n  \"idea_id\": \"lookback-straddle-trend-exposure\",\n  \"version\": 1,\n  \"origin\": \"independent\",\n  \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n  \"economic_mechanism\": \"Lookback straddles replicate maximum/minimum price drift filters that capture path-dependent directional trends. In an unlevered equity portfolio, mapping the straddle delta into an equity allocation scales market exposure up during sustained upward trends and cuts exposure to cash/T-bills during severe drawdowns, mitigating left-tail risk while capturing upside drift.\",\n  \"falsification\": [\n    \"The lookback straddle timing filter fails to beat passive buy-and-hold on Sharpe ratio or maximum drawdown over the full historical period.\",\n    \"The strategy fails to produce positive factor-adjusted alpha against a static exposure-matched benchmark of equity and T-bills after trading costs.\",\n    \"The Deflated Sharpe Ratio falls below 0.95 or probability of backtest overfitting exceeds 0.20.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2507.15876\"\n  ],\n  \"publication_date\": \"2025-07-17\",\n  \"universe\": [\n    \"US broad equity market (CRSP value-weighted)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"daily total returns (decimal)\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"For a set of lookback horizons N, compute the directional price drift relative to trailing volatility. Because option-pricing cumulative normal operations (Phi) and running extremum operations are not primitive ops in the engine's building blocks, the normalized trend drift is adapted as trailing compounding returns over horizon n divided by trailing volatility scaled by sqrt(n), clipped to [-1, 1], and averaged across lookbacks to form composite trend score F_t.\",\n  \"entry_rule\": \"When composite score F_t > -1, allocate an equity weight w_{t+1} = max(0, min(1, (F_t + 1)/2)) into the market index, with 1 - w_{t+1} in T-bills.\",\n  \"exit_rule\": \"When composite score F_t drops to -1 or below, equity weight w_{t+1} = 0, fully transitioning to T-bills.\",\n  \"sizing_rule\": \"Continuous linear allocation w_{t+1} = min(1, max(0, (F_t + 1) / 2)) where F_t is the horizon-ensemble average trend score.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"exposure_matched_t_bills\"\n  ],\n  \"primary_metric\": \"Sharpe ratio net of transaction costs\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio < 0.95\",\n    \"Probability of backtest overfitting (PBO) > 0.20\",\n    \"Holdout return fails to beat exposure-matched benchmark\",\n    \"Factor alpha t-statistic < 2.0\"\n  ],\n  \"max_trials\": 3,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"time_series_momentum\",\n    \"trials\": {\n      \"stt_ensemble\": {\n        \"lookback_days\": 60\n      },\n      \"ltt_single\": {\n        \"lookback_days\": 500\n      },\n      \"combined_trend\": {\n        \"lookback_days\": 120\n      }\n    },\n    \"primary\": \"stt_ensemble\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}"
+     },
+     "name": "validate_spec"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vivd9RmVMAcq8g332K_lHjWunihv3gs7vdozIEijBPEt5IlTrbF4zvnoYyEa1AvKSRzRRq7Y5OLjWFScku_FzChDVQeGkH9Mtw2DOU95dws1_nQgvdOOZj0cnAYjvzEY0OMeGry9B-aZ6VJBNiGY_DA4AbRMi0Nz2DKKRx9hqcX-pB785rru1j1FO3II_BegFJUgTvhqId"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4291
+   }
+  ],
+  "cached_content_token_count": 4291,
+  "candidates_token_count": 1104,
+  "prompt_token_count": 6810,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 6810
+   }
+  ],
+  "total_token_count": 7914
+ }
+}

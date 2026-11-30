@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.5-flash-lite",
+ "content": {
+  "parts": [
+   {
+    "text": "STUDY market-tsmom-kernel-0656449d VERDICT reject\nalpha_t_stat = 0.587, needs >= 2.0\nholdout_vs_exposure_matched = -0.164, needs > 0 (Sharpe difference)",
+    "thought_signature": "EpYBCpMBAVjVB3tgyBDBucKDWanGJO4Q6M9Zs3r1A4igD07AO-rFkEvpIZCubEAP1wSkr5Fevek45mt4RxU9CzMHH1dsunMX5EHAIrmmyo9v-zIO8xje-Ylm8hk1cBNYcoe1q9KjbNrlEZBIyveo4Rwg1W55ps0tI6clsJr5LCZoGQHDgAHV8f4e1W6zaTbyT34gB_YG5d7l"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 66,
+  "prompt_token_count": 869,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 869
+   }
+  ],
+  "total_token_count": 935
+ }
+}

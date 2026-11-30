@@ -1,0 +1,31 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"searches\": [\n    \"abs:\\\"market timing\\\" OR abs:\\\"time series momentum\\\"\",\n    \"abs:\\\"volatility targeting\\\" OR abs:\\\"volatility timing\\\"\",\n    \"abs:\\\"moving average\\\" OR abs:\\\"trend following\\\"\",\n    \"abs:\\\"drawdown\\\" OR abs:\\\"stop loss\\\" OR abs:\\\"stop-loss\\\"\",\n    \"abs:\\\"turn of the month\\\" OR abs:\\\"calendar anomaly\\\" OR abs:\\\"seasonal\\\" OR abs:\\\"day of the week\\\"\",\n    \"abs:\\\"market timing\\\" AND (abs:\\\"moving average\\\" OR abs:\\\"momentum\\\" OR abs:\\\"drawdown\\\")\",\n    \"abs:\\\"equity premium\\\" AND (abs:\\\"timing\\\" OR abs:\\\"predictability\\\" OR abs:\\\"forecast\\\")\",\n    \"abs:\\\"stop-loss\\\" OR abs:\\\"stop loss\\\" OR abs:\\\"trailing stop\\\"\",\n    \"abs:\\\"momentum\\\" AND abs:\\\"crash\\\"\",\n    \"abs:\\\"timing\\\" AND abs:\\\"equity\\\" AND (abs:\\\"moving average\\\" OR abs:\\\"volatility\\\")\"\n  ],\n  \"shortlist\": [\n    {\n      \"arxiv_id\": \"2611.15646\",\n      \"why\": \"Investigates market-level time series momentum response curves where historical rolling average returns predict future single-market returns, directly implementable as binary or continuous exposure weights for the US stock market versus T-bills.\"\n    },\n    {\n      \"arxiv_id\": \"2607.01550\",\n      \"why\": \"Studies the performance, signal look-back speed, and decay of systematic trend-following rules across lookbacks; its rule formulations map directly to time-series trend-following strategies on the US equity index.\"\n    },\n    {\n      \"arxiv_id\": \"2611.15657\",\n      \"why\": \"Documents five calendar seasonality anomalies across equity and futures markets that predict returns beyond momentum and carry; testable using desk calendar inputs (day of month, month, weekday) on US equity total return.\"\n    },\n    {\n      \"arxiv_id\": \"2606.20145\",\n      \"why\": \"Refines volatility forecasts and risk-scaling by conditioning on trailing price trend strength (quadratic polynomials of recent trend); directly testable as a volatility-timing / exposure-scaling rule on the daily US stock market index.\"\n    },\n    {\n      \"arxiv_id\": \"2603.01820\",\n      \"why\": \"Evaluates end-to-end volatility-targeted Sharpe ratio optimization and benchmarks against simple AR(1) return-predictability and volatility scaling rules on daily return data, testable as a single-asset volatility-targeting equity timing strategy.\"\n    },\n    {\n      \"arxiv_id\": \"2507.15876\",\n      \"why\": \"Examines short- versus long-term trend-following breakout and momentum signals and their optimal blending; directly testable out-of-sample by allocating between US equity index and T-bills using trailing look-back windows.\"\n    }\n  ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3tVRFEu6-Uq00MN7JxPPgxhSXhhE4GpAjC9MjIcTGQTcJK5npyocCxI8aeFWBYdfBjxbnTAirAYa9lF7MYcbx11SC3LjWBfcsZt1zOwwQbCLQK9rMMkl4Bjci5m9Kucd00R2TQkqV0tL6lZyRtu6UHuxlah54TvP_0U2MEJh9CfHDMBbfEjeQ2NEHZHjoz9BZyxerRRBFsx"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 31390
+   }
+  ],
+  "cached_content_token_count": 31390,
+  "candidates_token_count": 709,
+  "prompt_token_count": 33687,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 33687
+   }
+  ],
+  "total_token_count": 34396
+ }
+}

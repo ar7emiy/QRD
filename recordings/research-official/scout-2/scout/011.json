@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_5109279451677058146",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"trend\" AND abs:\"volatility\" AND abs:\"trading strategy\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vK0XCK5CGfH4P4WeIi9A1udiExDUlmV6tM0dQ8wuXxO_VvMIr6U7Pfmu_Jlrasa0EcbF-X236zsto0DivOeDmQBaY1Q8phxH6k3xKdsw_13b7ZWW0Wdq47j_P5NOranIN5UDjw_giyh9DFyX3Cg2z8a6W7kmK2e1a4Q9jniESVFGvoFLltGiNBhwgkntT6v5D-FN75p16F"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 22062
+   }
+  ],
+  "cached_content_token_count": 22062,
+  "candidates_token_count": 46,
+  "prompt_token_count": 24985,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 24985
+   }
+  ],
+  "total_token_count": 25031
+ }
+}

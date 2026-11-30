@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"narration\": \"Can normalizing daily returns by volatility improve trend-following rules on the U.S. stock market? Let us test the backtest.\",\n   \"on_screen\": \"EWMA Volatility-Normalized Trend-Following on US Equities\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"The idea scales excess returns by realized volatility before calculating moving averages, aiming to prevent volatile shocks from distorting signals.\",\n   \"on_screen\": \"Normalize excess returns by recent volatility before trend filtering\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_t = \\\\frac{r_{excess, t}}{\\\\sigma_{t-1}}\",\n   \"narration\": \"First, excess market return over cash is divided by its trailing standard deviation over thirty-three days, lagged by one day.\",\n   \"on_screen\": \"Volatility-Normalized Excess Return\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"S_t = \\\\text{MA}_{250}(z) - \\\\text{MA}_{20}(z)\",\n   \"narration\": \"The primary signal subtracts a twenty-day moving average of normalized returns from a two-hundred-fifty-day moving average.\",\n   \"on_screen\": \"Primary Trend Signal\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"When the signal is positive, invest entirely in the market at close. When non-positive, move to cash, accounting for a five basis point cost.\",\n   \"on_screen\": \"Binary allocation: 100% equity when positive, otherwise cash\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"narration\": \"In the nine-year holdout from 2016 through 2025, the strategy delivered a Sharpe ratio of 0.14, while buy and hold achieved 0.7.\",\n   \"on_screen\": \"Holdout growth of $1 from 2016 to 2025\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"narration\": \"The strategy held an average weight of 0.45 in equities, but an exposure-matched benchmark yielded a holdout Sharpe ratio of 0.7.\",\n   \"on_screen\": \"Average market weight was 0.45\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"narration\": \"The strategy failed three out of five checks. The Deflated Sharpe Ratio was 0.786, with four trials run and four trials charged.\",\n   \"on_screen\": \"Gate checks: 2 passed, 3 failed\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"narration\": \"We reject the strategy. Annualized four-factor alpha was negative 0.0181 with a t-statistic of negative 1.17, underperforming exposure-matched cash.\",\n   \"on_screen\": \"Verdict: Reject\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3sEko7RCSKuJhOyZHuxm1jQuIa9lmksJbyKysvPhxK9rrjCxQ45XtKR554LAOz3aaKdNG7ej_1tZMeyuWhO9XgjvMZbWNTYrqzyrQrGkukxjubiKdRBMAsXbVZu5lilKtQW4ZyZlyTMZYicNb8IIfLDOG0856hwJnXPArAk7ezuM0rqXkRdVHkOo48xq_T6hHAXlHs79fIi"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 735,
+  "prompt_token_count": 4282,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4282
+   }
+  ],
+  "total_token_count": 5017
+ }
+}

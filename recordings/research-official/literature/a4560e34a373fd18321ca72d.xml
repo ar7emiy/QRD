@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-25T12:21:09Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2611.15646" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2611.15646</identifier>
+        <datestamp>2026-11-13</datestamp>
+            <setSpec>q-fin:q-fin:MF</setSpec>
+            <setSpec>q-fin:q-fin:PM</setSpec>
+            <setSpec>q-fin:q-fin:ST</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2611.15646</id>
+        <created>2026-11-11</created>
+            <updated>2026-11-13</updated>
+        <authors>
+                <author>
+                    <keyname>Butler</keyname>
+                        <forenames>Andrew</forenames>
+                </author>
+                <author>
+                    <keyname>Zawadzki</keyname>
+                        <forenames>Maciej</forenames>
+                </author>
+                <author>
+                    <keyname>Butler</keyname>
+                        <forenames>Adam</forenames>
+                </author>
+        </authors>
+        <title>Idiosyncratic Market Effects in Global Time Series Momentum</title>
+            <categories>q-fin.MF q-fin.PM q-fin.ST</categories>
+            <license>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</license>
+            <abstract>Time series momentum is a pervasive explanatory factor in financial markets whereby a market&#39;s recent historical average return positively predicts future returns. Recent applications of statistical learning augment the traditional linear model definition with a more descriptive global nonlinear factor model. We extend the work of \citet{MoskowitzNonlinear} and demonstrate that models fit at the individual market level exhibit response curves that are distinct from the global factor model. We highlight the heterogeneity of forward market returns as a function of time series momentum and provide a framework that enables each feature-market pair to express its unique prediction behaviour. Empirical results demonstrate that, despite substantially smaller sample sizes, fitting nonlinear models to individual markets is a robust and often overlooked modelling approach that can result in a marginal improvement in out-of-sample performance.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

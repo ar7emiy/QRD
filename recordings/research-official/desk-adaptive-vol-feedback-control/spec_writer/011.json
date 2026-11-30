@@ -1,0 +1,37 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_3193289339629726329",
+     "args": {
+      "name": "ff_us_market_daily"
+     },
+     "name": "describe_dataset"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3suX1pIk3p0R8X0rzS1pZ9FgmRPVLkLrhY-JScbu-blaIcXkwoNHxLS4Gc6WQPMT55-B8HFMgyXgyik1DzlqLdhJwtYGgmvREdJiXEQ-03pclRI3prhWfWJfmt2SrYexFZIMW4KPcqBs6-zcJR0FHHgPGN3Aym5FFkHPcILhMc0kImVNW6zBQbtbNmekXRnHegJWvpU4JoB"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3699
+   }
+  ],
+  "cached_content_token_count": 3699,
+  "candidates_token_count": 22,
+  "prompt_token_count": 7014,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 7014
+   }
+  ],
+  "total_token_count": 7036
+ }
+}

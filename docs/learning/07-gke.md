@@ -1,7 +1,7 @@
 # Google Kubernetes Engine (GKE)
 
 The same manifests as the local cluster, with the `gke` overlay: images from Artifact Registry, a
-`standard-rwo` disk, every pod on one node, and a $10 model-API cap for that environment.
+`standard-rwo` disk, every pod on one node, and a $2 model-API cap for that environment (its acceptance run is a $0 replay).
 [scripts/gke.ps1](../../scripts/gke.ps1) runs each step and prints what it does.
 
 ## What you do once

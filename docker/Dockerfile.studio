@@ -22,6 +22,7 @@ RUN mkdir -p src/qrd && touch src/qrd/__init__.py \
 
 COPY src ./src
 COPY config ./config
+COPY recordings ./recordings
 RUN pip install --no-deps . \
  && useradd --create-home --uid 10001 qrd && mkdir -p /data && chown qrd /data
 

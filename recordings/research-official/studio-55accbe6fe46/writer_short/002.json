@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"short\",\n \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n   \"narration\": \"Can scaling equity returns by trailing volatility improve trend-following timing?\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_t = \\\\frac{r_{\\\\text{excess}}}{\\\\sigma_{t-1}}\",\n   \"on_screen\": \"Volatility-Normalized Excess Return\",\n   \"narration\": \"Excess return is divided by the 33-day trailing standard deviation to normalize daily volatility.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Backtest Growth of $1\",\n   \"narration\": \"In daily index return backtests from 1990 through 2025, the strategy produced a holdout Sharpe ratio of 0.14.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Validation Gates\",\n   \"narration\": \"Across 4 trials, the deflated Sharpe ratio reached 0.786, missing the 0.95 requirement.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The verdict is reject. Four-factor alpha t-statistic was negative 1.17, failing all core falsification hurdles.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3vq6y5LA0lCTP5wC6Hr6vxc3ALrEzwx5lQpcfYjCDYOjye9EZ_AbGubH3Ph6He4zFguzZ95astaTqgfURlYxrtoomCxGiSI3aaOjwev1AMDDmJzB_LMxQSIpct4KvcunKhkc8PPJF8lnII4yTkEGfOPTLrTSSPm_WDp5EF1NdanI9tp3VOkN3YIg_Dgg3Zz-vLEjVpWMY38"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 369,
+  "prompt_token_count": 4256,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4256
+   }
+  ],
+  "total_token_count": 4625
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_5073109852447393013",
+     "args": {},
+     "name": "list_datasets"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3s_Gqrz3nw3UMTZbnSl4x-5EgHcrW4-TMp5OuBfeRjiCuqd-1y4SXgrtKTRUGToOT66IyyR2c1n4bBhXMCGfz1CcBzF5I0wk3xrRiHx-_tli22rTABRUYvX9s3DpD9jIYwTfKsz0HSm_3ipq3ANXyE6mR0hTwLO4j3xM3_Wl2bs67gkwXYhvhPemvXdkhXTb4ffZuHuNwv-"
+   },
+   {
+    "function_call": {
+     "id": "call_5073109852447393054",
+     "args": {},
+     "name": "list_strategy_families"
+    }
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 22,
+  "prompt_token_count": 3407,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 3407
+   }
+  ],
+  "total_token_count": 3429
+ }
+}

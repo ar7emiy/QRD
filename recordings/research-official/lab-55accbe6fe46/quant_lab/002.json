@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.5-flash-lite",
+ "content": {
+  "parts": [
+   {
+    "text": "STUDY ewma-trend-following-us-market-11ec7185 VERDICT reject\ndeflated_sharpe = 0.786, needs >= 0.95\nalpha_t_stat = -1.170, needs >= 2.0\nholdout_vs_exposure_matched = -0.556, needs > 0 (Sharpe difference)",
+    "thought_signature": "EpYBCpMBAVjVB3ti3s9_GZnhKj8mX9Ti530p2MY_48k7bqZgy5vwVdh79YIcZRe2pBczfo-MVfxC9o7ZxTuxvVfkjAO60bDy1vPyi_w-LhoIQi2QifX8G5DOqQiMHG1CDYOYDpiU62_mIFd3cSLxFq8-R2V72sDp-smm_wOUI9aDczOb4AzbUBpvP1tZ7JG4Ul3zGoULOonS"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 90,
+  "prompt_token_count": 880,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 880
+   }
+  ],
+  "total_token_count": 970
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"searches\": [\n    \"abs:\\\"market timing\\\" OR abs:\\\"moving average\\\"\",\n    \"abs:\\\"volatility timing\\\" OR abs:\\\"volatility targeting\\\"\",\n    \"abs:\\\"time series momentum\\\"\",\n    \"abs:drawdown OR abs:\\\"stop loss\\\" OR abs:\\\"stop-loss\\\"\",\n    \"abs:\\\"turn of the month\\\" OR abs:calendar OR abs:seasonal OR abs:halloween\",\n    \"abs:\\\"momentum crashes\\\" OR abs:\\\"momentum crash\\\"\",\n    \"abs:\\\"trend following\\\" OR abs:\\\"time series momentum\\\"\",\n    \"abs:\\\"market timing\\\" OR abs:\\\"equity premium\\\" OR abs:\\\"predictability\\\"\",\n    \"abs:\\\"momentum\\\" AND abs:\\\"crash\\\"\",\n    \"abs:\\\"moving average\\\" AND (abs:\\\"S&P\\\" OR abs:\\\"equity\\\" OR abs:\\\"index\\\")\",\n    \"abs:\\\"market timing\\\" AND (abs:\\\"S&P 500\\\" OR abs:\\\"equity\\\" OR abs:\\\"stock\\\")\",\n    \"abs:\\\"tactical asset allocation\\\" OR abs:\\\"volatility scaling\\\"\",\n    \"abs:\\\"equity risk premium\\\" OR abs:\\\"stock return predictability\\\"\"\n  ],\n  \"shortlist\": [\n    {\n      \"arxiv_id\": \"2603.01298\",\n      \"why\": \"Develops a proportional-control feedback rule for single-asset volatility targeting (equity index vs risk-free asset) that mitigates turnover and leverage spikes, directly testable on daily US market returns.\"\n    },\n    {\n      \"arxiv_id\": \"2607.01705\",\n      \"why\": \"Derives closed-form portfolio allocation rules under fast and slow EMA drift filters (MACD-style momentum/mean-reversion signals) for a single risky asset, directly implementable with daily US equity index prices.\"\n    },\n    {\n      \"arxiv_id\": \"2509.10483\",\n      \"why\": \"Introduces a 'Bullish Index' based on fluctuation detrending moving average analysis (FDMAA) on returns to time the equity risk premium out-of-sample, directly implementable with trailing index returns.\"\n    },\n    {\n      \"arxiv_id\": \"2611.15657\",\n      \"why\": \"Documents five calendar seasonality anomalies across equity index and futures markets; testable as an out-of-sample seasonal calendar timing strategy on US equities using daily calendar/month indicators.\"\n    },\n    {\n      \"arxiv_id\": \"2604.26063\",\n      \"why\": \"Proposes a calibrated moving average convergence divergence (VP-MACD/MACD) rule tested on the S&P 500 and Dow Jones; easily tested on US equity index daily total returns as a market-timing strategy.\"\n    },\n    {\n      \"arxiv_id\": \"2607.19497\",\n      \"why\": \"Analyzes exact relationships between profit-and-loss, autocorrelation, and drift in volatility-normalized returns across trend-following and time-series momentum systems, directly testable on market returns.\"\n    },\n    {\n      \"arxiv_id\": \"2510.23150\",\n      \"why\": \"Investigates horizon allocation and dynamic weighting across multi-horizon trend signals; the dynamic horizon-weighting scheme can be tested on daily US equity returns against T-bills.\"\n    }\n  ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3tldqTZIRWC0jcGXHeio0Er5bgPcyadnMpW6BMSieSve_FYv4qvB-KuqCImAo37FGP3zHxqz5LJGd21NRTHGwzobOKfbQ0Sd9O6mYSw6_oaXK7RA4Mi6WX8EzVsavLd4h1YS3laRhBh74jub2OyZot6Yd3QohKa1qfyHpl2BT86llXCUJ-vFT3MgSyRBfhdhNxx4hALGNDK"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 26309
+   }
+  ],
+  "cached_content_token_count": 26309,
+  "candidates_token_count": 792,
+  "prompt_token_count": 29106,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 29106
+   }
+  ],
+  "total_token_count": 29898
+ }
+}

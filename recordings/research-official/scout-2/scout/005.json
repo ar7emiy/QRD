@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_17690900776194247971",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"turn of the month\" OR abs:\"calendar anomaly\" OR abs:\"seasonal\" OR abs:\"day of the week\""
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3usQglu8P7QCv5Tvfewd2THywmGEOKgl7mnvgYccWqMH3EVAyeOSrF7HFLNrsNQHdcTCkQXqOy00RMOEpm67FaNXAXkVmm1aRirc5udIUGs14m0PUJeAP4Tvt1ry88XadJuEqt1xzHFIuzE7wHx_gCSuGetk6rfgS-TGF4eAqCUIiT71zPgYXUg4yQH0R8GJHvqrAlcaHKQ"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 9574
+   }
+  ],
+  "cached_content_token_count": 9574,
+  "candidates_token_count": 56,
+  "prompt_token_count": 12475,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 12475
+   }
+  ],
+  "total_token_count": 12531
+ }
+}

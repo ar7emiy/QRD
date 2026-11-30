@@ -1,0 +1,327 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/UhM/R6phOB7sz7ed7/UOyoYfHlk</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"trend-following" OR abs:"time-series momentum")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:55:28Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22trend-following%22+OR+abs:%22time-series+momentum%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>87</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15646v1</id>
+    <title>Idiosyncratic Market Effects in Global Time Series Momentum</title>
+    <updated>2026-11-11T15:56:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.15646v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15646v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series momentum is a pervasive explanatory factor in financial markets whereby a market's recent historical average return positively predicts future returns. Recent applications of statistical learning augment the traditional linear model definition with a more descriptive global nonlinear factor model. We extend the work of \citet{MoskowitzNonlinear} and demonstrate that models fit at the individual market level exhibit response curves that are distinct from the global factor model. We highlight the heterogeneity of forward market returns as a function of time series momentum and provide a framework that enables each feature-market pair to express its unique prediction behaviour. Empirical results demonstrate that, despite substantially smaller sample sizes, fitting nonlinear models to individual markets is a robust and often overlooked modelling approach that can result in a marginal improvement in out-of-sample performance.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T15:56:37Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04533v1</id>
+    <title>How market volatility responds to a preceding price trend: a lag-resolved measurement in cryptocurrencies and equities</title>
+    <updated>2026-11-03T09:03:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.04533v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04533v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We quantify the response of market volatility to a preceding price trend as a function of lag at minute resolution. The asymmetry of the response is investigated. The sample consists of trades in three of the largest cryptocurrencies on a single exchange and in three large US stocks and the S&amp;P 500 exchange-traded fund between 2020 and 2026. For the cryptocurrencies the asymmetry is positive, matching the sign of the leverage effect. It follows the trend: it is greatest at the first measurable lag, 20 minutes, and weak at negative lags, where the trend follows the volatility. At those lags a scan over window lengths resolves a small component of opposite sign that has not yet been disentangled from what the statistic itself generates. For Bitcoin and Ether the asymmetry decays to one half by a lag of roughly an hour and a half. Decomposition under time reversal divides the asymmetry into a T-even part and a T-odd part. Only the latter carries an arrow of time. For Bitcoin and Ether the T-odd part is detected. At the first lag it is between 0.4 and 0.9 of the T-even part at windows of 10 and 20 minutes. At 20 minutes this is the ratio produced by a purely one-sided response in this statistic: at that window the response is consistent with being wholly one-sided in time. None of the equities exhibits a detectable T-odd part at 20 minutes in the straight-line fit over 2.5 trend scales. This fit is the shared instrument of comparison. The fund's return-variance correlation displays an arrow of time; the cryptocurrencies' asymmetry is independent of the shapes of the fits, and Bitcoin's and Ether's of their ranges. On simulated and shuffled data without coupling, the analysis yields zero with errors of the correct size. It also recovers the time scale of a one-sided response embedded in a simulated market.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T09:03:08Z</published>
+    <arxiv:comment>37 pages, 8 figures, to be submitted to "Physica A: Statistical Mechanics and its Applications"</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Gulsah Bicki</name>
+    </author>
+    <author>
+      <name>Taylan Akdogan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.19497v1</id>
+    <title>The Science and Practice of Trend-Following Systems</title>
+    <updated>2026-07-21T18:16:01Z</updated>
+    <link href="https://arxiv.org/abs/2607.19497v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.19497v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a unified approach to designing trend-following (TF) systems and classify them into European, American, and Time Series Momentum categories. For European TF systems, we derive an exact relationship between profit-and-loss, autocorrelation, and drift in volatility-normalized returns. We analyze the expected return under fractional ARFIMA processes and show that TF systems are profitable when the long-term autocorrelation is positive, even under short-term mean reversion. In the frequency domain, the expected return is represented as a Poisson-kernel reading of the analytical or empirical spectrum of the volatility-normalized returns: the system profits at zero drift when the kernel-weighted spectral mass exceeds one, so trend-following alpha is excess spectral mass at low frequencies. Longer lookbacks benefit in addition from the squared drift of the return process. We derive the closed-form Sharpe ratio, with the excess kurtosis of the innovations entering through a single loading, and the net Sharpe ratio and cost-optimal span under trading costs. Under white noise, we derive the closed-form skewness of aggregated TF returns, which is positive at every horizon and peaks near half the filter span. Monte Carlo experiments confirm the analytical results. We show that the positive skewness of TF returns is structural under various model assumptions. Empirically, we evaluate the systems on liquid contracts, and show that all TF systems are strongly correlated and our analytical results can be applied for their performance attribution. Our results enable design, simulation, and performance attribution of TF systems from trend persistence, mean reversion, drift, and skewness.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-21T18:16:01Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Artur Sepp</name>
+    </author>
+    <author>
+      <name>Vladimir Lucic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01550v1</id>
+    <title>Is Trend Still Your Friend?: A Microstructural Account of the Demise of Short-Term Trend-Following</title>
+    <updated>2026-07-02T00:16:17Z</updated>
+    <link href="https://arxiv.org/abs/2607.01550v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01550v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Systematic trend following has, on average, been profitable for at least two centuries; yet since approximately 2009, short-term trends have ceased to deliver reliable returns. Using a cross-section of roughly 100 liquid futures contracts spanning 1995-2025, together with an industry-representative CTA proxy, we document the break and characterise its dependence on signal speed and asset class. We evaluate four candidate explanations - capacity constraints, market electronification, a regime change in CTA-versus-order-flow interactions, and a microstructural mechanism - and find that the first three fail on grounds of timing, magnitude, or cross-sectional heterogeneity.
+  Our central empirical finding is that the cross-sectional variable distinguishing degraded from surviving trends is the volatility-normalised tick size: post-2008 trend PnL has collapsed on small-tick contracts across all signal horizons, while remaining essentially intact on large-tick ones. Neither asset class nor liquidity replicates this dichotomy.
+  We interpret this result through a self-fulfilling feedback loop that, in our view, lies at the heart of the trend anomaly itself: trend signals trigger directional trades, whose market impact reinforces the very price moves that generated the signal. Both the profitability and the persistence of trend are sustained by this impact channel, which requires that trend followers can execute aggressively at reasonable cost. We argue that the post-crisis transition to HFT-dominated market making, whose liquidity-withdrawal behaviour in front of predictable directional flow has sharply contrasting consequences for sparse (small-tick) and dense (large-tick) limit order books, has broken this loop on small-tick contracts. On large-tick contracts, residual depth remains sufficient, and the loop continues to operate.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-02T00:16:17Z</published>
+    <arxiv:comment>20 pages, 21 figures, 11 pages of appendices</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Jutta G. Kurth</name>
+    </author>
+    <author>
+      <name>Zoltan Eisler</name>
+    </author>
+    <author>
+      <name>Adam Rej</name>
+    </author>
+    <author>
+      <name>Jean-Philippe Bouchaud</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00883v1</id>
+    <title>Tail Risk Management with Puts and Trend Following: A CVaR Framework for Crashes and Drawdowns</title>
+    <updated>2026-07-01T12:50:52Z</updated>
+    <link href="https://arxiv.org/abs/2607.00883v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00883v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tail-risk management is not only an instrument-selection problem. It is an allocation problem across loss mechanisms: abrupt crash states, volatility repricing, and persistent drawdowns require different forms of protection. This paper develops a continuous-time CVaR framework that places two common protection sleeves -- long out-of-the-money put options and systematic trend-following overlays -- inside one coherent tail-risk mandate. The option sleeve is modeled as a marked-to-market traded asset, so premium drag, diffusion exposure, and jump repricing enter through its physical return process rather than through inconsistent terminal-payoff accounting. The resulting Markov state contains wealth, spot, stochastic variance, and an exponentially weighted log-return signal, and we derive the associated Hamilton--Jacobi--Bellman equation in viscosity form. The main analytical separation is temporal: convex insurance reprices immediately on jump impact, whereas trend following is late on the first shock because its signal must cross zero, but becomes increasingly defensive during persistent drawdowns without requiring fresh option premium. We then give sufficient and local conditions for an interior hybrid allocation, derive a CVaR policy-gradient identity, and introduce a four-axis diagnostic layer separating conditional convexity, tail-event reliability, non-stress carry, and drawdown persistence. Stylized Monte Carlo experiments illustrate the mechanism: fixed equal-weight hybrids and grid-optimized hybrids reduce terminal CVaR relative to either pure sleeve in the reported regimes, while the exact weight location remains calibration-dependent. The contribution is a transparent risk-management framework for deciding how much convex crash protection and how much signal-driven drawdown protection a mandate should hold.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T12:50:52Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Miquel Noguer I Alonso</name>
+    </author>
+    <author>
+      <name>Ali Al Fallouji</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00475v1</id>
+    <title>End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?</title>
+    <updated>2026-07-01T05:49:41Z</updated>
+    <link href="https://arxiv.org/abs/2607.00475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Timing-based tilts across asset classes can drive much of the risk and return of a diversified cross-asset portfolio. The standard approach forecasts returns and then optimizes weights. We instead study an end-to-end AI-based policy that maps market states directly to portfolio weights, and we then ask when this one-step modeling approach outperforms simple rules-based strategies. We train these policies on the sixteen most liquid CME futures, where an edge is unlikely to be due to illiquidity, using a differentiable Sharpe ratio loss function, and we benchmark them against equal weighting, risk parity, and time-series momentum. The learned policies rank above the rules on the pooled cross-asset portfolio and in several sub-asset classes, but not uniformly. In gross terms, an LSTM and a transformer-based architecture perform comparably out-of-sample, but diverge when we consider transaction costs. The transformer generates the stronger learned policy, trades far less than the LSTM, and matches or exceeds equal weighting through moderate cost.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T05:49:41Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Austin Pollok</name>
+    </author>
+    <author>
+      <name>Kevin Robik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00854v1</id>
+    <title>Dynamics of Periodic Bubbles and Crashes: Modeling Market Overheating and Panic Selling via Cubic Momentum</title>
+    <updated>2026-04-21T00:17:00Z</updated>
+    <link href="https://arxiv.org/abs/2605.00854v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00854v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a simple and parsimonious discrete-time simulation model to describe the endogenous formation and periodic collapse of financial bubbles. While existing literature has extensively explored the statistical properties of locally explosive bubble dynamics, capturing the micro-level interplay of investor herd behavior and panic selling within a unified framework remains a challenge. Our model addresses this by introducing a cubic function of market momentum to determine the balance of trading directions. This mechanism drives both trend-following behavior during the bubble phase and sudden market crashes when the momentum exceeds a critical threshold. Furthermore, inspired by the self-exciting nature of the Hawkes process, the model endogenizes``market frenzy" by linking trading frequency directly to the accumulated momentum. Simulation results demonstrate that this minimal setup successfully replicates the complex, nonlinear dynamics of bubbles, including simultaneous surges in liquidity and price, followed by dramatic crashes.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T00:17:00Z</published>
+    <arxiv:comment>12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Naohiro Yoshida</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.29593v1</id>
+    <title>Be Water: An Evolutionary Proof for Trend-Following</title>
+    <updated>2026-03-31T11:13:07Z</updated>
+    <link href="https://arxiv.org/abs/2603.29593v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.29593v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The proliferation of diverse, high-leverage trading instruments in modern financial markets presents a complex, "noisy" environment, leading to a critical question: which trading strategies are evolutionarily viable? To investigate this, we construct a large-scale agent-based model, "MAS-Utopia," comprising 10,000 agents with five distinct archetypes. This society is immersed in five years of high-frequency data under a counterfactual baseline: zero transaction friction and a robust Unconditional Basic Income (UBI) safety net. The simulation reveals a powerful evolutionary convergence. Strategies that attempt to fight the market's current - namely Mean-Reversion ("buy-the-dip") - prove structurally fragile. In contrast, the Trend-Following archetype, which adapts to the market's flow, emerges as the dominant phenotype. Translating this finding, we architect an LLM-driven system that emulates this successful logic. Our findings offer profound implications, echoing the ancient wisdom of "Be Water": for investors, it demonstrates that survival is achieved not by rigid opposition, but by disciplined alignment with the prevailing current; for markets, it critiques tools that encourage contrarian gambling; for society, it underscores the stabilizing power of economic safety nets.</summary>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-31T11:13:07Z</published>
+    <arxiv:primary_category term="physics.soc-ph"/>
+    <author>
+      <name>Yijia Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.14453v1</id>
+    <title>E-TRENDS: Enhanced LSTM Trend Forecasting for Equities</title>
+    <updated>2026-03-15T15:57:29Z</updated>
+    <link href="https://arxiv.org/abs/2603.14453v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.14453v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Trend-following strategies underpin many systematic trading approaches yet struggle under nonstationary and nonlinear market regimes. We propose an LSTM-based framework to forecast next-day trend differences ($Δ_t$) for the top 30 S\&amp;P 500 equities, validated across market cycles (2005--2025). Key contributions include: (i) formal proof of bias-variance reduction via differencing, (ii) exhaustive empirical benchmarks against OLS, Ridge, and Lasso, (iii) portfolio simulations confirming economic gains in terms of overall PNL compared to other models like OLS, Ridge, Lasso or LightGBM Regressor</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-15T15:57:29Z</published>
+    <arxiv:comment>8 pages</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Harris Buchanan</name>
+    </author>
+    <author>
+      <name>Eric Benhamou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.19504v1</id>
+    <title>Generating Alpha: A Hybrid AI-Driven Trading System Integrating Technical Analysis, Machine Learning and Financial Sentiment for Regime-Adaptive Equity Strategies</title>
+    <updated>2026-01-27T11:44:47Z</updated>
+    <link href="https://arxiv.org/abs/2601.19504v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.19504v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The intricate behavior patterns of financial markets are influenced by fundamental, technical, and psychological factors. During times of high volatility and regime shifts causes many traditional strategies like trend-following or mean-reversion to fail. This paper proposes a hybrid AI-based trading strategy that combines (1) trend-following and directional momentum capture via EMA and MACD, (2) detection of price normalization through mean-reversion using RSI and Bollinger Bands, (3) market psychological interpretation through sentiment analysis using FinBERT, (4) signal generation through machine learning using XGBoost and (5)dynamically adjusting exposure with market regime filtering based on volatility and return environments. The system achieved a final portfolio value of $235,492.83, yielding a return of 135.49% on initial investment over a period of 24 months. The hybrid model outperformed major benchmark indexes like S&amp;P 500 and NASDAQ-100 over the same period showing strong flexibility and lower downside risk with superior profits validating the use of multi-modal AI in algorithmic trading.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-27T11:44:47Z</published>
+    <arxiv:comment>Preprint. Full version of an accepted conference paper (ComSIA 2026)</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Varun Narayan Kannan Pillai</name>
+    </author>
+    <author>
+      <name>Akshay Ajith</name>
+    </author>
+    <author>
+      <name>Sumesh K J</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.05975v1</id>
+    <title>DeePM: Regime-Robust Deep Learning for Systematic Macro Portfolio Management</title>
+    <updated>2026-01-09T17:47:32Z</updated>
+    <link href="https://arxiv.org/abs/2601.05975v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.05975v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose DeePM (Deep Portfolio Manager), a structured deep-learning macro portfolio manager trained end-to-end to maximize a robust, risk-adjusted utility. DeePM addresses three fundamental challenges in financial learning: (1) it resolves the asynchronous "ragged filtration" problem via a Directed Delay (Causal Sieve) mechanism that prioritizes causal impulse-response learning over information freshness; (2) it combats low signal-to-noise ratios via a Macroeconomic Graph Prior, regularizing cross-asset dependence according to economic first principles; and (3) it optimizes a distributionally robust objective where a smooth worst-window penalty serves as a differentiable proxy for Entropic Value-at-Risk (EVaR) - a window-robust utility encouraging strong performance in the most adverse historical subperiods. In large-scale backtests from 2010-2025 on 50 diversified futures with highly realistic transaction costs, DeePM attains net risk-adjusted returns that are roughly twice those of classical trend-following strategies and passive benchmarks, solely using daily closing prices. Furthermore, DeePM improves upon the state-of-the-art Momentum Transformer architecture by roughly fifty percent. The model demonstrates structural resilience across the 2010s "CTA (Commodity Trading Advisor) Winter" and the post-2020 volatility regime shift, maintaining consistent performance through the pandemic, inflation shocks, and the subsequent higher-for-longer environment. Ablation studies confirm that strictly lagged cross-sectional attention, graph prior, principled treatment of transaction costs, and robust minimax optimization are the primary drivers of this generalization capability.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-09T17:47:32Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Stephen J. Roberts</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.13334v1</id>
+    <title>Basis Immunity: Isotropy as a Regularizer for Uncertainty</title>
+    <updated>2025-11-17T13:06:43Z</updated>
+    <link href="https://arxiv.org/abs/2511.13334v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.13334v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Diversification is a cornerstone of robust portfolio construction, yet its application remains fraught with challenges due to model uncertainty and estimation errors. Practitioners often rely on sophisticated, proprietary heuristics to navigate these issues. Among recent advancements, Agnostic Risk Parity introduces eigenrisk parity (ERP), an innovative approach that leverages isotropy to evenly allocate risk across eigenmodes, enhancing portfolio stability.
+  In this paper, we review and extend the isotropy-enforced philosophy of ERP proposing a versatile framework that integrates mean-variance optimization with an isotropy constraint acting as a geometric regularizer against signal uncertainty. The resulting allocations decompose naturally into canonical portfolios, smoothly interpolating between full isotropy (closed-form isotropic-mean allocation) and pure mean-variance through a tunable isotropy penalty.
+  Beyond methodology, we revisit fundamental concepts and clarify foundational links between isotropy, canonical portfolios, principal portfolios, primal versus dual representations, and intrinsic basis-invariant metrics for returns, risk, and isotropy. Applied to sector trend-following, the isotropy constraint systematically induces negative average-signal exposure -- a structural, parameter-robust crash hedge.
+  This work offers both a practical, theoretically grounded tool for resilient allocation under signal uncertainty and a pedagogical synthesis of modern portfolio concepts.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-17T13:06:43Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Florent Segonne</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.23150v2</id>
+    <title>Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy</title>
+    <updated>2025-10-28T07:11:26Z</updated>
+    <link href="https://arxiv.org/abs/2510.23150v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.23150v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent work has emphasized the diversification benefits of combining trend signals across multiple horizons, with the medium-term window-typically six months to one year-long viewed as the "sweet spot" of trend-following. This paper revisits this conventional view by reallocating exposure dynamically across horizons using a Bayesian optimization framework designed to learn the optimal weights assigned to each trend horizon at the asset level. The common practice of equal weighting implicitly assumes that all assets benefit equally from all horizons; we show that this assumption is both theoretically and empirically suboptimal. We first optimize the horizon-level weights at the asset level to maximize the informativeness of trend signals before applying Bayesian graphical models-with sparsity and turnover control-to allocate dynamically across assets. The key finding is that the medium-term band contributes little incremental performance or diversification once short- and long-term components are included. Removing the 125-day layer improves Sharpe ratios and drawdown efficiency while maintaining benchmark correlation. We then rationalize this outcome through a minimum-variance formulation, showing that the medium-term horizon largely overlaps with its neighboring horizons. The resulting "barbell" structure-combining short- and long-term trends-captures most of the performance while reducing model complexity. This result challenges the common belief that more horizons always improve diversification and suggests that some forms of time-scale diversification may conceal unnecessary redundancy in trend premia.</summary>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.RM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-27T09:26:24Z</published>
+    <arxiv:comment>42 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PR"/>
+    <author>
+      <name>Alban Etienne</name>
+    </author>
+    <author>
+      <name>Jean-Jacques Ohana</name>
+    </author>
+    <author>
+      <name>Eric Benhamou</name>
+    </author>
+    <author>
+      <name>Béatrice Guez</name>
+    </author>
+    <author>
+      <name>Ethan Setrouk</name>
+    </author>
+    <author>
+      <name>Thomas Jacquot</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12725v1</id>
+    <title>(Non-Parametric) Bootstrap Robust Optimization for Portfolios and Trading Strategies</title>
+    <updated>2025-10-14T17:06:03Z</updated>
+    <link href="https://arxiv.org/abs/2510.12725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robust optimization provides a principled framework for decision-making under uncertainty, with broad applications in finance, engineering, and operations research. In portfolio optimization, uncertainty in expected returns and covariances demands methods that mitigate estimation error, parameter instability, and model misspecification. Traditional approaches, including parametric, bootstrap-based, and Bayesian methods, enhance stability by relying on confidence intervals or probabilistic priors but often impose restrictive assumptions. This study introduces a non-parametric bootstrap framework for robust optimization in financial decision-making. By resampling empirical data, the framework constructs flexible, data-driven confidence intervals without assuming specific distributional forms, thus capturing uncertainty in statistical estimates, model parameters, and utility functions. Treating utility as a random variable enables percentile-based optimization, naturally suited for risk-sensitive and worst-case decision-making. The approach aligns with recent advances in robust optimization, reinforcement learning, and risk-aware control, offering a unified perspective on robustness and generalization. Empirically, the framework mitigates overfitting and selection bias in trading strategy optimization and improves generalization in portfolio allocation. Results across portfolio and time-series momentum experiments demonstrate that the proposed method delivers smoother, more stable out-of-sample performance, offering a practical, distribution-free alternative to traditional robust optimization methods.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T17:06:03Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Daniel Cunha Oliveira</name>
+    </author>
+    <author>
+      <name>Grover Guzman</name>
+    </author>
+    <author>
+      <name>Nick Firoozye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.15876v1</id>
+    <title>Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach</title>
+    <updated>2025-07-17T12:09:29Z</updated>
+    <link href="https://arxiv.org/abs/2507.15876v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.15876v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Commodity Trading Advisors (CTAs) have historically relied on trend-following rules that operate on vastly different horizons from long-term breakouts that capture major directional moves to short-term momentum signals that thrive in fast-moving markets. Despite a large body of work on trend following, the relative merits and interactions of short-versus long-term trend systems remain controversial. This paper adds to the debate by (i) dynamically decomposing CTA returns into short-term trend, long-term trend and market beta factors using a Bayesian graphical model, and (ii) showing how the blend of horizons shapes the strategy's risk-adjusted performance.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-17T12:09:29Z</published>
+    <arxiv:comment>13 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Eric Benhamou</name>
+    </author>
+    <author>
+      <name>Jean-Jacques Ohana</name>
+    </author>
+    <author>
+      <name>Alban Etienne</name>
+    </author>
+    <author>
+      <name>Béatrice Guez</name>
+    </author>
+    <author>
+      <name>Ethan Setrouk</name>
+    </author>
+    <author>
+      <name>Thomas Jacquot</name>
+    </author>
+  </entry>
+</feed>

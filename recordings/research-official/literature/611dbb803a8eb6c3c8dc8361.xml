@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-30T07:43:19Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2603.01298" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2603.01298</identifier>
+        <datestamp>2026-04-01</datestamp>
+            <setSpec>q-fin:q-fin:PM</setSpec>
+            <setSpec>math:math:OC</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2603.01298</id>
+        <created>2026-03-30</created>
+            <updated>2026-04-01</updated>
+        <authors>
+                <author>
+                    <keyname>Devanathan</keyname>
+                        <forenames>Nikhil</forenames>
+                </author>
+                <author>
+                    <keyname>Rueter</keyname>
+                        <forenames>Dylan</forenames>
+                </author>
+                <author>
+                    <keyname>Boyd</keyname>
+                        <forenames>Stephen</forenames>
+                </author>
+                <author>
+                    <keyname>Candès</keyname>
+                        <forenames>Emmanuel</forenames>
+                </author>
+                <author>
+                    <keyname>Hastie</keyname>
+                        <forenames>Trevor</forenames>
+                </author>
+                <author>
+                    <keyname>Kochenderfer</keyname>
+                        <forenames>Mykel J.</forenames>
+                </author>
+                <author>
+                    <keyname>Apoorv</keyname>
+                        <forenames>Arpit</forenames>
+                </author>
+                <author>
+                    <keyname>Soronow</keyname>
+                        <forenames>David</forenames>
+                </author>
+                <author>
+                    <keyname>Zamkovsky</keyname>
+                        <forenames>Igor</forenames>
+                </author>
+        </authors>
+        <title>Single-Asset Adaptive Leveraged Volatility Control</title>
+            <categories>q-fin.PM math.OC</categories>
+            <comments>16 pages, 7 figures</comments>
+            <msc-class>91B28</msc-class>
+            <license>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</license>
+            <abstract>This paper introduces a methodology for constructing a market index composed of a liquid risky asset and a liquid risk-free asset that achieves a fixed target volatility. Existing volatility-targeting strategies typically scale portfolio exposure inversely with a variance forecast, but such open-loop approaches suffer from high turnover, leverage spikes, and sensitivity to estimation error -- issues that limit practical adoption in index construction. We propose a proportional-control approach for setting the index weights that explicitly corrects tracking error through feedback. The method requires only a few interpretable parameters, making it transparent and practical for index construction. We demonstrate in simulation that this approach is more effective at consistently achieving the target volatility than the open-loop alternative.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

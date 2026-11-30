@@ -1,0 +1,376 @@
+{
+  "run_id": "run-20261130T130144Z-17df",
+  "state": {
+    "run_id": "run-20261130T130144Z-17df",
+    "brief": "<!-- written by code from arXiv metadata -->\n**Paper:** The Science and Practice of Trend-Following Systems. Artur Sepp, Vladimir Lucic. arXiv:2607.19497, first posted 2026-07-21 (https://arxiv.org/abs/2607.19497).\n**Licence:** http://arxiv.org/licenses/nonexclusive-distrib/1.0/. **publication_date:** 2026-07-21\n\n# Brief: EWMA volatility-normalized trend-following on US equities\n\n**Origin:** adaptation of a published futures trend-following framework to an unlevered long/cash equity account.\n\n**Source:** Artur Sepp and Vladimir Lucic, \"The Science and Practice of Trend-Following Systems\", arXiv:2607.19497 (July 2026).\n\n**Claim to test:** filtering volatility-normalized returns with an exponentially weighted moving average (EWMA) or long-short EWMA filter identifies persistent drift and low-frequency spectral mass, generating positive risk-adjusted excess returns over buy-and-hold.\n\n**Our constraints:**\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\n- No leverage, no shorting: weight between 0 and 1. The paper tests levered long-short futures contracts; restricting the portfolio to unlevered long/cash positions scales down drawdowns and eliminates short alpha, testing whether the timing signal alone adds value over a long-only benchmark.\n- Decisions at close t-1, executed at close t; trading costs included.\n- A small, predeclared set of lookbacks, with the primary fixed before testing.\n- Historical window from 1990 to the end of 2025; the prospective (paper-forward) period starts after July 2026.\n\n**What would count against it:** no factor-adjusted alpha against market, size, value, and momentum factors; underperforming a static portfolio with the same average market exposure; or signal performance collapsing after transaction costs.\n\n**Implementation details:**\n- Daily returns $r_t$ of the US market.\n- Rolling realized volatility $\\sigma_t$ estimated via EWMA of squared daily returns: $\\sigma_t^2 = (1-\\nu_\\sigma) r_t^2 + \\nu_\\sigma \\sigma_{t-1}^2$, using a span of 33 days ($\nu_\\sigma = 1 - 2/(33+1)$).\n- Volatility-normalized daily return: $z_t = r_t / \\sigma_{t-1}$.\n- Signal $S_t$ generated using either a single variance-preserving EWMA or long-short EWMA filter on $z_t$:\n  - Single filter: $S_t = \\sqrt{\\frac{1+\\nu}{1-\\nu}} L^{(\\nu)}(z_t)$, where $L^{(\\nu)}(z_t) = (1-\\nu) z_t + \\nu L^{(\\nu)}(z_{t-1})$ with $\\nu = 1 - 2/(\\text{span} + 1)$.\n  - Long-short filter: $S_t = l_1 L^{(\\nu_1)}(z_t) - l_2 L^{(\\nu_2)}(z_t)$ with coefficients as defined in equation (2.10) for spans $(N_1, N_2)$.\n- Adaptation to long/cash [0, 1]: mapping raw signal $S_t$ to an allocation weight $w_t \\in [0, 1]$ via a standard indicator $w_t = 1$ if $S_t > 0$ else $0$, or proportional scaling $w_t = \\max(0, \\min(1, 0.5 + 0.5 S_t))$. Binary entry $w_t = \\mathbf{1}_{\\{S_t > 0\\}}$ is the standard unconstrained baseline.\n- Rebalancing: daily at close.\n\n**Predeclared trials:**\n- Trial 1 (Primary): Long-short EWMA filter with $N_1 = 250$ days and $N_2 = 20$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\n- Trial 2: Single EWMA filter with span $= 250$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\n- Trial 3: Single EWMA filter with span $= 125$ days, binary rule ($w_t = 1$ if $S_t > 0$ else $0$).\n- Trial 4: Long-short EWMA filter ($N_1 = 250, N_2 = 20$) with continuous clipped weight $w_t = \\max(0, \\min(1, 0.5 + 0.5 S_t))$.\n\nTesting on the single cash US market equity index is strictly out-of-sample relative to the paper's universe of diversified futures contracts.\n\n**Use idea_id:** ewma-trend-following-us-market\n",
+    "today": "2026-11-30",
+    "started_at": "2026-11-30T13:01:44+00:00",
+    "round": 3,
+    "expected_idea_id": "ewma-trend-following-us-market",
+    "approval_note": "auto-approved: owner's standing approval for autonomous research runs within the budget cap (2026-11-30)",
+    "replay_scope": "desk-ewma-trend-following-us-market",
+    "validations_round_0": 1,
+    "spec_draft": "```json\n{\n  \"idea_id\": \"ewma-trend-following-us-market\",\n  \"version\": 1,\n  \"origin\": \"replication\",\n  \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n  \"economic_mechanism\": \"Filtering volatility-normalized equity market returns with an exponentially weighted moving average (EWMA) or long-short EWMA filter identifies persistent drift and low-frequency spectral mass while damping high-frequency noise and volatility clustering. Volatility normalization scales returns by recent realized volatility, stabilizing the signal's variance over time and preventing high-volatility regimes from dominating signal generation. Allocating between equities and cash based on this filter is hypothesized to generate positive risk-adjusted excess returns over buy-and-hold by cutting equity exposure during sustained market downtrends.\",\n  \"falsification\": [\n    \"The primary strategy fails to achieve a statistically significant positive four-factor alpha (Fama-French 3-factor + Carhart momentum, t-stat < 2.0).\",\n    \"The primary strategy underperforms a static buy-and-hold portfolio with identical average market exposure on risk-adjusted metrics over the holdout period.\",\n    \"The strategy's performance collapses after accounting for execution lag (1 trading day) and transaction costs (5 bps).\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2607.19497\"\n  ],\n  \"publication_date\": \"2026-07-21\",\n  \"universe\": [\n    \"US Equities (CRSP Value-Weighted Market Index)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"ff_us_market_daily\",\n      \"units\": \"decimal daily returns\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"First compute market excess return as r_excess = mkt - rf. Volatility is estimated from trailing returns using an EWMA or standard moving average proxy (here 33-day trailing standard deviation of r_excess). Normalized return is computed as z_t = r_excess / sigma_{t-1}. A trend signal S_t is then constructed using moving averages of normalized returns: for the primary trial, a long-short moving average filter comparing a slow lookback (250 days) and a fast lookback (20 days). Alternatively, single moving average lookbacks of 250 days or 125 days are evaluated.\",\n  \"entry_rule\": \"Enter long equity at market close when the trend signal S_t > 0, evaluated using data through close t-1 and executed at close t.\",\n  \"exit_rule\": \"Exit equity to risk-free cash (T-bills) at market close when the trend signal S_t <= 0, evaluated using data through close t-1 and executed at close t.\",\n  \"sizing_rule\": \"Unlevered long/cash: allocation weight w_t is either binary (1.0 when S_t > 0, else 0.0) or proportional clipped (min(1.0, max(0.0, 0.5 + 0.5 * S_t))). Uninvested capital earns the risk-free rate.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"time_series_momentum\"\n  ],\n  \"primary_metric\": \"Sharpe ratio\",\n  \"rejection_rules\": [\n    \"Deflated Sharpe Ratio (DSR) < 0.95 across tested trials.\",\n    \"Probability of Backtest Overfitting (PBO) > 0.20.\",\n    \"Holdout risk-adjusted performance does not beat an exposure-matched benchmark.\",\n    \"Four-factor annualized alpha t-statistic < 2.0.\"\n  ],\n  \"max_trials\": 4,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"composite\",\n    \"primary\": \"ls_ewma_250_20_binary\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0,\n    \"trials\": {\n      \"ls_ewma_250_20_binary\": {\n        \"program\": {\n          \"r_excess\": [\n            \"sub\",\n            \"mkt\",\n            \"rf\"\n          ],\n          \"vol\": [\n            \"trailing_std\",\n            \"r_excess\",\n            33\n          ],\n          \"vol_lag\": [\n            \"lag\",\n            \"vol\",\n            1\n          ],\n          \"z\": [\n            \"div\",\n            \"r_excess\",\n            \"vol_lag\"\n          ],\n          \"fast\": [\n            \"trailing_mean\",\n            \"z\",\n            20\n          ],\n          \"slow\": [\n            \"trailing_mean\",\n            \"z\",\n            250\n          ],\n          \"signal\": [\n            \"sub\",\n            \"slow\",\n            \"fast\"\n          ],\n          \"weight\": [\n            \"gt\",\n            \"signal\",\n            0\n          ]\n        }\n      },\n      \"single_ewma_250_binary\": {\n        \"program\": {\n          \"r_excess\": [\n            \"sub\",\n            \"mkt\",\n            \"rf\"\n          ],\n          \"vol\": [\n            \"trailing_std\",\n            \"r_excess\",\n            33\n          ],\n          \"vol_lag\": [\n            \"lag\",\n            \"vol\",\n            1\n          ],\n          \"z\": [\n            \"div\",\n            \"r_excess\",\n            \"vol_lag\"\n          ],\n          \"signal\": [\n            \"trailing_mean\",\n            \"z\",\n            250\n          ],\n          \"weight\": [\n            \"gt\",\n            \"signal\",\n            0\n          ]\n        }\n      },\n      \"single_ewma_125_binary\": {\n        \"program\": {\n          \"r_excess\": [\n            \"sub\",\n            \"mkt\",\n            \"rf\"\n          ],\n          \"vol\": [\n            \"trailing_std\",\n            \"r_excess\",\n            33\n          ],\n          \"vol_lag\": [\n            \"lag\",\n            \"vol\",\n            1\n          ],\n          \"z\": [\n            \"div\",\n            \"r_excess\",\n            \"vol_lag\"\n          ],\n          \"signal\": [\n            \"trailing_mean\",\n            \"z\",\n            125\n          ],\n          \"weight\": [\n            \"gt\",\n            \"signal\",\n            0\n          ]\n        }\n      },\n      \"ls_ewma_250_20_clipped\": {\n        \"program\": {\n          \"r_excess\": [\n            \"sub\",\n            \"mkt\",\n            \"rf\"\n          ],\n          \"vol\": [\n            \"trailing_std\",\n            \"r_excess\",\n            33\n          ],\n          \"vol_lag\": [\n            \"lag\",\n            \"vol\",\n            1\n          ],\n          \"z\": [\n            \"div\",\n            \"r_excess\",\n            \"vol_lag\"\n          ],\n          \"fast\": [\n            \"trailing_mean\",\n            \"z\",\n            20\n          ],\n          \"slow\": [\n            \"trailing_mean\",\n            \"z\",\n            250\n          ],\n          \"signal\": [\n            \"sub\",\n            \"slow\",\n            \"fast\"\n          ],\n          \"half_signal\": [\n            \"mul\",\n            \"signal\",\n            0.5\n          ],\n          \"scaled\": [\n            \"add\",\n            \"half_signal\",\n            0.5\n          ],\n          \"weight\": [\n            \"clip\",\n            \"scaled\",\n            0.0,\n            1.0\n          ]\n        }\n      }\n    }\n  }\n}\n```",
+    "spec_valid": true,
+    "spec_errors": [],
+    "spec_json": "{\"benchmarks\":[\"buy_and_hold\",\"time_series_momentum\"],\"data_requirements\":[{\"availability_rule\":\"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\"missing_data_action\":\"skip_signal\",\"name\":\"ff_us_market_daily\",\"revision_policy\":\"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\"units\":\"decimal daily returns\"}],\"economic_mechanism\":\"Filtering volatility-normalized equity market returns with an exponentially weighted moving average (EWMA) or long-short EWMA filter identifies persistent drift and low-frequency spectral mass while damping high-frequency noise and volatility clustering. Volatility normalization scales returns by recent realized volatility, stabilizing the signal's variance over time and preventing high-volatility regimes from dominating signal generation. Allocating between equities and cash based on this filter is hypothesized to generate positive risk-adjusted excess returns over buy-and-hold by cutting equity exposure during sustained market downtrends.\",\"entry_rule\":\"Enter long equity at market close when the trend signal S_t > 0, evaluated using data through close t-1 and executed at close t.\",\"exit_rule\":\"Exit equity to risk-free cash (T-bills) at market close when the trend signal S_t <= 0, evaluated using data through close t-1 and executed at close t.\",\"falsification\":[\"The primary strategy fails to achieve a statistically significant positive four-factor alpha (Fama-French 3-factor + Carhart momentum, t-stat < 2.0).\",\"The primary strategy underperforms a static buy-and-hold portfolio with identical average market exposure on risk-adjusted metrics over the holdout period.\",\"The strategy's performance collapses after accounting for execution lag (1 trading day) and transaction costs (5 bps).\"],\"historical_end\":\"2025-12-31\",\"historical_start\":\"1990-01-01\",\"idea_id\":\"ewma-trend-following-us-market\",\"implementation\":{\"cost_bps\":5.0,\"dataset\":\"ff_us_market_daily\",\"execution_lag_days\":1,\"family\":\"composite\",\"max_weight\":1.0,\"primary\":\"ls_ewma_250_20_binary\",\"rebalance\":\"daily\",\"trials\":{\"ls_ewma_250_20_binary\":{\"program\":{\"fast\":[\"trailing_mean\",\"z\",20],\"r_excess\":[\"sub\",\"mkt\",\"rf\"],\"signal\":[\"sub\",\"slow\",\"fast\"],\"slow\":[\"trailing_mean\",\"z\",250],\"vol\":[\"trailing_std\",\"r_excess\",33],\"vol_lag\":[\"lag\",\"vol\",1],\"weight\":[\"gt\",\"signal\",0],\"z\":[\"div\",\"r_excess\",\"vol_lag\"]}},\"ls_ewma_250_20_clipped\":{\"program\":{\"fast\":[\"trailing_mean\",\"z\",20],\"half_signal\":[\"mul\",\"signal\",0.5],\"r_excess\":[\"sub\",\"mkt\",\"rf\"],\"scaled\":[\"add\",\"half_signal\",0.5],\"signal\":[\"sub\",\"slow\",\"fast\"],\"slow\":[\"trailing_mean\",\"z\",250],\"vol\":[\"trailing_std\",\"r_excess\",33],\"vol_lag\":[\"lag\",\"vol\",1],\"weight\":[\"clip\",\"scaled\",0.0,1.0],\"z\":[\"div\",\"r_excess\",\"vol_lag\"]}},\"single_ewma_125_binary\":{\"program\":{\"r_excess\":[\"sub\",\"mkt\",\"rf\"],\"signal\":[\"trailing_mean\",\"z\",125],\"vol\":[\"trailing_std\",\"r_excess\",33],\"vol_lag\":[\"lag\",\"vol\",1],\"weight\":[\"gt\",\"signal\",0],\"z\":[\"div\",\"r_excess\",\"vol_lag\"]}},\"single_ewma_250_binary\":{\"program\":{\"r_excess\":[\"sub\",\"mkt\",\"rf\"],\"signal\":[\"trailing_mean\",\"z\",250],\"vol\":[\"trailing_std\",\"r_excess\",33],\"vol_lag\":[\"lag\",\"vol\",1],\"weight\":[\"gt\",\"signal\",0],\"z\":[\"div\",\"r_excess\",\"vol_lag\"]}}}},\"max_trials\":4,\"origin\":\"replication\",\"primary_metric\":\"Sharpe ratio\",\"prospective_start\":\"2026-12-01\",\"publication_date\":\"2026-07-21\",\"rejection_rules\":[\"Deflated Sharpe Ratio (DSR) < 0.95 across tested trials.\",\"Probability of Backtest Overfitting (PBO) > 0.20.\",\"Holdout risk-adjusted performance does not beat an exposure-matched benchmark.\",\"Four-factor annualized alpha t-statistic < 2.0.\"],\"research_only\":true,\"signal_rule\":\"First compute market excess return as r_excess = mkt - rf. Volatility is estimated from trailing returns using an EWMA or standard moving average proxy (here 33-day trailing standard deviation of r_excess). Normalized return is computed as z_t = r_excess / sigma_{t-1}. A trend signal S_t is then constructed using moving averages of normalized returns: for the primary trial, a long-short moving average filter comparing a slow lookback (250 days) and a fast lookback (20 days). Alternatively, single moving average lookbacks of 250 days or 125 days are evaluated.\",\"sizing_rule\":\"Unlevered long/cash: allocation weight w_t is either binary (1.0 when S_t > 0, else 0.0) or proportional clipped (min(1.0, max(0.0, 0.5 + 0.5 * S_t))). Uninvested capital earns the risk-free rate.\",\"source_urls\":[\"https://arxiv.org/abs/2607.19497\"],\"title\":\"EWMA Volatility-Normalized Trend-Following on US Equities\",\"universe\":[\"US Equities (CRSP Value-Weighted Market Index)\"],\"version\":1}",
+    "spec_pretty": "{\n \"idea_id\": \"ewma-trend-following-us-market\",\n \"version\": 1,\n \"origin\": \"replication\",\n \"title\": \"EWMA Volatility-Normalized Trend-Following on US Equities\",\n \"economic_mechanism\": \"Filtering volatility-normalized equity market returns with an exponentially weighted moving average (EWMA) or long-short EWMA filter identifies persistent drift and low-frequency spectral mass while damping high-frequency noise and volatility clustering. Volatility normalization scales returns by recent realized volatility, stabilizing the signal's variance over time and preventing high-volatility regimes from dominating signal generation. Allocating between equities and cash based on this filter is hypothesized to generate positive risk-adjusted excess returns over buy-and-hold by cutting equity exposure during sustained market downtrends.\",\n \"falsification\": [\n  \"The primary strategy fails to achieve a statistically significant positive four-factor alpha (Fama-French 3-factor + Carhart momentum, t-stat < 2.0).\",\n  \"The primary strategy underperforms a static buy-and-hold portfolio with identical average market exposure on risk-adjusted metrics over the holdout period.\",\n  \"The strategy's performance collapses after accounting for execution lag (1 trading day) and transaction costs (5 bps).\"\n ],\n \"source_urls\": [\n  \"https://arxiv.org/abs/2607.19497\"\n ],\n \"publication_date\": \"2026-07-21\",\n \"universe\": [\n  \"US Equities (CRSP Value-Weighted Market Index)\"\n ],\n \"data_requirements\": [\n  {\n   \"name\": \"ff_us_market_daily\",\n   \"units\": \"decimal daily returns\",\n   \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n   \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n   \"missing_data_action\": \"skip_signal\"\n  }\n ],\n \"signal_rule\": \"First compute market excess return as r_excess = mkt - rf. Volatility is estimated from trailing returns using an EWMA or standard moving average proxy (here 33-day trailing standard deviation of r_excess). Normalized return is computed as z_t = r_excess / sigma_{t-1}. A trend signal S_t is then constructed using moving averages of normalized returns: for the primary trial, a long-short moving average filter comparing a slow lookback (250 days) and a fast lookback (20 days). Alternatively, single moving average lookbacks of 250 days or 125 days are evaluated.\",\n \"entry_rule\": \"Enter long equity at market close when the trend signal S_t > 0, evaluated using data through close t-1 and executed at close t.\",\n \"exit_rule\": \"Exit equity to risk-free cash (T-bills) at market close when the trend signal S_t <= 0, evaluated using data through close t-1 and executed at close t.\",\n \"sizing_rule\": \"Unlevered long/cash: allocation weight w_t is either binary (1.0 when S_t > 0, else 0.0) or proportional clipped (min(1.0, max(0.0, 0.5 + 0.5 * S_t))). Uninvested capital earns the risk-free rate.\",\n \"benchmarks\": [\n  \"buy_and_hold\",\n  \"time_series_momentum\"\n ],\n \"primary_metric\": \"Sharpe ratio\",\n \"rejection_rules\": [\n  \"Deflated Sharpe Ratio (DSR) < 0.95 across tested trials.\",\n  \"Probability of Backtest Overfitting (PBO) > 0.20.\",\n  \"Holdout risk-adjusted performance does not beat an exposure-matched benchmark.\",\n  \"Four-factor annualized alpha t-statistic < 2.0.\"\n ],\n \"max_trials\": 4,\n \"historical_start\": \"1990-01-01\",\n \"historical_end\": \"2025-12-31\",\n \"prospective_start\": \"2026-12-01\",\n \"research_only\": true,\n \"implementation\": {\n  \"dataset\": \"ff_us_market_daily\",\n  \"family\": \"composite\",\n  \"trials\": {\n   \"ls_ewma_250_20_binary\": {\n    \"program\": {\n     \"r_excess\": [\n      \"sub\",\n      \"mkt\",\n      \"rf\"\n     ],\n     \"vol\": [\n      \"trailing_std\",\n      \"r_excess\",\n      33\n     ],\n     \"vol_lag\": [\n      \"lag\",\n      \"vol\",\n      1\n     ],\n     \"z\": [\n      \"div\",\n      \"r_excess\",\n      \"vol_lag\"\n     ],\n     \"fast\": [\n      \"trailing_mean\",\n      \"z\",\n      20\n     ],\n     \"slow\": [\n      \"trailing_mean\",\n      \"z\",\n      250\n     ],\n     \"signal\": [\n      \"sub\",\n      \"slow\",\n      \"fast\"\n     ],\n     \"weight\": [\n      \"gt\",\n      \"signal\",\n      0\n     ]\n    }\n   },\n   \"single_ewma_250_binary\": {\n    \"program\": {\n     \"r_excess\": [\n      \"sub\",\n      \"mkt\",\n      \"rf\"\n     ],\n     \"vol\": [\n      \"trailing_std\",\n      \"r_excess\",\n      33\n     ],\n     \"vol_lag\": [\n      \"lag\",\n      \"vol\",\n      1\n     ],\n     \"z\": [\n      \"div\",\n      \"r_excess\",\n      \"vol_lag\"\n     ],\n     \"signal\": [\n      \"trailing_mean\",\n      \"z\",\n      250\n     ],\n     \"weight\": [\n      \"gt\",\n      \"signal\",\n      0\n     ]\n    }\n   },\n   \"single_ewma_125_binary\": {\n    \"program\": {\n     \"r_excess\": [\n      \"sub\",\n      \"mkt\",\n      \"rf\"\n     ],\n     \"vol\": [\n      \"trailing_std\",\n      \"r_excess\",\n      33\n     ],\n     \"vol_lag\": [\n      \"lag\",\n      \"vol\",\n      1\n     ],\n     \"z\": [\n      \"div\",\n      \"r_excess\",\n      \"vol_lag\"\n     ],\n     \"signal\": [\n      \"trailing_mean\",\n      \"z\",\n      125\n     ],\n     \"weight\": [\n      \"gt\",\n      \"signal\",\n      0\n     ]\n    }\n   },\n   \"ls_ewma_250_20_clipped\": {\n    \"program\": {\n     \"r_excess\": [\n      \"sub\",\n      \"mkt\",\n      \"rf\"\n     ],\n     \"vol\": [\n      \"trailing_std\",\n      \"r_excess\",\n      33\n     ],\n     \"vol_lag\": [\n      \"lag\",\n      \"vol\",\n      1\n     ],\n     \"z\": [\n      \"div\",\n      \"r_excess\",\n      \"vol_lag\"\n     ],\n     \"fast\": [\n      \"trailing_mean\",\n      \"z\",\n      20\n     ],\n     \"slow\": [\n      \"trailing_mean\",\n      \"z\",\n      250\n     ],\n     \"signal\": [\n      \"sub\",\n      \"slow\",\n      \"fast\"\n     ],\n     \"half_signal\": [\n      \"mul\",\n      \"signal\",\n      0.5\n     ],\n     \"scaled\": [\n      \"add\",\n      \"half_signal\",\n      0.5\n     ],\n     \"weight\": [\n      \"clip\",\n      \"scaled\",\n      0.0,\n      1.0\n     ]\n    }\n   }\n  },\n  \"primary\": \"ls_ewma_250_20_binary\",\n  \"rebalance\": \"daily\",\n  \"execution_lag_days\": 1,\n  \"cost_bps\": 5.0,\n  \"max_weight\": 1.0\n }\n}",
+    "spec_hash": "55accbe6fe4691b91ade0096ec6a99b0ebdc9251876903edc7e9fa59cc395c81",
+    "critique_raw": "```json\n{\n  \"decision\": \"revise\",\n  \"issues\": [\n    {\n      \"severity\": \"major\",\n      \"category\": \"Implementation mismatch\",\n      \"description\": \"The study is presented as an EWMA replication, but every trend filter in the programs uses an equally weighted trailing mean, not an exponentially weighted moving average. The programs therefore do not implement the named filter.\",\n      \"fix\": \"Implement the source's EWMA filters with declared decay parameters, or relabel the study as a simple-moving-average adaptation and document its departures from the source.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Economic mechanism\",\n      \"description\": \"The primary signal is the slow mean minus the fast mean. It is zero under a sustained constant positive or negative normalized return, and can become positive as returns deteriorate. Thus the stated mechanism of holding equities during persistent positive drift and cutting exposure during sustained downtrends does not imply this rule.\",\n      \"fix\": \"Provide a mechanism that specifically supports slow-minus-fast positioning, or predeclare a trend rule aligned with the stated mechanism and update the implementation.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Sizing rule inconsistency\",\n      \"description\": \"The entry and exit rules say the portfolio is in cash whenever S <= 0, but the clipped trial holds positive equity for -1 < S <= 0, including 50% at S = 0. That trial's final weight contradicts the published trading rules.\",\n      \"fix\": \"Specify separate entry and sizing rules for the clipped trial, or change its program to enforce the stated exit rule.\"\n    }\n  ],\n  \"summary\": \"Revise the filter definition, reconcile the primary signal with its economic rationale, and make the clipped trial's trading rules consistent with its program.\"\n}\n```",
+    "rounds": [
+      {
+        "round": 1,
+        "spec_hash": "778c5191dd062334fbe0d49afdbd550f29d540852cf5a938c187dafa45798433",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Signal direction",
+              "description": "The signal rule specifies the long-window mean minus the short-window mean, but trials 1 and 4 compute the short-window mean minus the long-window mean. This reverses the primary binary signal.",
+              "fix": "Choose the intended ordering and make the text and both programs agree."
+            },
+            {
+              "severity": "major",
+              "category": "Return normalization",
+              "description": "The rule specifies volatility-normalized excess returns, but every trial divides total market return by lagged volatility without subtracting the T-bill return. This can change signal states and weights.",
+              "fix": "Normalize mkt minus rf, or explicitly change the stated rule to total returns."
+            },
+            {
+              "severity": "major",
+              "category": "Weight implementation",
+              "description": "The entry and exit rules say to hold cash when the signal is zero or negative. Trial 4 instead holds 50% equity at zero and a positive equity weight for negative signals above -1.",
+              "fix": "Either apply the stated exit rule to trial 4 or explicitly declare that continuous sizing overrides it."
+            },
+            {
+              "severity": "major",
+              "category": "Method description",
+              "description": "The title calls this an EWMA strategy, but the programs use trailing simple means and a trailing standard deviation, not exponential weighting. The advertised method therefore differs from the implementation.",
+              "fix": "Implement and specify the intended exponential weighting, or rename the study to describe the actual filters."
+            },
+            {
+              "severity": "major",
+              "category": "Economic mechanism",
+              "description": "A difference between moving averages of normalized returns measures a change in recent average returns relative to the longer-term average, not the direction of persistent trend drift. A sustained positive drift can produce a signal near zero, and an improving negative drift can produce a positive signal.",
+              "fix": "Revise the mechanism and falsification claims to match this relative-return filter, or specify a trend measure that tests the claimed mechanism."
+            },
+            {
+              "severity": "major",
+              "category": "Verdict rules",
+              "description": "The stated rejection rules substitute a holdout return comparison for the protocol's holdout Sharpe comparison and add a holdout four-factor alpha threshold. The protocol instead requires the alpha threshold pre-holdout, so the published criteria differ from the enforced verdict.",
+              "fix": "State the fixed protocol's gates accurately; label any additional holdout statistics as descriptive rather than verdict criteria."
+            }
+          ],
+          "summary": "The primary program differs from the stated signal, and the return, sizing, method and verdict descriptions require reconciliation before the backtest is interpretable."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 2,
+        "spec_hash": "e087b698a56bc55a0ef95b4fbee6a1dbab3c066205aceb18942891b94c10b843",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "Composite implementation",
+              "description": "All four programs use mkt_excess, but the dataset provides mkt and rf, not a column named mkt_excess. None of the programs computes the subtraction specified in the signal rule.",
+              "fix": "Add a mkt_excess = mkt - rf node to each program, or explicitly use the dataset's Mkt-RF column."
+            },
+            {
+              "severity": "minor",
+              "category": "Sizing description",
+              "description": "The continuous exit rule says exposure reduces toward zero as the signal drops below -1, but the specified formula is already zero at -1 and remains zero below it.",
+              "fix": "State that exposure decreases as the signal falls from 1 to -1 and is zero at or below -1."
+            }
+          ],
+          "summary": "The composite programs reference an input that the dataset does not provide or the programs derive."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 3,
+        "spec_hash": "55accbe6fe4691b91ade0096ec6a99b0ebdc9251876903edc7e9fa59cc395c81",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Implementation mismatch",
+              "description": "The study is presented as an EWMA replication, but every trend filter in the programs uses an equally weighted trailing mean, not an exponentially weighted moving average. The programs therefore do not implement the named filter.",
+              "fix": "Implement the source's EWMA filters with declared decay parameters, or relabel the study as a simple-moving-average adaptation and document its departures from the source."
+            },
+            {
+              "severity": "major",
+              "category": "Economic mechanism",
+              "description": "The primary signal is the slow mean minus the fast mean. It is zero under a sustained constant positive or negative normalized return, and can become positive as returns deteriorate. Thus the stated mechanism of holding equities during persistent positive drift and cutting exposure during sustained downtrends does not imply this rule.",
+              "fix": "Provide a mechanism that specifically supports slow-minus-fast positioning, or predeclare a trend rule aligned with the stated mechanism and update the implementation."
+            },
+            {
+              "severity": "major",
+              "category": "Sizing rule inconsistency",
+              "description": "The entry and exit rules say the portfolio is in cash whenever S <= 0, but the clipped trial holds positive equity for -1 < S <= 0, including 50% at S = 0. That trial's final weight contradicts the published trading rules.",
+              "fix": "Specify separate entry and sizing rules for the clipped trial, or change its program to enforce the stated exit rule."
+            }
+          ],
+          "summary": "Revise the filter definition, reconcile the primary signal with its economic rationale, and make the clipped trial's trading rules consistent with its program."
+        },
+        "open_major": 3,
+        "approved": true
+      }
+    ],
+    "feedback": "- [major] Implementation mismatch: The study is presented as an EWMA replication, but every trend filter in the programs uses an equally weighted trailing mean, not an exponentially weighted moving average. The programs therefore do not implement the named filter. Fix: Implement the source's EWMA filters with declared decay parameters, or relabel the study as a simple-moving-average adaptation and document its departures from the source.\n- [major] Economic mechanism: The primary signal is the slow mean minus the fast mean. It is zero under a sustained constant positive or negative normalized return, and can become positive as returns deteriorate. Thus the stated mechanism of holding equities during persistent positive drift and cutting exposure during sustained downtrends does not imply this rule. Fix: Provide a mechanism that specifically supports slow-minus-fast positioning, or predeclare a trend rule aligned with the stated mechanism and update the implementation.\n- [major] Sizing rule inconsistency: The entry and exit rules say the portfolio is in cash whenever S <= 0, but the clipped trial holds positive equity for -1 < S <= 0, including 50% at S = 0. That trial's final weight contradicts the published trading rules. Fix: Specify separate entry and sizing rules for the clipped trial, or change its program to enforce the stated exit rule.",
+    "approved": true,
+    "validations_round_1": 1,
+    "validations_round_2": 2,
+    "frozen": true
+  },
+  "study_id": "ewma-trend-following-us-market-11ec7185",
+  "verdict": "reject",
+  "lab_reported": {
+    "study_id": "ewma-trend-following-us-market-11ec7185",
+    "verdict": "reject"
+  },
+  "cost_usd": 0.14810445,
+  "calls": [
+    {
+      "id": 82,
+      "at": "2026-11-30T13:01:46+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3054,
+      "output_tokens": 22,
+      "cost_usd": 0.002373,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 83,
+      "at": "2026-11-30T13:01:49+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6383,
+      "output_tokens": 22,
+      "cost_usd": 0.00486975,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 84,
+      "at": "2026-11-30T13:02:03+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6871,
+      "output_tokens": 1534,
+      "cost_usd": 0.01090575,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 85,
+      "at": "2026-11-30T13:02:13+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 8514,
+      "output_tokens": 1743,
+      "cost_usd": 0.01292175,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 86,
+      "at": "2026-11-30T13:03:06+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2651,
+      "output_tokens": 1713,
+      "cost_usd": 0.011216,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 87,
+      "at": "2026-11-30T13:03:08+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3613,
+      "output_tokens": 22,
+      "cost_usd": 0.00279225,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 88,
+      "at": "2026-11-30T13:03:10+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6942,
+      "output_tokens": 22,
+      "cost_usd": 0.005289,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 89,
+      "at": "2026-11-30T13:03:26+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 7430,
+      "output_tokens": 2140,
+      "cost_usd": 0.0135975,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 90,
+      "at": "2026-11-30T13:03:40+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 9678,
+      "output_tokens": 2128,
+      "cost_usd": 0.0152385,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 91,
+      "at": "2026-11-30T13:04:17+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 3010,
+      "output_tokens": 1213,
+      "cost_usd": 0.009075,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 92,
+      "at": "2026-11-30T13:04:19+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3258,
+      "output_tokens": 22,
+      "cost_usd": 0.002526,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 93,
+      "at": "2026-11-30T13:04:21+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6587,
+      "output_tokens": 22,
+      "cost_usd": 0.00502275,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 94,
+      "at": "2026-11-30T13:04:37+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 7075,
+      "output_tokens": 2070,
+      "cost_usd": 0.01306875,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 95,
+      "at": "2026-11-30T13:04:56+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 9349,
+      "output_tokens": 2055,
+      "cost_usd": 0.014718,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 96,
+      "at": "2026-11-30T13:05:11+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 11508,
+      "output_tokens": 2043,
+      "cost_usd": 0.01629225,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 97,
+      "at": "2026-11-30T13:05:34+00:00",
+      "run_id": "run-20261130T130144Z-17df",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2916,
+      "output_tokens": 899,
+      "cost_usd": 0.007411,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 98,
+      "at": "2026-11-30T13:05:35+00:00",
+      "run_id": "lab:55accbe6fe46",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 419,
+      "output_tokens": 69,
+      "cost_usd": 0.0002982,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 99,
+      "at": "2026-11-30T13:05:39+00:00",
+      "run_id": "lab:55accbe6fe46",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 880,
+      "output_tokens": 90,
+      "cost_usd": 0.000489,
+      "ok": 1,
+      "note": ""
+    }
+  ]
+}

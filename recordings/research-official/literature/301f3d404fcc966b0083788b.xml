@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-30T12:57:17Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2603.01820" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2603.01820</identifier>
+        <datestamp>2026-10-26</datestamp>
+            <setSpec>q-fin:q-fin:TR</setSpec>
+            <setSpec>cs:cs:LG</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2603.01820</id>
+        <created>2026-10-22</created>
+            <updated>2026-10-26</updated>
+        <authors>
+                <author>
+                    <keyname>Saly-Kaufmann</keyname>
+                        <forenames>Adir</forenames>
+                </author>
+                <author>
+                    <keyname>Wood</keyname>
+                        <forenames>Kieran</forenames>
+                </author>
+                <author>
+                    <keyname>Calliess</keyname>
+                        <forenames>Jan-Peter</forenames>
+                </author>
+                <author>
+                    <keyname>Zohren</keyname>
+                        <forenames>Stefan</forenames>
+                </author>
+        </authors>
+        <title>How do standard time series forecasting benchmarks translate to finance? A broad study of risk adjusted performance</title>
+            <categories>q-fin.TR cs.LG</categories>
+            <comments>Accepted for publication in the Journal of Forecasting. 47 pages, 30 figures, 12 tables</comments>
+            <doi>10.1002/for.70233</doi>
+            <license>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</license>
+            <abstract>Forecasting financial asset returns is challenging due to low signal-to-noise ratios, non-stationarity and heavy-tailed distributions. We benchmark 16 deep learning architectures for time series forecasting, including Transformers, State Space Models (SSMs), xLSTMs and recurrent hybrids, on a 15-year daily futures dataset using an end-to-end volatility-targeted Sharpe ratio optimisation task. Our results challenge prevailing assumptions in the literature. Several widely used &#39;state-of-the-art&#39; architectures, including generic Transformers and SSMs, underperformed a simple AR(1) benchmark in a realistic financial forecasting task. The strongest results came from comparatively simple hybrid approaches using recurrent structures: a Variable Selection Network combined with an LSTM achieved the highest Sharpe ratio, while xLSTM showed the greatest robustness to transaction costs. These findings suggest that success on standard time-series benchmarks does not reliably transfer to finance, and that architectures tailored to the unique properties of asset returns may remain more effective than generic attention-based approaches for financial forecasting.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

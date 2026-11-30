@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Testing Dampened Time Series Momentum\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"narration\": \"Can dampening time series momentum during extreme rallies prevent buying bubble tops?\",\n   \"on_screen\": \"Idiosyncratic Nonlinear Time Series Momentum with Extreme Dampening\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"Standard momentum rules buy whenever trailing returns are positive. This paper suggests cutting market exposure when momentum reaches extreme levels.\",\n   \"on_screen\": \"Momentum overextension can precede sharp market reversals\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z = \\\\frac{\\\\sum_{i=0}^{n-1} r_{t-i}}{\\\\sigma_n \\\\sqrt{n}}\",\n   \"narration\": \"First, calculate standardized momentum z. Trailing returns over n days are divided by trailing volatility scaled by the square root of n.\",\n   \"on_screen\": \"Standardized Momentum\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w = \\\\max\\\\left(0, 1 - \\\\frac{z - 2}{2}\\\\right)\",\n   \"narration\": \"Target weight w is zero if z is negative, and one if z is between zero and two. Above two, weight dampens linearly toward zero.\",\n   \"on_screen\": \"Piecewise Dampening Rule\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"We test daily total returns on the US market index from 1990 through 2025. Execution happens at t plus 2 close, charging 5.0 basis points.\",\n   \"on_screen\": \"Tested on US market returns from 1990 to 2025\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"narration\": \"We evaluate 4 trials across different lookback windows. All 4 trials are charged to the Deflated Sharpe test.\",\n   \"on_screen\": \"Accounting for 4 total model trials\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"narration\": \"The primary lookback is 252 days. In the 9.0-year holdout starting late 2016, the strategy achieved a Sharpe ratio of 0.53.\",\n   \"on_screen\": \"Growth of $1: Strategy vs Benchmarks\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"narration\": \"Exposure averaged 0.79 with an annual turnover of 3.87. However, an exposure-matched benchmark achieved a Sharpe ratio of 0.7 in the holdout.\",\n   \"on_screen\": \"Strategy Market Exposure Over Time\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"narration\": \"The strategy passes Deflated Sharpe and transaction cost stress tests. But it fails the alpha t-statistic gate with 0.587, well below 2.0.\",\n   \"on_screen\": \"Verdict Gate Checks\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"narration\": \"The verdict is reject. Dampening extreme momentum trimmed exposure during sustained bull runs, failing to beat exposure-matched buy and hold.\",\n   \"on_screen\": \"Verdict: Reject\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3uARWvT0bGCH8Wpftp4BTeWpdo1VHYi9B_4D8aeYgAK5_zzCv_iiWIvxhztqJTnEl0sM8wVAxGAGZ8laxYaxwurkhoH7yizfBzV-VdbDq3pnzCNXl_vhD-EXQtVuKr8fSHa3oTxJWM2cet0nftMETSXQ9Qf3jFUQv2I_6BzjTr6Oc1vkprtAiDkfXykVPdlN0l1BkGuifeE"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 776,
+  "prompt_token_count": 5484,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5484
+   }
+  ],
+  "total_token_count": 6260
+ }
+}

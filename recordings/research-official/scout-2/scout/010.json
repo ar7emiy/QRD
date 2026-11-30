@@ -1,0 +1,38 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_11031825337785982676",
+     "args": {
+      "since": "2022-01-01",
+      "query": "abs:\"timing\" AND abs:\"equity\" AND (abs:\"moving average\" OR abs:\"volatility\")"
+     },
+     "name": "search_papers"
+    },
+    "thought_signature": "Ep8BCpwBAVjVB3vYi9JBQlFmvcKgD9ZIwn3xoOlJ39Ys-UOycex25fQk8mG8Bh8Jb8vWEJeVEN254sAx6ap0XuWPp3cISsgqCHqQKenvH4o5McjPhHmzUPAoSU-Amx_ORkxFSaJ4FRsT8PeZBkUDrnkmIxGifJQ5Sk-pXW0pXTcwlEZ6P43K9oyDWmsK0aeWu9HtAoU6PsC86R7K6bTs3b9U"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cache_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 19230
+   }
+  ],
+  "cached_content_token_count": 19230,
+  "candidates_token_count": 52,
+  "prompt_token_count": 22056,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 22056
+   }
+  ],
+  "total_token_count": 22108
+ }
+}

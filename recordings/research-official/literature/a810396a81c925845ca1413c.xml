@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Ue196GmZsdmFIGP2TV35dMbRVdo</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"momentum" AND abs:"crash")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:26Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+(abs:%22momentum%22+AND+abs:%22crash%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19903v1</id>
+    <title>Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization for Multi-Asset Portfolios</title>
+    <updated>2026-11-15T09:31:57Z</updated>
+    <link href="https://arxiv.org/abs/2611.19903v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19903v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nested Clustered Optimization (NCO) insulates asset allocation from Markowitz covariance ill-conditioning. However, classical tree clustering relies on static pairwise Pearson correlation, failing to capture time-varying, asymmetric downside risk contagion across multi-asset markets. We propose a unified deep graph machine learning architecture: Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization (ST-GAT-NCO) for multi-asset tactical allocation. The framework extracts temporal momentum and downside risk dynamics via causal dilated 1D-convolutions, then deploys a multi-head Graph Attention Network (GAT) over dynamic market topologies to learn latent spatial node representations. These learned embeddings define an angular metric distance space that guides two-stage downside NCO optimization under institutional constraints and turnover smoothing. Evaluated over a 73-month non-anticipative walk-forward out-of-sample window (January 2020 to January 2026) across 13 global asset classes net of 10 bps transaction costs, ST-GAT-NCO achieves a 5.32% CAGR and 37.06% cumulative net return, delivering an excess Sharpe ratio of 0.30 and a Sortino ratio of 0.48. This substantially outperforms classical Minimum Variance (3.68% CAGR, 0.08 Sharpe), Hierarchical Risk Parity (2.65% CAGR), and Plain Symmetric NCO (4.11% CAGR, 0.15 Sharpe), while restricting maximum drawdown to -13.07% (versus -19.44% for Equal-Weight and -16.36% for Downside NCO) under a controlled one-way turnover of 15.31%/month. Regime analysis confirms active capital preservation across the 2020 COVID-19 crash, 2022 monetary tightening, and 2023-2026 disinflation rallies.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-15T09:31:57Z</published>
+    <arxiv:comment>10 pages, 7 figures, 2 tables. Replication package and dataset available at https://github.com/obo-cloud/multiasset-stgat-nco</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name> Supriadi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.00854v1</id>
+    <title>Dynamics of Periodic Bubbles and Crashes: Modeling Market Overheating and Panic Selling via Cubic Momentum</title>
+    <updated>2026-04-21T00:17:00Z</updated>
+    <link href="https://arxiv.org/abs/2605.00854v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.00854v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper proposes a simple and parsimonious discrete-time simulation model to describe the endogenous formation and periodic collapse of financial bubbles. While existing literature has extensively explored the statistical properties of locally explosive bubble dynamics, capturing the micro-level interplay of investor herd behavior and panic selling within a unified framework remains a challenge. Our model addresses this by introducing a cubic function of market momentum to determine the balance of trading directions. This mechanism drives both trend-following behavior during the bubble phase and sudden market crashes when the momentum exceeds a critical threshold. Furthermore, inspired by the self-exciting nature of the Hawkes process, the model endogenizes``market frenzy" by linking trading frequency directly to the accumulated momentum. Simulation results demonstrate that this minimal setup successfully replicates the complex, nonlinear dynamics of bubbles, including simultaneous surges in liquidity and price, followed by dramatic crashes.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T00:17:00Z</published>
+    <arxiv:comment>12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Naohiro Yoshida</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.12150v1</id>
+    <title>To Trade Or Not To Trade: Cascading Waterfall Round Robin Rebalancing Mechanism for Cryptocurrencies</title>
+    <updated>2024-05-17T12:55:01Z</updated>
+    <link href="https://arxiv.org/abs/2407.12150v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.12150v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have designed an innovative portfolio rebalancing mechanism termed the Cascading Waterfall Round Robin Mechanism. This algorithmic approach recommends an ideal size and number of trades for each asset during the periodic rebalancing process, factoring in the gas fee and slippage. The essence of the model we have created gives indications regarding whether trades should be made on individual assets depending on the uncertainty in the micro - asset level characteristics - and macro - aggregate market factors - environments. In the hyper-volatile crypto market, our approach to daily rebalancing will benefit from volatility. Price movements will cause our algorithm to buy assets that drop in prices and sell as they soar. In fact, the buying and selling happen only when certain boundaries are crossed in order to weed out any market noise and ensure sound trade execution. We have provided several numerical examples to illustrate the steps - including the calculation of several intermediate variables - of our rebalancing mechanism. The Algorithm we have developed can be easily applied outside blockchain to investment funds across all asset classes at any trading frequency and rebalancing duration.
+  Shakespeare As A Crypto Trader:
+  To Trade Or Not To Trade, that is the Question,
+  Whether an Optimizer can Yield the Answer,
+  Against the Spikes and Crashes of Markets Gone Wild,
+  To Quench One's Thirst before Liquidity Runs Dry,
+  Or Wait till the Tide of Momentum turns Mild.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-17T12:55:01Z</published>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Ravi Kashyap</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.08683v1</id>
+    <title>Detecting Financial Market Manipulation with Statistical Physics Tools</title>
+    <updated>2023-08-16T21:35:03Z</updated>
+    <link href="https://arxiv.org/abs/2308.08683v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.08683v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We take inspiration from statistical physics to develop a novel conceptual framework for the analysis of financial markets. We model the order book dynamics as a motion of particles and define the momentum measure of the system as a way to summarise and assess the state of the market. Our approach proves useful in capturing salient financial market phenomena: in particular, it helps detect the market manipulation activities called spoofing and layering. We apply our method to identify pathological order book behaviours during the flash crash of the LUNA cryptocurrency, uncovering widespread instances of spoofing and layering in the market. Furthermore, we establish that our technique outperforms the conventional Z-score-based anomaly detection method in identifying market manipulations across both LUNA and Bitcoin cryptocurrency markets.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-16T21:35:03Z</published>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Haochen Li</name>
+    </author>
+    <author>
+      <name>Maria Polukarova</name>
+    </author>
+    <author>
+      <name>Carmine Ventre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.13727v3</id>
+    <title>Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection</title>
+    <updated>2021-12-20T17:29:36Z</updated>
+    <link href="https://arxiv.org/abs/2105.13727v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.13727v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Momentum strategies are an important part of alternative investments and are at the heart of commodity trading advisors (CTAs). These strategies have, however, been found to have difficulties adjusting to rapid changes in market conditions, such as during the 2020 market crash. In particular, immediately after momentum turning points, where a trend reverses from an uptrend (downtrend) to a downtrend (uptrend), time-series momentum (TSMOM) strategies are prone to making bad bets. To improve the response to regime change, we introduce a novel approach, where we insert an online changepoint detection (CPD) module into a Deep Momentum Network (DMN) [1904.04912] pipeline, which uses an LSTM deep-learning architecture to simultaneously learn both trend estimation and position sizing. Furthermore, our model is able to optimise the way in which it balances 1) a slow momentum strategy which exploits persisting trends, but does not overreact to localised price moves, and 2) a fast mean-reversion strategy regime by quickly flipping its position, then swapping it back again to exploit localised price moves. Our CPD module outputs a changepoint location and severity score, allowing our model to learn to respond to varying degrees of disequilibrium, or smaller and more localised changepoints, in a data driven manner. Back-testing our model over the period 1995-2020, the addition of the CPD module leads to an improvement in Sharpe ratio of one-third. The module is especially beneficial in periods of significant nonstationarity, and in particular, over the most recent years tested (2015-2020) the performance boost is approximately two-thirds. This is interesting as traditional momentum strategies have been underperforming in this period.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-28T10:46:53Z</published>
+    <arxiv:comment>minor changes made to methodology to match implementation</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>The Journal of Financial Data Science Winter 2022, jfds.2021.1.081</arxiv:journal_ref>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <arxiv:doi>10.3905/jfds.2021.1.081</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3905/jfds.2021.1.081" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1204.5055v2</id>
+    <title>Value matters: Predictability of Stock Index Returns</title>
+    <updated>2013-07-15T15:35:44Z</updated>
+    <link href="https://arxiv.org/abs/1204.5055v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1204.5055v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a simple dynamical model of stock index returns which is grounded on the ability of the Cyclically Adjusted Price Earning (CAPE) valuation ratio devised by Robert Shiller to predict long-horizon performances of the market. More precisely, we discuss a discrete time dynamics in which the return growth depends on three components: i) a momentum component, naturally justified in terms of agents' belief that expected returns are higher in bullish markets than in bearish ones, ii) a fundamental component proportional to the logarithmic CAPE at time zero. The initial value of the ratio determines the reference growth level, from which the actual stock price may deviate as an effect of random external disturbances, and iii) a driving component which ensures the diffusive behaviour of stock prices. Under these assumptions, we prove that for a sufficiently large horizon the expected rate of return and the expected gross return are linear in the initial logarithmic CAPE, and their variance goes to zero with a rate of convergence consistent with the diffusive behaviour. Eventually this means that the momentum component may generate bubbles and crashes in the short and medium run, nevertheless the valuation ratio remains a good reference point of future long-run returns.</summary>
+    <category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-04-23T13:18:35Z</published>
+    <arxiv:comment>27 pages, 3 figures, 2 tables; an entirely new econometric section about predictive regressions added</arxiv:comment>
+    <arxiv:primary_category term="q-fin.GN"/>
+    <author>
+      <name>Natascia Angelini</name>
+    </author>
+    <author>
+      <name>Giacomo Bormetti</name>
+    </author>
+    <author>
+      <name>Stefano Marmi</name>
+    </author>
+    <author>
+      <name>Franco Nardini</name>
+    </author>
+  </entry>
+</feed>

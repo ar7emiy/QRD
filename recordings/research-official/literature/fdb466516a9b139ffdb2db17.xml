@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-11-30T09:08:46Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:2509.10483" metadataPrefix="arXiv">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:2509.10483</identifier>
+        <datestamp>2025-09-16</datestamp>
+            <setSpec>q-fin:q-fin:ST</setSpec>
+            <setSpec>q-fin:q-fin:TR</setSpec>
+    </header>
+
+            <metadata>
+                        <arXiv xmlns="http://arxiv.org/OAI/arXiv/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://arxiv.org/OAI/arXiv/ https://oaipmh.arxiv.org/OAI/arXiv.xsd">
+        <id>2509.10483</id>
+        <created>2025-08-29</created>
+            <updated>2025-09-16</updated>
+        <authors>
+                <author>
+                    <keyname>Un</keyname>
+                        <forenames>Kuok Sin</forenames>
+                </author>
+                <author>
+                    <keyname>Ausloos</keyname>
+                        <forenames>Marcel</forenames>
+                </author>
+        </authors>
+        <title>Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock Market Behavior</title>
+            <categories>q-fin.ST q-fin.TR</categories>
+            <comments>36 pages, 69 references, 7 tables, 3 figures ; as prepared for Physica A</comments>
+            <license>http://creativecommons.org/licenses/by-nc-sa/4.0/</license>
+            <abstract>Through a novel approach, this paper shows that substantial change in stock market behavior has a statistically and economically significant impact on equity risk premium predictability both on in-sample and out-of-sample cases. In line with Auer&#39;s &#39;&#39;Bullish ratio&#39;&#39;, a &#39;&#39;Bullish index&#39;&#39; is introduced to measure the changes in stock market behavior, which we describe through a &#39;&#39;fluctuation detrending moving average analysis&#39;&#39; (FDMAA) for returns. We consider 28 indicators. We find that a &#39;&#39;positive shock&#39;&#39; of the Bullish Index is closely related to strong equity risk premium predictability for forecasts based on macroeconomic variables for up to six months. In contrast, a &#39;&#39;negative shock&#39;&#39; is associated with strong equity risk premium predictability with adequate forecasts for up to nine months when based on technical indicators.</abstract>
+    </arXiv>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

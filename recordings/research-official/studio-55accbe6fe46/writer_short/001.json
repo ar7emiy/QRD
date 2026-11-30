@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"format\": \"short\",\n  \"title\": \"EWMA Volatility-Normalized Trend-Following\",\n  \"scenes\": [\n    {\n      \"kind\": \"title\",\n      \"narration\": \"Can scaling market returns by volatility improve a trend-following rule?\",\n      \"on_screen\": \"EWMA Volatility-Normalized Trend-Following on US Equities\"\n    },\n    {\n      \"kind\": \"formula\",\n      \"narration\": \"Daily excess return is scaled by its thirty-three day trailing volatility.\",\n      \"on_screen\": \"Volatility normalization\",\n      \"latex\": \"z_t = \\\\frac{r_{excess}}{\\\\sigma_{t-1}}\"\n    },\n    {\n      \"kind\": \"curves\",\n      \"narration\": \"In a backtest on US index returns, holdout Sharpe dropped to 0.14.\",\n      \"on_screen\": \"Backtest 1990 to 2025\"\n    },\n    {\n      \"kind\": \"checks\",\n      \"narration\": \"It underperformed a portfolio with matched market exposure by 0.556 in Sharpe.\",\n      \"on_screen\": \"Gate checks\"\n    },\n    {\n      \"kind\": \"verdict\",\n      \"narration\": \"The idea is rejected. Deflated Sharpe reached 0.786, and alpha was negative.\",\n      \"on_screen\": \"Verdict: Reject\"\n    }\n  ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3t0_Kr8Eyz9c8_-btGbkCErBkFL37mb2oZBQDRFSm9n79iQSSL1RyLIGplll4hmH_hZ3D4VRfKrkI97g2i1Fpx1qEcG32K71axcU6vjbtJQy42YJu_R4AG9H0mfHbF45JpYC1aZ0qrPzY_-1TGR317dFv-cs-St7dQNn27Iv34moALnL3OkjnsNRi8HfYfdGoCsjcPomhUx"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 336,
+  "prompt_token_count": 4235,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4235
+   }
+  ],
+  "total_token_count": 4571
+ }
+}

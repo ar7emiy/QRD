@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Dampening Extreme Momentum: A Backtest\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Idiosyncratic Nonlinear Time Series Momentum with Extreme Dampening\",\n   \"narration\": \"Can curbing equity exposure during extreme market run-ups protect portfolios from painful crashes? Let us look at the backtest.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Momentum can overextend into euphoria before severe reversals\",\n   \"narration\": \"Standard time-series momentum stays fully invested whenever trailing trends are positive. But strong trends can overextend into speculative bubbles, leaving investors vulnerable to sudden crashes.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_t = \\\\frac{\\\\sum_{i=0}^{n-1} r_{t-i}}{\\\\sigma_t \\\\sqrt{n}}\",\n   \"narration\": \"First, the rule standardizes momentum. At each close, it sums daily market index returns over n days and divides by trailing volatility scaled by the square root of n.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_t = \\\\max\\\\left(0, 1 - \\\\frac{z_t - 2}{2}\\\\right)\",\n   \"narration\": \"When standardized momentum z is zero or negative, the signal is zero. Between zero and two, weight is one. Above two, weight dampens linearly, reaching zero at four.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Four parameter trials tested with a two day execution lag\",\n   \"narration\": \"We test four model trials on US market index returns from 1990 through 2025. Every trial is accounted for. Orders execute at close two days later, with five basis points of cost.\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"on_screen\": \"Target market weight over time\",\n   \"narration\": \"The primary two hundred fifty-two day strategy averages an equity weight of zero point seven nine. Turnover is three point eight seven times per year as exposure cuts back in wild rallies and downtrends.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Holdout growth of one dollar from 2016 through 2025\",\n   \"narration\": \"Here is portfolio growth, with the nine-year holdout shaded. In-sample Sharpe was zero point six zero. In the holdout, the strategy produced a Sharpe of zero point five three.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Gate checks evaluate alpha and holdout benchmarks\",\n   \"narration\": \"Now for the gate checks. Deflated Sharpe passed at zero point nine eight five. However, holdout alpha t-statistic reached only zero point five eight seven, far below the required two point zero.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Strategy underperformed the exposure matched baseline\",\n   \"narration\": \"Crucially, the strategy underperformed an exposure-matched benchmark in the holdout by zero point one six four in Sharpe. The benchmark delivered zero point seven zero, while damping momentum trailed.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Rejected: Fails alpha and exposure matched benchmarks\",\n   \"narration\": \"The strategy is rejected. Dampening exposure during strong trends shaved off upside during the recent bull market without generating statistically significant alpha.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3vhEFkKGNA5AH1PWAzu_9mtnPl7iFCygbhsasQ5QPEoyzbiOtUGKF3Tx5zv4Sks0lt6ejQwHaFuMAZSrX67xYYhplkBMthseVhWrIpqaO9IkAQUY2QWTyjF84W3Aodm7oFJTtoP7ByHMD0tVFJRdWTcKlDRYSwwtxnrKQkQqPCImpHbhak7oFrkUIjXlsAwRKn7YiNt6rDI"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 826,
+  "prompt_token_count": 5439,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5439
+   }
+  ],
+  "total_token_count": 6265
+ }
+}

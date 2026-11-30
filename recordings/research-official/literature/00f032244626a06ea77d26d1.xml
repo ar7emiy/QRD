@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Z+a0CVbzUU1/g1fOMyMe0YmuhHE</id>
+  <title>arXiv Query: search_query=cat:q-fin.* AND (abs:"time series momentum")&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-11-30T12:52:03Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:q-fin.*+AND+abs:%22time+series+momentum%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>15</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.15646v1</id>
+    <title>Idiosyncratic Market Effects in Global Time Series Momentum</title>
+    <updated>2026-11-11T15:56:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.15646v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.15646v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series momentum is a pervasive explanatory factor in financial markets whereby a market's recent historical average return positively predicts future returns. Recent applications of statistical learning augment the traditional linear model definition with a more descriptive global nonlinear factor model. We extend the work of \citet{MoskowitzNonlinear} and demonstrate that models fit at the individual market level exhibit response curves that are distinct from the global factor model. We highlight the heterogeneity of forward market returns as a function of time series momentum and provide a framework that enables each feature-market pair to express its unique prediction behaviour. Empirical results demonstrate that, despite substantially smaller sample sizes, fitting nonlinear models to individual markets is a robust and often overlooked modelling approach that can result in a marginal improvement in out-of-sample performance.</summary>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-11T15:56:37Z</published>
+    <arxiv:primary_category term="q-fin.MF"/>
+    <author>
+      <name>Andrew Butler</name>
+    </author>
+    <author>
+      <name>Maciej Zawadzki</name>
+    </author>
+    <author>
+      <name>Adam Butler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.19497v1</id>
+    <title>The Science and Practice of Trend-Following Systems</title>
+    <updated>2026-07-21T18:16:01Z</updated>
+    <link href="https://arxiv.org/abs/2607.19497v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.19497v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a unified approach to designing trend-following (TF) systems and classify them into European, American, and Time Series Momentum categories. For European TF systems, we derive an exact relationship between profit-and-loss, autocorrelation, and drift in volatility-normalized returns. We analyze the expected return under fractional ARFIMA processes and show that TF systems are profitable when the long-term autocorrelation is positive, even under short-term mean reversion. In the frequency domain, the expected return is represented as a Poisson-kernel reading of the analytical or empirical spectrum of the volatility-normalized returns: the system profits at zero drift when the kernel-weighted spectral mass exceeds one, so trend-following alpha is excess spectral mass at low frequencies. Longer lookbacks benefit in addition from the squared drift of the return process. We derive the closed-form Sharpe ratio, with the excess kurtosis of the innovations entering through a single loading, and the net Sharpe ratio and cost-optimal span under trading costs. Under white noise, we derive the closed-form skewness of aggregated TF returns, which is positive at every horizon and peaks near half the filter span. Monte Carlo experiments confirm the analytical results. We show that the positive skewness of TF returns is structural under various model assumptions. Empirically, we evaluate the systems on liquid contracts, and show that all TF systems are strongly correlated and our analytical results can be applied for their performance attribution. Our results enable design, simulation, and performance attribution of TF systems from trend persistence, mean reversion, drift, and skewness.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-21T18:16:01Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Artur Sepp</name>
+    </author>
+    <author>
+      <name>Vladimir Lucic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00475v1</id>
+    <title>End-to-End Parametric Portfolio Policies for Cross-Asset Futures Timing: When Do AI Models Beat Simple Rules?</title>
+    <updated>2026-07-01T05:49:41Z</updated>
+    <link href="https://arxiv.org/abs/2607.00475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Timing-based tilts across asset classes can drive much of the risk and return of a diversified cross-asset portfolio. The standard approach forecasts returns and then optimizes weights. We instead study an end-to-end AI-based policy that maps market states directly to portfolio weights, and we then ask when this one-step modeling approach outperforms simple rules-based strategies. We train these policies on the sixteen most liquid CME futures, where an edge is unlikely to be due to illiquidity, using a differentiable Sharpe ratio loss function, and we benchmark them against equal weighting, risk parity, and time-series momentum. The learned policies rank above the rules on the pooled cross-asset portfolio and in several sub-asset classes, but not uniformly. In gross terms, an LSTM and a transformer-based architecture perform comparably out-of-sample, but diverge when we consider transaction costs. The transformer generates the stronger learned policy, trades far less than the LSTM, and matches or exceeds equal weighting through moderate cost.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T05:49:41Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Austin Pollok</name>
+    </author>
+    <author>
+      <name>Kevin Robik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.12725v1</id>
+    <title>(Non-Parametric) Bootstrap Robust Optimization for Portfolios and Trading Strategies</title>
+    <updated>2025-10-14T17:06:03Z</updated>
+    <link href="https://arxiv.org/abs/2510.12725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.12725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robust optimization provides a principled framework for decision-making under uncertainty, with broad applications in finance, engineering, and operations research. In portfolio optimization, uncertainty in expected returns and covariances demands methods that mitigate estimation error, parameter instability, and model misspecification. Traditional approaches, including parametric, bootstrap-based, and Bayesian methods, enhance stability by relying on confidence intervals or probabilistic priors but often impose restrictive assumptions. This study introduces a non-parametric bootstrap framework for robust optimization in financial decision-making. By resampling empirical data, the framework constructs flexible, data-driven confidence intervals without assuming specific distributional forms, thus capturing uncertainty in statistical estimates, model parameters, and utility functions. Treating utility as a random variable enables percentile-based optimization, naturally suited for risk-sensitive and worst-case decision-making. The approach aligns with recent advances in robust optimization, reinforcement learning, and risk-aware control, offering a unified perspective on robustness and generalization. Empirically, the framework mitigates overfitting and selection bias in trading strategy optimization and improves generalization in portfolio allocation. Results across portfolio and time-series momentum experiments demonstrate that the proposed method delivers smoother, more stable out-of-sample performance, offering a practical, distribution-free alternative to traditional robust optimization methods.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-14T17:06:03Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Daniel Cunha Oliveira</name>
+    </author>
+    <author>
+      <name>Grover Guzman</name>
+    </author>
+    <author>
+      <name>Nick Firoozye</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.12516v1</id>
+    <title>Enhanced Momentum with Momentum Transformers</title>
+    <updated>2024-12-17T04:11:30Z</updated>
+    <link href="https://arxiv.org/abs/2412.12516v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.12516v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The primary objective of this research is to build a Momentum Transformer that is expected to outperform benchmark time-series momentum and mean-reversion trading strategies. We extend the ideas introduced in the paper Trading with the Momentum Transformer: An Intelligent and Interpretable Architecture to equities as the original paper primarily only builds upon futures and equity indices. Unlike conventional Long Short-Term Memory (LSTM) models, which operate sequentially and are optimized for processing local patterns, an attention mechanism equips our architecture with direct access to all prior time steps in the training window. This hybrid design, combining attention with an LSTM, enables the model to capture long-term dependencies, enhance performance in scenarios accounting for transaction costs, and seamlessly adapt to evolving market conditions, such as those witnessed during the Covid Pandemic. We average 4.14% returns which is similar to the original papers results. Our Sharpe is lower at an average of 1.12 due to much higher volatility which may be due to stocks being inherently more volatile than futures and indices.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-17T04:11:30Z</published>
+    <arxiv:comment>7 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Max Mason</name>
+    </author>
+    <author>
+      <name>Waasi A Jagirdar</name>
+    </author>
+    <author>
+      <name>David Huang</name>
+    </author>
+    <author>
+      <name>Rahul Murugan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.08742v1</id>
+    <title>DeepUnifiedMom: Unified Time-series Momentum Portfolio Construction via Multi-Task Learning with Multi-Gate Mixture of Experts</title>
+    <updated>2024-06-13T02:03:03Z</updated>
+    <link href="https://arxiv.org/abs/2406.08742v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.08742v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces DeepUnifiedMom, a deep learning framework that enhances portfolio management through a multi-task learning approach and a multi-gate mixture of experts. The essence of DeepUnifiedMom lies in its ability to create unified momentum portfolios that incorporate the dynamics of time series momentum across a spectrum of time frames, a feature often missing in traditional momentum strategies. Our comprehensive backtesting, encompassing diverse asset classes such as equity indexes, fixed income, foreign exchange, and commodities, demonstrates that DeepUnifiedMom consistently outperforms benchmark models, even after factoring in transaction costs. This superior performance underscores DeepUnifiedMom's capability to capture the full spectrum of momentum opportunities within financial markets. The findings highlight DeepUnifiedMom as an effective tool for practitioners looking to exploit the entire range of momentum opportunities. It offers a compelling solution for improving risk-adjusted returns and is a valuable strategy for navigating the complexities of portfolio management.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-13T02:03:03Z</published>
+    <arxiv:comment>21 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Joel Ong</name>
+    </author>
+    <author>
+      <name>Dorien Herremans</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.10500v2</id>
+    <title>Few-Shot Learning Patterns in Financial Time-Series for Trend-Following Strategies</title>
+    <updated>2024-03-28T16:30:07Z</updated>
+    <link href="https://arxiv.org/abs/2310.10500v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.10500v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Forecasting models for systematic trading strategies do not adapt quickly when financial market conditions rapidly change, as was seen in the advent of the COVID-19 pandemic in 2020, causing many forecasting models to take loss-making positions. To deal with such situations, we propose a novel time-series trend-following forecaster that can quickly adapt to new market conditions, referred to as regimes. We leverage recent developments from the deep learning community and use few-shot learning. We propose the Cross Attentive Time-Series Trend Network -- X-Trend -- which takes positions attending over a context set of financial time-series regimes. X-Trend transfers trends from similar patterns in the context set to make forecasts, then subsequently takes positions for a new distinct target regime. By quickly adapting to new financial regimes, X-Trend increases Sharpe ratio by 18.9% over a neural forecaster and 10-fold over a conventional Time-series Momentum strategy during the turbulent market period from 2018 to 2023. Our strategy recovers twice as quickly from the COVID-19 drawdown compared to the neural-forecaster. X-Trend can also take zero-shot positions on novel unseen financial assets obtaining a 5-fold Sharpe ratio increase versus a neural time-series trend forecaster over the same period. Furthermore, the cross-attention mechanism allows us to interpret the relationship between forecasts and patterns in the context set.</summary>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-16T15:20:12Z</published>
+    <arxiv:comment>minor edits</arxiv:comment>
+    <arxiv:primary_category term="q-fin.TR"/>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Samuel Kessler</name>
+    </author>
+    <author>
+      <name>Stephen J. Roberts</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <arxiv:doi>10.3905/jfds.2024.1.157</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3905/jfds.2024.1.157" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.13661v1</id>
+    <title>Constructing Time-Series Momentum Portfolios with Deep Multi-Task Learning</title>
+    <updated>2023-06-08T13:04:44Z</updated>
+    <link href="https://arxiv.org/abs/2306.13661v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.13661v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A diversified risk-adjusted time-series momentum (TSMOM) portfolio can deliver substantial abnormal returns and offer some degree of tail risk protection during extreme market events. The performance of existing TSMOM strategies, however, relies not only on the quality of the momentum signal but also on the efficacy of the volatility estimator. Yet many of the existing studies have always considered these two factors to be independent. Inspired by recent progress in Multi-Task Learning (MTL), we present a new approach using MTL in a deep neural network architecture that jointly learns portfolio construction and various auxiliary tasks related to volatility, such as forecasting realized volatility as measured by different volatility estimators. Through backtesting from January 2000 to December 2020 on a diversified portfolio of continuous futures contracts, we demonstrate that even after accounting for transaction costs of up to 3 basis points, our approach outperforms existing TSMOM strategies. Moreover, experiments confirm that adding auxiliary tasks indeed boosts the portfolio's performance. These findings demonstrate that MTL can be a powerful tool in finance.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-08T13:04:44Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <arxiv:journal_ref>Expert Systems with Applications Volume 230, 15 November 2023, 120587</arxiv:journal_ref>
+    <author>
+      <name>Joel Ong</name>
+    </author>
+    <author>
+      <name>Dorien Herremans</name>
+    </author>
+    <arxiv:doi>10.1016/j.eswa.2023.120587</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.eswa.2023.120587" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.08534v3</id>
+    <title>Trading with the Momentum Transformer: An Intelligent and Interpretable Architecture</title>
+    <updated>2022-11-22T22:53:47Z</updated>
+    <link href="https://arxiv.org/abs/2112.08534v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.08534v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce the Momentum Transformer, an attention-based deep-learning architecture, which outperforms benchmark time-series momentum and mean-reversion trading strategies. Unlike state-of-the-art Long Short-Term Memory (LSTM) architectures, which are sequential in nature and tailored to local processing, an attention mechanism provides our architecture with a direct connection to all previous time-steps. Our architecture, an attention-LSTM hybrid, enables us to learn longer-term dependencies, improves performance when considering returns net of transaction costs and naturally adapts to new market regimes, such as during the SARS-CoV-2 crisis. Via the introduction of multiple attention heads, we can capture concurrent regimes, or temporal dynamics, which are occurring at different timescales. The Momentum Transformer is inherently interpretable, providing us with greater insights into our deep-learning momentum trading strategy, including the importance of different factors over time and the past time-steps which are of the greatest significance to the model.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-16T00:04:12Z</published>
+    <arxiv:comment>included motivation for attention mechanism and additional architecture details</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Sven Giegerich</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.08420v4</id>
+    <title>Trend-Following Strategies via Dynamic Momentum Learning</title>
+    <updated>2021-11-05T19:13:53Z</updated>
+    <link href="https://arxiv.org/abs/2106.08420v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.08420v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time series momentum strategies are widely applied in the quantitative financial industry and its academic research has grown rapidly since the work of Moskowitz, Ooi and Pedersen (2012). However, trading signals are usually obtained via simple observation of past return measurements. In this article we study the benefits of incorporating dynamic econometric models to sequentially learn the time-varying importance of different look-back periods for individual assets. By the use of a dynamic binary classifier model, the investor is able to switch between time-varying or constant relations between past momentum and future returns, dynamically combining or selecting different momentum speeds during turning points, improving trading signals accuracy and portfolio performance. Using data from 56 future contracts we show that a mean-variance investor will be willing to pay a considerable management fee to switch from the traditional naive time series momentum strategy to the dynamic classifier approach.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-15T20:24:32Z</published>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <author>
+      <name>Bruno P. C. Levy</name>
+    </author>
+    <author>
+      <name>Hedibert F. Lopes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.13727v3</id>
+    <title>Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection</title>
+    <updated>2021-12-20T17:29:36Z</updated>
+    <link href="https://arxiv.org/abs/2105.13727v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.13727v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Momentum strategies are an important part of alternative investments and are at the heart of commodity trading advisors (CTAs). These strategies have, however, been found to have difficulties adjusting to rapid changes in market conditions, such as during the 2020 market crash. In particular, immediately after momentum turning points, where a trend reverses from an uptrend (downtrend) to a downtrend (uptrend), time-series momentum (TSMOM) strategies are prone to making bad bets. To improve the response to regime change, we introduce a novel approach, where we insert an online changepoint detection (CPD) module into a Deep Momentum Network (DMN) [1904.04912] pipeline, which uses an LSTM deep-learning architecture to simultaneously learn both trend estimation and position sizing. Furthermore, our model is able to optimise the way in which it balances 1) a slow momentum strategy which exploits persisting trends, but does not overreact to localised price moves, and 2) a fast mean-reversion strategy regime by quickly flipping its position, then swapping it back again to exploit localised price moves. Our CPD module outputs a changepoint location and severity score, allowing our model to learn to respond to varying degrees of disequilibrium, or smaller and more localised changepoints, in a data driven manner. Back-testing our model over the period 1995-2020, the addition of the CPD module leads to an improvement in Sharpe ratio of one-third. The module is especially beneficial in periods of significant nonstationarity, and in particular, over the most recent years tested (2015-2020) the performance boost is approximately two-thirds. This is interesting as traditional momentum strategies have been underperforming in this period.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-28T10:46:53Z</published>
+    <arxiv:comment>minor changes made to methodology to match implementation</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>The Journal of Financial Data Science Winter 2022, jfds.2021.1.081</arxiv:journal_ref>
+    <author>
+      <name>Kieran Wood</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <arxiv:doi>10.3905/jfds.2021.1.081</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3905/jfds.2021.1.081" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2002.04304v1</id>
+    <title>Timing Excess Returns A cross-universe approach to alpha</title>
+    <updated>2020-02-11T10:56:17Z</updated>
+    <link href="https://arxiv.org/abs/2002.04304v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2002.04304v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a simple model that uses time series momentum in order to construct strategies that systematically outperform their benchmark. The simplicity of our model is elegant: We only require a benchmark time series and several related investable indizes, not requiring regression or other models to estimate our parameters. We find that our one size fits all approach delivers significant outperformance in both equity and bond markets while meeting the ex-ante risk requirements, nearly doubling yearly returns vs. the MSCI World and Bloomberg Barclays Euro Aggregate Corporate Bond benchmarks in a long-only backtest. We then combine both approaches into an absolute return strategy by benchmarking vs. the Eonia Total Return Index and find significant outperformance at a sharpe ratio of 1.8. Furthermore, we demonstrate that our model delivers a benefit versus a static portfolio with fixed mean weights, showing that timing of excess return momentum has a sizeable benefit vs. static allocations. This also applies to the passively investable equity factors, where we outperform a static factor exposure portfolio with statistical significance. Also, we show that our model delivers an alpha after deducting transaction costs.</summary>
+    <category term="q-fin.PM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.MF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-02-11T10:56:17Z</published>
+    <arxiv:comment>23 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.PM"/>
+    <author>
+      <name>Marc Rohloff</name>
+    </author>
+    <author>
+      <name>Alexander Vogt</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.10107v1</id>
+    <title>Deep Reinforcement Learning for Trading</title>
+    <updated>2019-11-22T16:10:45Z</updated>
+    <link href="https://arxiv.org/abs/1911.10107v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.10107v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We adopt Deep Reinforcement Learning algorithms to design trading strategies for continuous futures contracts. Both discrete and continuous action spaces are considered and volatility scaling is incorporated to create reward functions which scale trade positions based on market volatility. We test our algorithms on the 50 most liquid futures contracts from 2011 to 2019, and investigate how performance varies across different asset classes including commodities, equity indices, fixed income and FX markets. We compare our algorithms against classical time series momentum strategies, and show that our method outperforms such baseline models, delivering positive profits despite heavy transaction costs. The experiments show that the proposed algorithms can follow large market trends without changing positions and can also scale down, or hold, through consolidation periods.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-22T16:10:45Z</published>
+    <arxiv:comment>16 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Zihao Zhang</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1904.04912v3</id>
+    <title>Enhancing Time Series Momentum Strategies Using Deep Neural Networks</title>
+    <updated>2020-09-27T14:23:03Z</updated>
+    <link href="https://arxiv.org/abs/1904.04912v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.04912v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While time series momentum is a well-studied phenomenon in finance, common strategies require the explicit definition of both a trend estimator and a position sizing rule. In this paper, we introduce Deep Momentum Networks -- a hybrid approach which injects deep learning based trading rules into the volatility scaling framework of time series momentum. The model also simultaneously learns both trend estimation and position sizing in a data-driven manner, with networks directly trained by optimising the Sharpe ratio of the signal. Backtesting on a portfolio of 88 continuous futures contracts, we demonstrate that the Sharpe-optimised LSTM improved traditional methods by more than two times in the absence of transactions costs, and continue outperforming when considering transaction costs up to 2-3 basis points. To account for more illiquid assets, we also propose a turnover regularisation term which trains the network to factor in costs at run-time.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-09T21:06:55Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>The Journal of Financial Data Science, Fall 2019</arxiv:journal_ref>
+    <author>
+      <name>Bryan Lim</name>
+    </author>
+    <author>
+      <name>Stefan Zohren</name>
+    </author>
+    <author>
+      <name>Stephen Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1702.07374v1</id>
+    <title>Time series momentum and contrarian effects in the Chinese stock market</title>
+    <updated>2017-02-07T08:01:39Z</updated>
+    <link href="https://arxiv.org/abs/1702.07374v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.07374v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper concentrates on the time series momentum or contrarian effects in the Chinese stock market. We evaluate the performance of the time series momentum strategy applied to major stock indices in mainland China and explore the relation between the performance of time series momentum strategies and some firm-specific characteristics. Our findings indicate that there is a time series momentum effect in the short run and a contrarian effect in the long run in the Chinese stock market. The performances of the time series momentum and contrarian strategies are highly dependent on the look-back and holding periods and firm-specific characteristics.</summary>
+    <category term="q-fin.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-fin.TR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-07T08:01:39Z</published>
+    <arxiv:comment>11 Latex pages including 1 figure and 4 tables</arxiv:comment>
+    <arxiv:primary_category term="q-fin.ST"/>
+    <arxiv:journal_ref>Physica A 483, 309-318 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Huai-Long Shi</name>
+      <arxiv:affiliation>ECUST</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Wei-Xing Zhou</name>
+      <arxiv:affiliation>ECUST</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1016/j.physa.2017.04.139</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physa.2017.04.139" title="doi"/>
+  </entry>
+</feed>

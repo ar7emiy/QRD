@@ -1,0 +1,371 @@
+{
+  "run_id": "run-20261130T131528Z-d5ea",
+  "state": {
+    "run_id": "run-20261130T131528Z-d5ea",
+    "brief": "<!-- written by code from arXiv metadata -->\n**Paper:** Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach. Eric Benhamou, Jean-Jacques Ohana, Alban Etienne, B\u00e9atrice Guez, Ethan Setrouk, Thomas Jacquot. arXiv:2507.15876, first posted 2025-07-17 (https://arxiv.org/abs/2507.15876).\n**Licence:** http://creativecommons.org/licenses/by/4.0/. **publication_date:** 2025-07-17\n\n# Brief: lookback-straddle trend exposure for US equities\n\n**Origin:** adaptation of a published lookback-straddle drift filter / trend factor to an unlevered long-only US equity account.\n\n**Source:** Eric Benhamou, Jean-Jacques Ohana, Alban Etienne, B\u00e9atrice Guez, Ethan Setrouk, and Thomas Jacquot, \"Re-evaluating Short- and Long-Term Trend Factors in CTA Replication: A Bayesian Graphical Approach\", arXiv:2507.15876, July 2025.\n\n**Claim to test:** Replicating the delta of an option-pricing lookback straddle across distinct lookback horizons creates a scale-free drift filter that captures directional momentum, delivers convex payoffs, and improves risk-adjusted returns compared to passive buy-and-hold.\n\n**Our constraints:**\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\n- No leverage, no shorting: weight between 0 and 1. The original paper deploys long/short positions in multi-asset futures (with signal bounds in [-1, 1]); mapping this to an unlevered [0, 1] allocation tests whether the straddle delta functions effectively as a long/cash equity market-timing and de-risking filter.\n- Decisions at close $t$, executed at close $t+1$; transaction costs included.\n- Historical window: January 1990 to December 2025; prospective period starts after today.\n\n**Trading rule details:**\nFor a given lookback window $n$ (in trading days) and index level $S_t$ (reconstructed from daily total returns):\n1. Compute running extremums over $[t-n+1, t]$: $M_{t,n} = \\max_{t-n+1 \\le j \\le t} S_j$ and $m_{t,n} = \\min_{t-n+1 \\le j \\le t} S_j$.\n2. Compute trailing daily return volatility $\\sigma_n$ over $[t-n+1, t]$ using $\\sigma_n^2 = \\frac{1}{n-1} \\sum_{j=t-n+1}^t [\\ln(S_j / S_{j-1})]^2$.\n3. Calculate the lookback-straddle score: \n   $$T_{t,n} = \\Phi\\left(\\frac{\\ln(S_t / m_{t,n})}{\\sigma_n \\sqrt{n}}\\right) - \\Phi\\left(\\frac{\\ln(M_{t,n} / S_t)}{\\sigma_n \\sqrt{n}}\\right)$$\n   where $\\Phi(\\cdot)$ is the standard normal cumulative distribution function.\n4. For a horizon set $N$, the composite trend score is $F_t = \\frac{1}{|N|} \\sum_{n \\in N} T_{t,n}$. Note that $F_t \\in [-1, 1]$.\n5. Transform $F_t$ to an unlevered equity weight $w_{t+1} \\in [0, 1]$ via the linear mapping: $w_{t+1} = \\max(0, \\min(1, \\frac{F_t + 1}{2}))$, with the remainder $1 - w_{t+1}$ in 1-month T-bills.\n6. Daily rebalancing at next close.\n\n**Trials:**\n- Trial 1 (Primary - Multi-horizon STT): $N = \\{10, 20, 40, 60\\}$ (the paper's Short-Term Trend ensemble).\n- Trial 2: $N = \\{500\\}$ (the paper's Long-Term Trend horizon).\n- Trial 3: $N = \\{10, 20, 40, 60, 500\\}$ (equal-weighted combination of short- and long-term horizons).\n\n**What would count against it:** failure to generate risk-adjusted outperformance (Sharpe ratio, Return/MaxDD) or positive factor-adjusted alpha against passive buy-and-hold or a static fixed-allocation benchmark with identical average exposure after accounting for trading costs.\n\n**Use idea_id:** lookback-straddle-trend-exposure\n",
+    "today": "2026-11-30",
+    "started_at": "2026-11-30T13:15:28+00:00",
+    "round": 3,
+    "expected_idea_id": "lookback-straddle-trend-exposure",
+    "approval_note": "auto-approved: owner's standing approval for autonomous research runs within the budget cap (2026-11-30)",
+    "replay_scope": "desk-lookback-straddle-trend-exposure",
+    "validations_round_0": 2,
+    "spec_draft": "```json\n{\n  \"idea_id\": \"lookback-straddle-trend-exposure\",\n  \"version\": 1,\n  \"origin\": \"replication\",\n  \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n  \"economic_mechanism\": \"Lookback straddles replicate maximum/minimum price drift over trailing lookback horizons. By pricing the synthetic straddle delta across short- and long-term windows, the strategy extracts scale-free directional trend strength, dampening equity exposure during market drawdowns and increasing exposure during sustained upward momentum to improve risk-adjusted convex payoffs relative to buy-and-hold.\",\n  \"falsification\": [\n    \"Fails to deliver positive 3-factor or 4-factor alpha over buy-and-hold after accounting for transaction costs.\",\n    \"Fails to achieve a higher Sharpe ratio than buy-and-hold and an exposure-matched static allocation benchmark in both pre-holdout and holdout evaluation periods.\",\n    \"Fails to survive doubled transaction costs (2x cost_bps) in the pre-holdout period, yielding a Sharpe ratio below the exposure-matched benchmark.\",\n    \"Suffers maximum drawdown equal to or worse than passive equity buy-and-hold.\"\n  ],\n  \"source_urls\": [\n    \"https://arxiv.org/abs/2507.15876\"\n  ],\n  \"publication_date\": \"2025-07-17\",\n  \"universe\": [\n    \"US Equities (CRSP Value-Weighted Market)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"mkt\",\n      \"units\": \"decimal daily total return\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    },\n    {\n      \"name\": \"risk_free_rate\",\n      \"units\": \"decimal daily return\",\n      \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n      \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"For lookback horizons n in N, compute trailing compounded return over n days and trailing standard deviation over n days to calculate normalized drift proxy z_n = (prod(1+r) - 1) / (std * sqrt(n)). Approximate the lookback straddle delta T_{t,n} via tanh(z_n) or linear drift bounding, average across n in N to obtain ensemble signal F_t in [-1, 1], and map to target equity weight w_{t+1} = clip((F_t + 1)/2, 0, 1). Signals are decided at daily close t.\",\n  \"entry_rule\": \"When target weight w_{t+1} > current weight w_t, buy equity index at close t+1 to increase allocation to w_{t+1}.\",\n  \"exit_rule\": \"When target weight w_{t+1} < current weight w_t, sell equity index at close t+1 to reduce allocation to w_{t+1}, reallocating proceeds to 1-month T-bills.\",\n  \"sizing_rule\": \"Target equity weight is w_{t+1} = max(0, min(1, (F_t + 1)/2)), with cash weight 1 - w_{t+1} earning the risk-free rate rf. Max equity weight is 1.0; no shorting or leverage permitted.\",\n  \"benchmarks\": [\n    \"buy_and_hold\",\n    \"exposure_matched_static\"\n  ],\n  \"primary_metric\": \"Sharpe ratio\",\n  \"rejection_rules\": [\n    \"Holdout Sharpe ratio less than exposure-matched static benchmark Sharpe ratio.\",\n    \"Pre-holdout Sharpe ratio under doubled transaction costs (2x cost_bps) less than exposure-matched benchmark Sharpe ratio.\",\n    \"Holdout factor-adjusted alpha t-statistic less than 2.0.\",\n    \"Deflated Sharpe Ratio (DSR) less than 0.95 across all trials evaluated.\",\n    \"If the primary trial is selected using in-sample results, Probability of Backtest Overfitting (PBO) greater than 0.20.\"\n  ],\n  \"max_trials\": 3,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-12-01\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"composite\",\n    \"trials\": {\n      \"stt_ensemble\": {\n        \"program\": {\n          \"c10\": [\n            \"trailing_compound\",\n            \"mkt\",\n            10\n          ],\n          \"s10\": [\n            \"trailing_std\",\n            \"mkt\",\n            10\n          ],\n          \"v10\": [\n            \"mul\",\n            \"s10\",\n            3.1622776601683795\n          ],\n          \"z10\": [\n            \"div\",\n            \"c10\",\n            \"v10\"\n          ],\n          \"sc10\": [\n            \"clip\",\n            \"z10\",\n            -1.0,\n            1.0\n          ],\n          \"c20\": [\n            \"trailing_compound\",\n            \"mkt\",\n            20\n          ],\n          \"s20\": [\n            \"trailing_std\",\n            \"mkt\",\n            20\n          ],\n          \"v20\": [\n            \"mul\",\n            \"s20\",\n            4.47213595499958\n          ],\n          \"z20\": [\n            \"div\",\n            \"c20\",\n            \"v20\"\n          ],\n          \"sc20\": [\n            \"clip\",\n            \"z20\",\n            -1.0,\n            1.0\n          ],\n          \"c40\": [\n            \"trailing_compound\",\n            \"mkt\",\n            40\n          ],\n          \"s40\": [\n            \"trailing_std\",\n            \"mkt\",\n            40\n          ],\n          \"v40\": [\n            \"mul\",\n            \"s40\",\n            6.324555320336759\n          ],\n          \"z40\": [\n            \"div\",\n            \"c40\",\n            \"v40\"\n          ],\n          \"sc40\": [\n            \"clip\",\n            \"z40\",\n            -1.0,\n            1.0\n          ],\n          \"c60\": [\n            \"trailing_compound\",\n            \"mkt\",\n            60\n          ],\n          \"s60\": [\n            \"trailing_std\",\n            \"mkt\",\n            60\n          ],\n          \"v60\": [\n            \"mul\",\n            \"s60\",\n            7.745966692414834\n          ],\n          \"z60\": [\n            \"div\",\n            \"c60\",\n            \"v60\"\n          ],\n          \"sc60\": [\n            \"clip\",\n            \"z60\",\n            -1.0,\n            1.0\n          ],\n          \"sum1\": [\n            \"add\",\n            \"sc10\",\n            \"sc20\"\n          ],\n          \"sum2\": [\n            \"add\",\n            \"sc40\",\n            \"sc60\"\n          ],\n          \"sum_all\": [\n            \"add\",\n            \"sum1\",\n            \"sum2\"\n          ],\n          \"f_score\": [\n            \"mul\",\n            \"sum_all\",\n            0.25\n          ],\n          \"f_plus_1\": [\n            \"add\",\n            \"f_score\",\n            1.0\n          ],\n          \"w_raw\": [\n            \"mul\",\n            \"f_plus_1\",\n            0.5\n          ],\n          \"weight\": [\n            \"clip\",\n            \"w_raw\",\n            0.0,\n            1.0\n          ]\n        }\n      },\n      \"ltt_single\": {\n        \"program\": {\n          \"c500\": [\n            \"trailing_compound\",\n            \"mkt\",\n            500\n          ],\n          \"s500\": [\n            \"trailing_std\",\n            \"mkt\",\n            500\n          ],\n          \"v500\": [\n            \"mul\",\n            \"s500\",\n            22.360679774997898\n          ],\n          \"z500\": [\n            \"div\",\n            \"c500\",\n            \"v500\"\n          ],\n          \"sc500\": [\n            \"clip\",\n            \"z500\",\n            -1.0,\n            1.0\n          ],\n          \"f_plus_1\": [\n            \"add\",\n            \"sc500\",\n            1.0\n          ],\n          \"w_raw\": [\n            \"mul\",\n            \"f_plus_1\",\n            0.5\n          ],\n          \"weight\": [\n            \"clip\",\n            \"w_raw\",\n            0.0,\n            1.0\n          ]\n        }\n      },\n      \"combined_stt_ltt\": {\n        \"program\": {\n          \"c10\": [\n            \"trailing_compound\",\n            \"mkt\",\n            10\n          ],\n          \"s10\": [\n            \"trailing_std\",\n            \"mkt\",\n            10\n          ],\n          \"v10\": [\n            \"mul\",\n            \"s10\",\n            3.1622776601683795\n          ],\n          \"z10\": [\n            \"div\",\n            \"c10\",\n            \"v10\"\n          ],\n          \"sc10\": [\n            \"clip\",\n            \"z10\",\n            -1.0,\n            1.0\n          ],\n          \"c20\": [\n            \"trailing_compound\",\n            \"mkt\",\n            20\n          ],\n          \"s20\": [\n            \"trailing_std\",\n            \"mkt\",\n            20\n          ],\n          \"v20\": [\n            \"mul\",\n            \"s20\",\n            4.47213595499958\n          ],\n          \"z20\": [\n            \"div\",\n            \"c20\",\n            \"v20\"\n          ],\n          \"sc20\": [\n            \"clip\",\n            \"z20\",\n            -1.0,\n            1.0\n          ],\n          \"c40\": [\n            \"trailing_compound\",\n            \"mkt\",\n            40\n          ],\n          \"s40\": [\n            \"trailing_std\",\n            \"mkt\",\n            40\n          ],\n          \"v40\": [\n            \"mul\",\n            \"s40\",\n            6.324555320336759\n          ],\n          \"z40\": [\n            \"div\",\n            \"c40\",\n            \"v40\"\n          ],\n          \"sc40\": [\n            \"clip\",\n            \"z40\",\n            -1.0,\n            1.0\n          ],\n          \"c60\": [\n            \"trailing_compound\",\n            \"mkt\",\n            60\n          ],\n          \"s60\": [\n            \"trailing_std\",\n            \"mkt\",\n            60\n          ],\n          \"v60\": [\n            \"mul\",\n            \"s60\",\n            7.745966692414834\n          ],\n          \"z60\": [\n            \"div\",\n            \"c60\",\n            \"v60\"\n          ],\n          \"sc60\": [\n            \"clip\",\n            \"z60\",\n            -1.0,\n            1.0\n          ],\n          \"c500\": [\n            \"trailing_compound\",\n            \"mkt\",\n            500\n          ],\n          \"s500\": [\n            \"trailing_std\",\n            \"mkt\",\n            500\n          ],\n          \"v500\": [\n            \"mul\",\n            \"s500\",\n            22.360679774997898\n          ],\n          \"z500\": [\n            \"div\",\n            \"c500\",\n            \"v500\"\n          ],\n          \"sc500\": [\n            \"clip\",\n            \"z500\",\n            -1.0,\n            1.0\n          ],\n          \"sum1\": [\n            \"add\",\n            \"sc10\",\n            \"sc20\"\n          ],\n          \"sum2\": [\n            \"add\",\n            \"sc40\",\n            \"sc60\"\n          ],\n          \"sum_stt\": [\n            \"add\",\n            \"sum1\",\n            \"sum2\"\n          ],\n          \"sum_all\": [\n            \"add\",\n            \"sum_stt\",\n            \"sc500\"\n          ],\n          \"f_score\": [\n            \"mul\",\n            \"sum_all\",\n            0.2\n          ],\n          \"f_plus_1\": [\n            \"add\",\n            \"f_score\",\n            1.0\n          ],\n          \"w_raw\": [\n            \"mul\",\n            \"f_plus_1\",\n            0.5\n          ],\n          \"weight\": [\n            \"clip\",\n            \"w_raw\",\n            0.0,\n            1.0\n          ]\n        }\n      }\n    },\n    \"primary\": \"stt_ensemble\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}\n```",
+    "spec_valid": true,
+    "spec_errors": [],
+    "spec_json": "{\"benchmarks\":[\"buy_and_hold\",\"exposure_matched_static\"],\"data_requirements\":[{\"availability_rule\":\"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\"missing_data_action\":\"skip_signal\",\"name\":\"mkt\",\"revision_policy\":\"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\"units\":\"decimal daily total return\"},{\"availability_rule\":\"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\"missing_data_action\":\"skip_signal\",\"name\":\"risk_free_rate\",\"revision_policy\":\"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\"units\":\"decimal daily return\"}],\"economic_mechanism\":\"Lookback straddles replicate maximum/minimum price drift over trailing lookback horizons. By pricing the synthetic straddle delta across short- and long-term windows, the strategy extracts scale-free directional trend strength, dampening equity exposure during market drawdowns and increasing exposure during sustained upward momentum to improve risk-adjusted convex payoffs relative to buy-and-hold.\",\"entry_rule\":\"When target weight w_{t+1} > current weight w_t, buy equity index at close t+1 to increase allocation to w_{t+1}.\",\"exit_rule\":\"When target weight w_{t+1} < current weight w_t, sell equity index at close t+1 to reduce allocation to w_{t+1}, reallocating proceeds to 1-month T-bills.\",\"falsification\":[\"Fails to deliver positive 3-factor or 4-factor alpha over buy-and-hold after accounting for transaction costs.\",\"Fails to achieve a higher Sharpe ratio than buy-and-hold and an exposure-matched static allocation benchmark in both pre-holdout and holdout evaluation periods.\",\"Fails to survive doubled transaction costs (2x cost_bps) in the pre-holdout period, yielding a Sharpe ratio below the exposure-matched benchmark.\",\"Suffers maximum drawdown equal to or worse than passive equity buy-and-hold.\"],\"historical_end\":\"2025-12-31\",\"historical_start\":\"1990-01-01\",\"idea_id\":\"lookback-straddle-trend-exposure\",\"implementation\":{\"cost_bps\":5.0,\"dataset\":\"ff_us_market_daily\",\"execution_lag_days\":1,\"family\":\"composite\",\"max_weight\":1.0,\"primary\":\"stt_ensemble\",\"rebalance\":\"daily\",\"trials\":{\"combined_stt_ltt\":{\"program\":{\"c10\":[\"trailing_compound\",\"mkt\",10],\"c20\":[\"trailing_compound\",\"mkt\",20],\"c40\":[\"trailing_compound\",\"mkt\",40],\"c500\":[\"trailing_compound\",\"mkt\",500],\"c60\":[\"trailing_compound\",\"mkt\",60],\"f_plus_1\":[\"add\",\"f_score\",1.0],\"f_score\":[\"mul\",\"sum_all\",0.2],\"s10\":[\"trailing_std\",\"mkt\",10],\"s20\":[\"trailing_std\",\"mkt\",20],\"s40\":[\"trailing_std\",\"mkt\",40],\"s500\":[\"trailing_std\",\"mkt\",500],\"s60\":[\"trailing_std\",\"mkt\",60],\"sc10\":[\"clip\",\"z10\",-1.0,1.0],\"sc20\":[\"clip\",\"z20\",-1.0,1.0],\"sc40\":[\"clip\",\"z40\",-1.0,1.0],\"sc500\":[\"clip\",\"z500\",-1.0,1.0],\"sc60\":[\"clip\",\"z60\",-1.0,1.0],\"sum1\":[\"add\",\"sc10\",\"sc20\"],\"sum2\":[\"add\",\"sc40\",\"sc60\"],\"sum_all\":[\"add\",\"sum_stt\",\"sc500\"],\"sum_stt\":[\"add\",\"sum1\",\"sum2\"],\"v10\":[\"mul\",\"s10\",3.1622776601683795],\"v20\":[\"mul\",\"s20\",4.47213595499958],\"v40\":[\"mul\",\"s40\",6.324555320336759],\"v500\":[\"mul\",\"s500\",22.360679774997898],\"v60\":[\"mul\",\"s60\",7.745966692414834],\"w_raw\":[\"mul\",\"f_plus_1\",0.5],\"weight\":[\"clip\",\"w_raw\",0.0,1.0],\"z10\":[\"div\",\"c10\",\"v10\"],\"z20\":[\"div\",\"c20\",\"v20\"],\"z40\":[\"div\",\"c40\",\"v40\"],\"z500\":[\"div\",\"c500\",\"v500\"],\"z60\":[\"div\",\"c60\",\"v60\"]}},\"ltt_single\":{\"program\":{\"c500\":[\"trailing_compound\",\"mkt\",500],\"f_plus_1\":[\"add\",\"sc500\",1.0],\"s500\":[\"trailing_std\",\"mkt\",500],\"sc500\":[\"clip\",\"z500\",-1.0,1.0],\"v500\":[\"mul\",\"s500\",22.360679774997898],\"w_raw\":[\"mul\",\"f_plus_1\",0.5],\"weight\":[\"clip\",\"w_raw\",0.0,1.0],\"z500\":[\"div\",\"c500\",\"v500\"]}},\"stt_ensemble\":{\"program\":{\"c10\":[\"trailing_compound\",\"mkt\",10],\"c20\":[\"trailing_compound\",\"mkt\",20],\"c40\":[\"trailing_compound\",\"mkt\",40],\"c60\":[\"trailing_compound\",\"mkt\",60],\"f_plus_1\":[\"add\",\"f_score\",1.0],\"f_score\":[\"mul\",\"sum_all\",0.25],\"s10\":[\"trailing_std\",\"mkt\",10],\"s20\":[\"trailing_std\",\"mkt\",20],\"s40\":[\"trailing_std\",\"mkt\",40],\"s60\":[\"trailing_std\",\"mkt\",60],\"sc10\":[\"clip\",\"z10\",-1.0,1.0],\"sc20\":[\"clip\",\"z20\",-1.0,1.0],\"sc40\":[\"clip\",\"z40\",-1.0,1.0],\"sc60\":[\"clip\",\"z60\",-1.0,1.0],\"sum1\":[\"add\",\"sc10\",\"sc20\"],\"sum2\":[\"add\",\"sc40\",\"sc60\"],\"sum_all\":[\"add\",\"sum1\",\"sum2\"],\"v10\":[\"mul\",\"s10\",3.1622776601683795],\"v20\":[\"mul\",\"s20\",4.47213595499958],\"v40\":[\"mul\",\"s40\",6.324555320336759],\"v60\":[\"mul\",\"s60\",7.745966692414834],\"w_raw\":[\"mul\",\"f_plus_1\",0.5],\"weight\":[\"clip\",\"w_raw\",0.0,1.0],\"z10\":[\"div\",\"c10\",\"v10\"],\"z20\":[\"div\",\"c20\",\"v20\"],\"z40\":[\"div\",\"c40\",\"v40\"],\"z60\":[\"div\",\"c60\",\"v60\"]}}}},\"max_trials\":3,\"origin\":\"replication\",\"primary_metric\":\"Sharpe ratio\",\"prospective_start\":\"2026-12-01\",\"publication_date\":\"2025-07-17\",\"rejection_rules\":[\"Holdout Sharpe ratio less than exposure-matched static benchmark Sharpe ratio.\",\"Pre-holdout Sharpe ratio under doubled transaction costs (2x cost_bps) less than exposure-matched benchmark Sharpe ratio.\",\"Holdout factor-adjusted alpha t-statistic less than 2.0.\",\"Deflated Sharpe Ratio (DSR) less than 0.95 across all trials evaluated.\",\"If the primary trial is selected using in-sample results, Probability of Backtest Overfitting (PBO) greater than 0.20.\"],\"research_only\":true,\"signal_rule\":\"For lookback horizons n in N, compute trailing compounded return over n days and trailing standard deviation over n days to calculate normalized drift proxy z_n = (prod(1+r) - 1) / (std * sqrt(n)). Approximate the lookback straddle delta T_{t,n} via tanh(z_n) or linear drift bounding, average across n in N to obtain ensemble signal F_t in [-1, 1], and map to target equity weight w_{t+1} = clip((F_t + 1)/2, 0, 1). Signals are decided at daily close t.\",\"sizing_rule\":\"Target equity weight is w_{t+1} = max(0, min(1, (F_t + 1)/2)), with cash weight 1 - w_{t+1} earning the risk-free rate rf. Max equity weight is 1.0; no shorting or leverage permitted.\",\"source_urls\":[\"https://arxiv.org/abs/2507.15876\"],\"title\":\"Lookback-Straddle Trend Exposure for US Equities\",\"universe\":[\"US Equities (CRSP Value-Weighted Market)\"],\"version\":1}",
+    "spec_pretty": "{\n \"idea_id\": \"lookback-straddle-trend-exposure\",\n \"version\": 1,\n \"origin\": \"replication\",\n \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n \"economic_mechanism\": \"Lookback straddles replicate maximum/minimum price drift over trailing lookback horizons. By pricing the synthetic straddle delta across short- and long-term windows, the strategy extracts scale-free directional trend strength, dampening equity exposure during market drawdowns and increasing exposure during sustained upward momentum to improve risk-adjusted convex payoffs relative to buy-and-hold.\",\n \"falsification\": [\n  \"Fails to deliver positive 3-factor or 4-factor alpha over buy-and-hold after accounting for transaction costs.\",\n  \"Fails to achieve a higher Sharpe ratio than buy-and-hold and an exposure-matched static allocation benchmark in both pre-holdout and holdout evaluation periods.\",\n  \"Fails to survive doubled transaction costs (2x cost_bps) in the pre-holdout period, yielding a Sharpe ratio below the exposure-matched benchmark.\",\n  \"Suffers maximum drawdown equal to or worse than passive equity buy-and-hold.\"\n ],\n \"source_urls\": [\n  \"https://arxiv.org/abs/2507.15876\"\n ],\n \"publication_date\": \"2025-07-17\",\n \"universe\": [\n  \"US Equities (CRSP Value-Weighted Market)\"\n ],\n \"data_requirements\": [\n  {\n   \"name\": \"mkt\",\n   \"units\": \"decimal daily total return\",\n   \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n   \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n   \"missing_data_action\": \"skip_signal\"\n  },\n  {\n   \"name\": \"risk_free_rate\",\n   \"units\": \"decimal daily return\",\n   \"availability_rule\": \"Each day's mkt value is the value-weighted return from the previous close to that day's close, so a live trader could compute a near-identical number from index closes that evening; the library itself publishes about a month later, which affects data freshness, not backtest timing.\",\n   \"revision_policy\": \"Not point-in-time: CRSP revises history, though revisions to the aggregate market return are small. Live trading would use a fund, whose returns differ slightly.\",\n   \"missing_data_action\": \"skip_signal\"\n  }\n ],\n \"signal_rule\": \"For lookback horizons n in N, compute trailing compounded return over n days and trailing standard deviation over n days to calculate normalized drift proxy z_n = (prod(1+r) - 1) / (std * sqrt(n)). Approximate the lookback straddle delta T_{t,n} via tanh(z_n) or linear drift bounding, average across n in N to obtain ensemble signal F_t in [-1, 1], and map to target equity weight w_{t+1} = clip((F_t + 1)/2, 0, 1). Signals are decided at daily close t.\",\n \"entry_rule\": \"When target weight w_{t+1} > current weight w_t, buy equity index at close t+1 to increase allocation to w_{t+1}.\",\n \"exit_rule\": \"When target weight w_{t+1} < current weight w_t, sell equity index at close t+1 to reduce allocation to w_{t+1}, reallocating proceeds to 1-month T-bills.\",\n \"sizing_rule\": \"Target equity weight is w_{t+1} = max(0, min(1, (F_t + 1)/2)), with cash weight 1 - w_{t+1} earning the risk-free rate rf. Max equity weight is 1.0; no shorting or leverage permitted.\",\n \"benchmarks\": [\n  \"buy_and_hold\",\n  \"exposure_matched_static\"\n ],\n \"primary_metric\": \"Sharpe ratio\",\n \"rejection_rules\": [\n  \"Holdout Sharpe ratio less than exposure-matched static benchmark Sharpe ratio.\",\n  \"Pre-holdout Sharpe ratio under doubled transaction costs (2x cost_bps) less than exposure-matched benchmark Sharpe ratio.\",\n  \"Holdout factor-adjusted alpha t-statistic less than 2.0.\",\n  \"Deflated Sharpe Ratio (DSR) less than 0.95 across all trials evaluated.\",\n  \"If the primary trial is selected using in-sample results, Probability of Backtest Overfitting (PBO) greater than 0.20.\"\n ],\n \"max_trials\": 3,\n \"historical_start\": \"1990-01-01\",\n \"historical_end\": \"2025-12-31\",\n \"prospective_start\": \"2026-12-01\",\n \"research_only\": true,\n \"implementation\": {\n  \"dataset\": \"ff_us_market_daily\",\n  \"family\": \"composite\",\n  \"trials\": {\n   \"stt_ensemble\": {\n    \"program\": {\n     \"c10\": [\n      \"trailing_compound\",\n      \"mkt\",\n      10\n     ],\n     \"s10\": [\n      \"trailing_std\",\n      \"mkt\",\n      10\n     ],\n     \"v10\": [\n      \"mul\",\n      \"s10\",\n      3.1622776601683795\n     ],\n     \"z10\": [\n      \"div\",\n      \"c10\",\n      \"v10\"\n     ],\n     \"sc10\": [\n      \"clip\",\n      \"z10\",\n      -1.0,\n      1.0\n     ],\n     \"c20\": [\n      \"trailing_compound\",\n      \"mkt\",\n      20\n     ],\n     \"s20\": [\n      \"trailing_std\",\n      \"mkt\",\n      20\n     ],\n     \"v20\": [\n      \"mul\",\n      \"s20\",\n      4.47213595499958\n     ],\n     \"z20\": [\n      \"div\",\n      \"c20\",\n      \"v20\"\n     ],\n     \"sc20\": [\n      \"clip\",\n      \"z20\",\n      -1.0,\n      1.0\n     ],\n     \"c40\": [\n      \"trailing_compound\",\n      \"mkt\",\n      40\n     ],\n     \"s40\": [\n      \"trailing_std\",\n      \"mkt\",\n      40\n     ],\n     \"v40\": [\n      \"mul\",\n      \"s40\",\n      6.324555320336759\n     ],\n     \"z40\": [\n      \"div\",\n      \"c40\",\n      \"v40\"\n     ],\n     \"sc40\": [\n      \"clip\",\n      \"z40\",\n      -1.0,\n      1.0\n     ],\n     \"c60\": [\n      \"trailing_compound\",\n      \"mkt\",\n      60\n     ],\n     \"s60\": [\n      \"trailing_std\",\n      \"mkt\",\n      60\n     ],\n     \"v60\": [\n      \"mul\",\n      \"s60\",\n      7.745966692414834\n     ],\n     \"z60\": [\n      \"div\",\n      \"c60\",\n      \"v60\"\n     ],\n     \"sc60\": [\n      \"clip\",\n      \"z60\",\n      -1.0,\n      1.0\n     ],\n     \"sum1\": [\n      \"add\",\n      \"sc10\",\n      \"sc20\"\n     ],\n     \"sum2\": [\n      \"add\",\n      \"sc40\",\n      \"sc60\"\n     ],\n     \"sum_all\": [\n      \"add\",\n      \"sum1\",\n      \"sum2\"\n     ],\n     \"f_score\": [\n      \"mul\",\n      \"sum_all\",\n      0.25\n     ],\n     \"f_plus_1\": [\n      \"add\",\n      \"f_score\",\n      1.0\n     ],\n     \"w_raw\": [\n      \"mul\",\n      \"f_plus_1\",\n      0.5\n     ],\n     \"weight\": [\n      \"clip\",\n      \"w_raw\",\n      0.0,\n      1.0\n     ]\n    }\n   },\n   \"ltt_single\": {\n    \"program\": {\n     \"c500\": [\n      \"trailing_compound\",\n      \"mkt\",\n      500\n     ],\n     \"s500\": [\n      \"trailing_std\",\n      \"mkt\",\n      500\n     ],\n     \"v500\": [\n      \"mul\",\n      \"s500\",\n      22.360679774997898\n     ],\n     \"z500\": [\n      \"div\",\n      \"c500\",\n      \"v500\"\n     ],\n     \"sc500\": [\n      \"clip\",\n      \"z500\",\n      -1.0,\n      1.0\n     ],\n     \"f_plus_1\": [\n      \"add\",\n      \"sc500\",\n      1.0\n     ],\n     \"w_raw\": [\n      \"mul\",\n      \"f_plus_1\",\n      0.5\n     ],\n     \"weight\": [\n      \"clip\",\n      \"w_raw\",\n      0.0,\n      1.0\n     ]\n    }\n   },\n   \"combined_stt_ltt\": {\n    \"program\": {\n     \"c10\": [\n      \"trailing_compound\",\n      \"mkt\",\n      10\n     ],\n     \"s10\": [\n      \"trailing_std\",\n      \"mkt\",\n      10\n     ],\n     \"v10\": [\n      \"mul\",\n      \"s10\",\n      3.1622776601683795\n     ],\n     \"z10\": [\n      \"div\",\n      \"c10\",\n      \"v10\"\n     ],\n     \"sc10\": [\n      \"clip\",\n      \"z10\",\n      -1.0,\n      1.0\n     ],\n     \"c20\": [\n      \"trailing_compound\",\n      \"mkt\",\n      20\n     ],\n     \"s20\": [\n      \"trailing_std\",\n      \"mkt\",\n      20\n     ],\n     \"v20\": [\n      \"mul\",\n      \"s20\",\n      4.47213595499958\n     ],\n     \"z20\": [\n      \"div\",\n      \"c20\",\n      \"v20\"\n     ],\n     \"sc20\": [\n      \"clip\",\n      \"z20\",\n      -1.0,\n      1.0\n     ],\n     \"c40\": [\n      \"trailing_compound\",\n      \"mkt\",\n      40\n     ],\n     \"s40\": [\n      \"trailing_std\",\n      \"mkt\",\n      40\n     ],\n     \"v40\": [\n      \"mul\",\n      \"s40\",\n      6.324555320336759\n     ],\n     \"z40\": [\n      \"div\",\n      \"c40\",\n      \"v40\"\n     ],\n     \"sc40\": [\n      \"clip\",\n      \"z40\",\n      -1.0,\n      1.0\n     ],\n     \"c60\": [\n      \"trailing_compound\",\n      \"mkt\",\n      60\n     ],\n     \"s60\": [\n      \"trailing_std\",\n      \"mkt\",\n      60\n     ],\n     \"v60\": [\n      \"mul\",\n      \"s60\",\n      7.745966692414834\n     ],\n     \"z60\": [\n      \"div\",\n      \"c60\",\n      \"v60\"\n     ],\n     \"sc60\": [\n      \"clip\",\n      \"z60\",\n      -1.0,\n      1.0\n     ],\n     \"c500\": [\n      \"trailing_compound\",\n      \"mkt\",\n      500\n     ],\n     \"s500\": [\n      \"trailing_std\",\n      \"mkt\",\n      500\n     ],\n     \"v500\": [\n      \"mul\",\n      \"s500\",\n      22.360679774997898\n     ],\n     \"z500\": [\n      \"div\",\n      \"c500\",\n      \"v500\"\n     ],\n     \"sc500\": [\n      \"clip\",\n      \"z500\",\n      -1.0,\n      1.0\n     ],\n     \"sum1\": [\n      \"add\",\n      \"sc10\",\n      \"sc20\"\n     ],\n     \"sum2\": [\n      \"add\",\n      \"sc40\",\n      \"sc60\"\n     ],\n     \"sum_stt\": [\n      \"add\",\n      \"sum1\",\n      \"sum2\"\n     ],\n     \"sum_all\": [\n      \"add\",\n      \"sum_stt\",\n      \"sc500\"\n     ],\n     \"f_score\": [\n      \"mul\",\n      \"sum_all\",\n      0.2\n     ],\n     \"f_plus_1\": [\n      \"add\",\n      \"f_score\",\n      1.0\n     ],\n     \"w_raw\": [\n      \"mul\",\n      \"f_plus_1\",\n      0.5\n     ],\n     \"weight\": [\n      \"clip\",\n      \"w_raw\",\n      0.0,\n      1.0\n     ]\n    }\n   }\n  },\n  \"primary\": \"stt_ensemble\",\n  \"rebalance\": \"daily\",\n  \"execution_lag_days\": 1,\n  \"cost_bps\": 5.0,\n  \"max_weight\": 1.0\n }\n}",
+    "spec_hash": "a998f3a6bf815915e9ba8f4febd616b07e13b6f8bb7c0233937fcd34007572b2",
+    "critique_raw": "```json\n{\n  \"decision\": \"revise\",\n  \"summary\": \"The implementation is a bounded trend proxy, not a demonstrated replication of a lookback-straddle delta. Holdout independence and the published rejection rules also need clarification.\",\n  \"issues\": [\n    {\n      \"severity\": \"major\",\n      \"category\": \"Replication and mechanism\",\n      \"description\": \"The programs use compounded endpoint returns and volatility, but do not calculate trailing price maxima or minima. Paths with the same endpoint return and volatility can have different extrema, so the implemented score is not established as the claimed lookback-straddle delta or a replication of the source. The primary also excludes the explicitly named 500-day long-term trial.\",\n      \"fix\": \"Implement and verify the source's exact signals and weights if supported; otherwise label this an adaptation, specify its horizons, and justify the proxy without claiming lookback-straddle replication.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Holdout independence\",\n      \"description\": \"The source was published in 2025, while the code-defined holdout spans roughly 2017\u20132025. The spec does not establish whether the source's empirical tests or subsequent choices of horizons and proxy used that period. If they did, the retrospective holdout is not independent even though the primary is pre-declared here.\",\n      \"fix\": \"Audit and disclose the source's sample, all subsequent selection, and prior trials. Demonstrate holdout independence or treat the retrospective holdout as exploratory and reserve a genuinely untouched evaluation period.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Verdict rules\",\n      \"description\": \"The spec declares additional rejection conditions, including holdout alpha t-statistic below 2, doubled-cost Sharpe below the exposure-matched benchmark, and drawdown no better than buy-and-hold. The fixed protocol does not enforce these conditions, so a published pass could conflict with the spec's stated falsification rules.\",\n      \"fix\": \"Align the stated verdict rules with the fixed protocol, and explicitly label any stricter tests as separately reported supplemental diagnostics rather than enforced gates.\"\n    }\n  ]\n}\n```",
+    "rounds": [
+      {
+        "round": 1,
+        "spec_hash": "d2d5f7177aaf41147f38ce2ee199cb2109eb93da9420600a7d874358223b8a6c",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "Composite implementation",
+              "description": "The published mechanism describes multi-horizon trend exposure, but the primary trial uses only a 60-day lookback. The 500-day rule is a separate trial, while the trial named combined_trend is a single 120-day rule. No ensemble or combination rule is specified.",
+              "fix": "Either implement and predeclare the exact multi-horizon combination if supported by the engine, or describe the primary accurately as a single 60-day trend rule and rename the trials."
+            },
+            {
+              "severity": "major",
+              "category": "Mechanism and source",
+              "description": "The implementation uses only the sign of an endpoint-to-endpoint compound return. It does not calculate a lookback-straddle payoff or path extrema, and the spec does not explain how the cited option-pricing mechanism implies this particular binary allocation rule.",
+              "fix": "Specify and justify the connection to the source's formulas, or remove the lookback-straddle replication claim and present a testable economic rationale for the simple trend rule."
+            },
+            {
+              "severity": "major",
+              "category": "Verdict consistency",
+              "description": "The published rejection rules require holdout return to beat an exposure-matched benchmark, whereas the fixed protocol requires holdout Sharpe to be positive and exceed the exposure-matched portfolio's Sharpe. The spec also states an unconditional PBO rejection and omits the doubled-cost Sharpe gate.",
+              "fix": "Align the published rejection and falsification rules with the enforced gates, including the conditional PBO requirement and doubled-cost test; distinguish any additional descriptive comparisons from verdict criteria."
+            },
+            {
+              "severity": "major",
+              "category": "Trading realism",
+              "description": "A constant 5 bp cost is applied to a synthetic CRSP market series without identifying a tradable proxy or supporting that cost across 1990\u20132025. Daily binary switching can make results sensitive to historical commissions, spreads, and fund trading restrictions; the automatic doubled-cost test does not establish that the base assumption is realistic.",
+              "fix": "Identify feasible historical trading proxies and justify the cost assumption and trading frequency, including an appropriately conservative historical cost sensitivity."
+            }
+          ],
+          "summary": "Revise the composite claim and implementation, align published verdict rules with the fixed protocol, and substantiate the mechanism and trading assumptions."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 2,
+        "spec_hash": "7bab7e5c6512c8c54b48f428f9a21f96208f15ea5f1472b2cba151f469287cc7",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Evaluation protocol",
+              "description": "The rejection rules place the doubled-cost Sharpe gate on the holdout, while the fixed protocol applies it to the pre-holdout period. They also state an unconditional PBO gate, although the protocol applies it only if the primary was selected using in-sample results. As written, the published criteria could misstate which tests determine the verdict.",
+              "fix": "State the doubled-cost gate as a pre-holdout test and make the PBO gate conditional on in-sample selection. Remove the conflicting holdout stress rejection rule or label it as a non-gating diagnostic."
+            }
+          ],
+          "summary": "The primary program matches the stated trend rule, but the published rejection rules conflict with the fixed evaluation protocol."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 3,
+        "spec_hash": "a998f3a6bf815915e9ba8f4febd616b07e13b6f8bb7c0233937fcd34007572b2",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Replication and mechanism",
+              "description": "The programs use compounded endpoint returns and volatility, but do not calculate trailing price maxima or minima. Paths with the same endpoint return and volatility can have different extrema, so the implemented score is not established as the claimed lookback-straddle delta or a replication of the source. The primary also excludes the explicitly named 500-day long-term trial.",
+              "fix": "Implement and verify the source's exact signals and weights if supported; otherwise label this an adaptation, specify its horizons, and justify the proxy without claiming lookback-straddle replication."
+            },
+            {
+              "severity": "major",
+              "category": "Holdout independence",
+              "description": "The source was published in 2025, while the code-defined holdout spans roughly 2017\u20132025. The spec does not establish whether the source's empirical tests or subsequent choices of horizons and proxy used that period. If they did, the retrospective holdout is not independent even though the primary is pre-declared here.",
+              "fix": "Audit and disclose the source's sample, all subsequent selection, and prior trials. Demonstrate holdout independence or treat the retrospective holdout as exploratory and reserve a genuinely untouched evaluation period."
+            },
+            {
+              "severity": "major",
+              "category": "Verdict rules",
+              "description": "The spec declares additional rejection conditions, including holdout alpha t-statistic below 2, doubled-cost Sharpe below the exposure-matched benchmark, and drawdown no better than buy-and-hold. The fixed protocol does not enforce these conditions, so a published pass could conflict with the spec's stated falsification rules.",
+              "fix": "Align the stated verdict rules with the fixed protocol, and explicitly label any stricter tests as separately reported supplemental diagnostics rather than enforced gates."
+            }
+          ],
+          "summary": "The implementation is a bounded trend proxy, not a demonstrated replication of a lookback-straddle delta. Holdout independence and the published rejection rules also need clarification."
+        },
+        "open_major": 3,
+        "approved": true
+      }
+    ],
+    "feedback": "- [major] Replication and mechanism: The programs use compounded endpoint returns and volatility, but do not calculate trailing price maxima or minima. Paths with the same endpoint return and volatility can have different extrema, so the implemented score is not established as the claimed lookback-straddle delta or a replication of the source. The primary also excludes the explicitly named 500-day long-term trial. Fix: Implement and verify the source's exact signals and weights if supported; otherwise label this an adaptation, specify its horizons, and justify the proxy without claiming lookback-straddle replication.\n- [major] Holdout independence: The source was published in 2025, while the code-defined holdout spans roughly 2017\u20132025. The spec does not establish whether the source's empirical tests or subsequent choices of horizons and proxy used that period. If they did, the retrospective holdout is not independent even though the primary is pre-declared here. Fix: Audit and disclose the source's sample, all subsequent selection, and prior trials. Demonstrate holdout independence or treat the retrospective holdout as exploratory and reserve a genuinely untouched evaluation period.\n- [major] Verdict rules: The spec declares additional rejection conditions, including holdout alpha t-statistic below 2, doubled-cost Sharpe below the exposure-matched benchmark, and drawdown no better than buy-and-hold. The fixed protocol does not enforce these conditions, so a published pass could conflict with the spec's stated falsification rules. Fix: Align the stated verdict rules with the fixed protocol, and explicitly label any stricter tests as separately reported supplemental diagnostics rather than enforced gates.",
+    "approved": true,
+    "validations_round_1": 1,
+    "validations_round_2": 2,
+    "frozen": true
+  },
+  "study_id": "lookback-straddle-trend-exposure-21e10c51",
+  "verdict": "reject",
+  "lab_reported": {
+    "study_id": "lookback-straddle-trend-exposure-21e10c51",
+    "verdict": "reject"
+  },
+  "cost_usd": 0.17754815,
+  "calls": [
+    {
+      "id": 152,
+      "at": "2026-11-30T13:15:30+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 2993,
+      "output_tokens": 22,
+      "cost_usd": 0.00232725,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 153,
+      "at": "2026-11-30T13:15:33+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6322,
+      "output_tokens": 22,
+      "cost_usd": 0.004824,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 154,
+      "at": "2026-11-30T13:15:43+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6810,
+      "output_tokens": 1104,
+      "cost_usd": 0.0092475,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 155,
+      "at": "2026-11-30T13:15:52+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 8027,
+      "output_tokens": 1003,
+      "cost_usd": 0.0097815,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 156,
+      "at": "2026-11-30T13:15:59+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 9139,
+      "output_tokens": 991,
+      "cost_usd": 0.0105705,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 157,
+      "at": "2026-11-30T13:17:23+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2031,
+      "output_tokens": 2748,
+      "cost_usd": 0.015771,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 158,
+      "at": "2026-11-30T13:17:24+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3530,
+      "output_tokens": 22,
+      "cost_usd": 0.00273,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 159,
+      "at": "2026-11-30T13:17:26+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6859,
+      "output_tokens": 22,
+      "cost_usd": 0.00522675,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 160,
+      "at": "2026-11-30T13:17:41+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 7347,
+      "output_tokens": 2006,
+      "cost_usd": 0.01303275,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 161,
+      "at": "2026-11-30T13:17:53+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 9464,
+      "output_tokens": 1994,
+      "cost_usd": 0.0145755,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 162,
+      "at": "2026-11-30T13:18:29+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 3100,
+      "output_tokens": 1196,
+      "cost_usd": 0.00908,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 163,
+      "at": "2026-11-30T13:18:31+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3243,
+      "output_tokens": 22,
+      "cost_usd": 0.00251475,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 164,
+      "at": "2026-11-30T13:18:32+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 6572,
+      "output_tokens": 22,
+      "cost_usd": 0.0050115,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 165,
+      "at": "2026-11-30T13:18:54+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 7060,
+      "output_tokens": 2986,
+      "cost_usd": 0.0164925,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 166,
+      "at": "2026-11-30T13:19:14+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 10112,
+      "output_tokens": 2990,
+      "cost_usd": 0.0187965,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 167,
+      "at": "2026-11-30T13:19:36+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 13212,
+      "output_tokens": 3579,
+      "cost_usd": 0.02333025,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 168,
+      "at": "2026-11-30T13:20:34+00:00",
+      "run_id": "run-20261130T131528Z-d5ea",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 4082,
+      "output_tokens": 1884,
+      "cost_usd": 0.013502,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 169,
+      "at": "2026-11-30T13:20:35+00:00",
+      "run_id": "lab:a998f3a6bf81",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 424,
+      "output_tokens": 75,
+      "cost_usd": 0.0003147,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 170,
+      "at": "2026-11-30T13:20:44+00:00",
+      "run_id": "lab:a998f3a6bf81",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 864,
+      "output_tokens": 64,
+      "cost_usd": 0.0004192,
+      "ok": 1,
+      "note": ""
+    }
+  ]
+}

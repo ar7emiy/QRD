@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Lookback-Straddle Trend Exposure for US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Lookback-Straddle Trend Exposure for US Equities\",\n   \"narration\": \"Can synthetic lookback straddles time equity exposure? We backtested this trend-following concept on US stock index returns from 1990 through 2025.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Pricing synthetic lookback straddles to measure scale-free trend strength\",\n   \"narration\": \"A lookback straddle pays off based on trailing extreme prices. By calculating its synthetic delta, the strategy aims to measure scale-free trend strength across horizons.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"z_n = \\\\frac{\\\\prod_{i=1}^n (1+r_i) - 1}{\\\\sigma_n \\\\sqrt{n}}\",\n   \"narration\": \"For each lookback window n, trailing compounded return is divided by trailing volatility scaled by the square root of n. This yields normalized drift z_n.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_{t+1} = \\\\operatorname{clip}\\\\left(\\\\frac{F_t + 1}{2}, 0, 1\\\\right)\",\n   \"narration\": \"Signals are clipped and averaged across windows to form score F_t. Equity weight w is F_t plus one divided by two, bounded between zero and one.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Executing at next-day close with five basis points fee\",\n   \"narration\": \"Decisions occur at daily close. Trades execute the following day at close with a fee of 5.0 basis points, eliminating look-ahead bias across 3 charged trials.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Cumulative growth of $1 across in-sample and holdout periods\",\n   \"narration\": \"The backtest reserves a nine-year holdout starting in December 2016. In sample, the strategy Sharpe was 0.28, below buy and hold at 0.45.\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"on_screen\": \"Daily equity allocation over time\",\n   \"narration\": \"The strategy averaged an equity weight of 0.65, with annual turnover of 15.88. Maximum drawdown in the holdout was 0.21, compared to 0.34 for buy and hold.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Summary of verdict gate checks\",\n   \"narration\": \"Evaluating the verdict gates: holdout Sharpe was 0.714 and survived doubled costs. But the deflated Sharpe ratio reached only 0.839, missing the 0.95 threshold.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The idea is rejected. Holdout alpha t-statistic was negative 1.119, falling well short of 2.0. Dynamic lookback straddle sizing failed to deliver statistical outperformance.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Ep8BCpwBAVjVB3u16epdurzy5RaPJ_qOMdzCd7GPcQsxvCETm6Oxm_GCx2wUQmPsfFgzhXLveAbstAKOJPToPvpJ0FSxMoJkD_6m4K9F4ZdwQDeJ_lXVkD28oaUTbarTmQJoIM6qJdgi63KIPrgMd8rFFJhtKl_J59nET8waSuudF1CDI9Egh_rXibGq78Kb2ObU4h6XuS4ujmKy_Okqu7Gt"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 783,
+  "prompt_token_count": 5705,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5705
+   }
+  ],
+  "total_token_count": 6488
+ }
+}
