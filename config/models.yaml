@@ -8,7 +8,7 @@ max_output_tokens: 8192     # used to reserve worst-case cost before each call
 
 roles:
   spec_writer: gemini-3.8-flash
-  skeptic: claude-sonnet-5-5      # provisional; replaced by the cheapest model that passes the eval
+  skeptic: gpt-6.1-terra          # cheapest model passing the eval (2026-11-29: 6/8 caught, 0/4 false, $0.079)
   lab: gemini-3.5-flash-lite
 
 # Candidates compared on the Skeptic test set (evals). Expensive flagships are excluded

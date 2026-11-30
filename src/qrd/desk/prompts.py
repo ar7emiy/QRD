@@ -19,7 +19,10 @@ Steps:
 4. Reply with only the final spec as one ```json fenced block. No other text.
 
 Write the rules so text and implementation agree exactly (timing, rebalance, costs, sizing).
-State availability and revision rules honestly; say when data is not point-in-time.
+State availability and revision rules honestly, copying what `describe_dataset` says; never call
+data point-in-time unless it says so. Use version 1 unless code checks name another number: review
+rounds are drafts, not versions, and trials exist only if they were run.
+Call it a replication only if the engine's rule matches the paper's; otherwise say how it differs.
 
 Research brief:
 {brief}
@@ -55,6 +58,8 @@ Do not invent problems to look thorough; an empty issues list is acceptable for 
 decision: "approve" when there are no blocking or major issues; "reject" only when the idea cannot be
 repaired within its stated data and engine; otherwise "revise".
 
+{protocol}
+
 Reply with only one ```json fenced block matching this schema:
 {schema}
 
@@ -63,6 +68,40 @@ Spec under review:
 {spec}
 ```
 """
+
+
+def protocol(gate: dict, datasets: dict) -> str:
+    """What code does to every study, whatever the spec says. Built from config so it cannot drift.
+
+    The Skeptic should judge what the spec controls. It needs to know what is already fixed,
+    or it rejects sound specs for leaving out details that are not theirs to decide.
+    """
+    t = gate["thresholds"]
+    lines = [
+        "Fixed evaluation protocol (enforced by code for every study; the spec cannot change it):",
+        f"- Holdout: the final {gate['holdout_fraction']:.0%} of the historical window, split by code. "
+        "Only the spec's pre-declared primary trial is scored there; holdouts under "
+        f"{gate['min_holdout_years']:g} years give 'insufficient evidence'.",
+        "- Engine timing: the signal uses data through close t; the position is traded at close "
+        "t+execution_lag_days and earns returns only after that. Weights are clipped to [0, max_weight]; "
+        "the rest earns the T-bill return.",
+        "- Verdict gates (all must pass; the first three use the pre-holdout period): Deflated Sharpe "
+        f">= {t['min_dsr']} counting every trial, including earlier versions of the idea; factor alpha "
+        f"t-stat >= {t['min_alpha_t']} (Mkt-RF, SMB, HML, Mom, Newey-West); Sharpe > 0 with costs x"
+        f"{gate['stress_cost_multiplier']:g}. Then holdout Sharpe > 0 and above a constant portfolio at "
+        "the strategy's average exposure; PBO <= "
+        f"{t['max_pbo']} if the primary was picked by in-sample results.",
+        "- Benchmarks always computed: buy and hold, and the exposure-matched constant portfolio.",
+        "Judge whether the spec is sound within this protocol. Do not raise issues for details the "
+        "protocol already fixes. A spec whose own rules, parameters or tests contradict or weaken it "
+        "is still flawed: the spec is what gets published.",
+        "",
+        "Datasets the engine can load:",
+    ]
+    for name, d in datasets.items():
+        cols = ", ".join(f"{k} ({v})" for k, v in d["columns"].items())
+        lines.append(f"- {name}: {d['description']} Columns: {cols}. Availability: {d['availability']}")
+    return "\n".join(lines)
 
 
 def spec_schema() -> str:

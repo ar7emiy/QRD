@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.5-flash-lite",
+ "content": {
+  "parts": [
+   {
+    "text": "STUDY vol-managed-equity-93f662c8 VERDICT reject\nalpha_t_stat = 0.643, needs >= 2.0",
+    "thought_signature": "EpYBCpMBAVjVB3tG2A4t5O41QVXqQeWManauR74Cxot0MP8lFLpNEs-HpR8IiterNsn7OQ_PrEURCfj7apjg6Wo1G3Hrzc1O05Dxz25F6UFyc_wXUGdnnEv-uxkFp6zve6dlOrNczj7s5GqO7qeDVy5Z2Bw3GqE7lX8KdbcyRbNpGf3Rm5dWHm0JFwQndf6jneTmZS9misYW"
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 39,
+  "prompt_token_count": 826,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 826
+   }
+  ],
+  "total_token_count": 865
+ }
+}

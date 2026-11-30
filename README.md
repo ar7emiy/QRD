@@ -64,9 +64,38 @@ Ground rules, enforced in code:
 5. **Every model call is priced and capped.** A plugin reserves the worst-case cost before each call and
    blocks it if the budget would be exceeded.
 
+## First result (2026-11-29)
+
+**Unlevered volatility-managed US equity: REJECT.** Full report:
+[reports/run-20261129T173333Z-4a24.md](reports/run-20261129T173333Z-4a24.md).
+
+| | Strategy (primary, 22-day vol) | Buy and hold | Same average exposure, constant |
+|---|---|---|---|
+| Sharpe, 1990 to 2016 | 0.51 | 0.45 | 0.45 |
+| Sharpe, holdout 2016 to 2025 | 0.76 | 0.70 | 0.70 |
+| Max drawdown, holdout | 16% | 34% | 27% |
+
+It cut drawdowns and nudged the Sharpe ratio up, but its four-factor alpha is not distinguishable from
+zero (t = 0.64; the gate needs 2.0). It passed the other four checks.
+
+What to keep in mind:
+- **Not a replication.** Moreira and Muir scale by inverse *variance* with leverage; the engine scales by
+  inverse *volatility*, capped at 1. The Skeptic flagged this; the report says so.
+- **Frozen with open issues.** The Skeptic still had 4 major issues in round 3; the rule allows majors on
+  the last round. Two were false claims in the spec text (data called point-in-time; "9 trials" from
+  review drafts that were never run). The code charged the 3 real trials. Code checks now enforce the
+  version number from the ledger.
+- The Deflated Sharpe check compares with cash, so any equity exposure passes it. The alpha and
+  exposure-matched checks are what test skill.
+- Cost of the run: $0.23 for 19 model calls. The recorded replies in
+  [recordings/live-2026-11-29](recordings/live-2026-11-29) replay offline at $0 to the same frozen spec
+  and verdict. The review trail differs slightly with today's code, because a check added after the
+  run rejects one draft; the original trail is in the report.
+
 ## Run it
 
-Prerequisites: Docker Desktop (with WSL 2 on Windows).
+Prerequisites: Docker Desktop (with WSL 2 on Windows). On Windows, run these commands in PowerShell:
+Git Bash rewrites paths like `/data/...` into Windows paths before Docker sees them.
 
 **Offline, no keys, $0** (scripted model replies, synthetic data):
 
@@ -77,7 +106,9 @@ docker compose -f docker-compose.yml -f compose.offline.yml -p qrd-offline run -
 
 **Live** (real models, real data):
 
-1. Copy `.env.example` to `.env` and add API keys for Gemini, OpenAI and Anthropic. Set a spend limit on
+1. Copy `.env.example` to `.env` and add API keys for Gemini and OpenAI (Anthropic is optional; the
+   default roles do not use it). Use paid tiers: Gemini's free tier allows 20 requests per model per
+   day and may use your prompts to improve Google products. Set a spend limit on
    each key in the provider's console too. `QRD_BUDGET_USD` is the system's own hard cap.
 2. Start the services and run:
 
@@ -102,6 +133,20 @@ Agents ask for a role; [config/models.yaml](config/models.yaml) maps roles to mo
 ([src/qrd/evals/cases.py](src/qrd/evals/cases.py)) and reports catches, false rejections, cost and
 latency. The cheapest model that clears the bar becomes the Skeptic. Twelve cases is a smoke test,
 not a benchmark.
+
+Results on 2026-11-29 (bar: at least 6/8 flaws caught, at most 1/4 sound specs rejected, no errors):
+
+| Model | Caught | Sound specs rejected | Cost, 12 cases | Seconds per case |
+|---|---|---|---|---|
+| gpt-6-luna | 3/8 | 0/4 | $0.014 | 15.5 |
+| gemini-3.5-flash-lite | 1/8 | 0/4 | $0.011 | 1.1 |
+| **gpt-6.1-terra** (chosen) | **6/8** | **0/4** | **$0.079** | 16.3 |
+| gpt-6.2-sol | 7/8 | 0/4 | $0.107 | 9.6 |
+
+gemini-3.8-flash and gemini-4-argon hit quota limits and have no valid score yet; Claude models are
+not tested yet. Both passing models missed the spec whose only benchmark is T-bills. The Skeptic
+prompt gained the fixed evaluation protocol after a first run in which every model rejected every
+sound spec, so these cases are no longer unseen.
 
 ## Data and rights
 

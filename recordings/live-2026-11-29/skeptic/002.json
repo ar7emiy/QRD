@@ -1,0 +1,20 @@
+{
+ "model_version": "gpt-6.1-terra",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n  \"decision\": \"revise\",\n  \"summary\": \"The strategy is repairable, but its published rejection rules conflict with the enforced evaluation protocol.\",\n  \"issues\": [\n    {\n      \"severity\": \"major\",\n      \"category\": \"Verdict gates\",\n      \"description\": \"The spec labels multi-factor alpha a non-verdict diagnostic and places the doubled-cost Sharpe test in the holdout. The protocol instead requires a pre-holdout multi-factor alpha t-statistic of at least 2.0 and positive pre-holdout Sharpe at doubled costs.\",\n      \"fix\": \"State both pre-holdout tests as mandatory verdict gates, using the protocol's factors and Newey-West t-statistic.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Holdout tests\",\n      \"description\": \"The spec treats holdout CAPM alpha and doubled-cost holdout Sharpe as rejection gates, but the fixed protocol does not enforce either. A published verdict could therefore disagree with the stated rules.\",\n      \"fix\": \"Label these as supplementary diagnostics, or remove them; state the holdout gates exactly as enforced.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Multiple testing\",\n      \"description\": \"The DSR description refers only to the three candidate lookbacks, while the protocol counts every trial, including earlier versions. Version 2 and max_trials of three do not establish whether prior trials exist or are included.\",\n      \"fix\": \"Disclose the complete trial history and state that DSR counts all prior trials as well as the current three.\"\n    }\n  ]\n}\n```"
+   }
+  ],
+  "role": "model"
+ },
+ "partial": false,
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "cached_content_token_count": 0,
+  "candidates_token_count": 860,
+  "prompt_token_count": 2911,
+  "thoughts_token_count": 512,
+  "total_token_count": 3771
+ }
+}

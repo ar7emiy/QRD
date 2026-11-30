@@ -37,5 +37,56 @@ Source material for the build video. Every entry should trace to a commit, a tes
   code verdict, report. Verdict on synthetic data: reject (alpha t-stat 1.23 < 2.0). $0.
 - Ken French daily data: 1926-11-03 to 2026-09-30, 26,237 rows, no gaps.
 
+## 2026-11-29: First live runs
+
+**Smoke test.** Gemini and OpenAI calls priced and logged. Anthropic rejected every call (account had
+no credits), so Claude is backlogged.
+
+**Skeptic comparison, attempt 1: invalid.** gpt-6.2-sol and gpt-6.1-terra caught 8/8 flaws but rejected
+4/4 sound specs. Their reasons showed the prompt never stated the protocol code enforces (holdout split,
+gates, what `mkt` and `rf` are), and the dataset note "updates monthly with a lag" read as a look-ahead
+problem. Gemini scores were empty: `gemini-4-argon` returned 429 (no quota), `gemini-3.8-flash` 503
+(overloaded), and the eval counted provider errors as wrong answers.
+
+Fixes: the Skeptic prompt now includes the protocol, generated from `config/gate.yaml` and the dataset
+catalog; the dataset note explains timing; Gemini calls retry on 5xx; the eval counts provider errors
+separately and a model with any error cannot pass.
+
+**Attempt 2.** gpt-6.1-terra passed (6/8 caught, 0/4 false, $0.079) and became the Skeptic; gpt-6.2-sol
+also passed (7/8, $0.107). Both missed the T-bill-only benchmark case. Gemini models failed again: the
+key was on the free tier (20 requests per model per day). The owner moved it to a paid project; a smoke
+call during the exhausted window then succeeded. Until then, Gemini calls (smoke pings and the public
+test specs only) had gone through the free tier, against the paid-tier plan.
+
+**First live end-to-end run** (`run-20261129T173333Z-4a24`, 380 s, $0.23, 19 calls): Spec Writer
+gemini-3.8-flash, Skeptic gpt-6.1-terra, lab gemini-3.5-flash-lite, real Ken French data 1990 to 2025.
+Two revise rounds, frozen in round 3. Verdict **reject**: alpha t-stat 0.64 < 2.0; the other four checks
+passed. Holdout Sharpe 0.76 vs 0.70 buy and hold, max drawdown 16% vs 34%.
+
+Reading the report found three problems, fixed or disclosed:
+| Problem | Fix |
+|---|---|
+| Round 3 left 4 major issues open (allowed on the last round), but the report showed "revise" next to a frozen spec without saying so | Gate records open majors; report states the spec was frozen with them |
+| The writer bumped `version` each round and claimed "9 trials" from drafts that never ran; it also called the data point-in-time | Code check: version must be 1 + tested versions in the ledger (identical reruns allowed); writer prompt told to copy the dataset's notes |
+| Called a Moreira and Muir replication, but the engine scales by inverse volatility, not inverse variance | Family description says so; an inverse-variance variant is backlog, and its trials will count against this idea |
+
+**Replay.** The recorded replies reproduce the run offline in 3 s at $0: same spec hash, same study,
+same verdict. With the version check added afterwards, replay still ends at the same frozen spec and
+verdict, but the check rejects the round 2 draft, the Skeptic is skipped that round, and later recorded
+critiques shift by one. Replays check the pipeline, not a fixed transcript; the original transcript is
+in the report.
+
+**Windows gotcha.** In Git Bash, `QRD_REPLAY_DIR=/data/...` reached the container as
+`C:/Program Files/Git/data/...` (MSYS path conversion). Run Docker commands from PowerShell, or set
+`MSYS_NO_PATHCONV=1`.
+
+Spend to date: about $0.79 of the $10 cap.
+
 **Not yet done**
-- Live runs: smoke test, Skeptic model comparison, first real end-to-end result. Waiting for API keys.
+- Claude models in the Skeptic comparison; gemini-3.8-flash and gemini-4-argon scores on a paid key.
+- Inverse-variance variant (version 2 of the idea).
+
+**Backlog**
+- Claude models: the Anthropic API account has no credits, so Claude is out of the first runs. Options
+  later: buy API credits, call Claude through Vertex AI on Google Cloud (billed to the GCP project), or
+  a local CLI route.

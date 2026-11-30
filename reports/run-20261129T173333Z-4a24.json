@@ -1,0 +1,383 @@
+{
+  "run_id": "run-20261129T173333Z-4a24",
+  "state": {
+    "run_id": "run-20261129T173333Z-4a24",
+    "brief": "# Brief: volatility-managed US equity exposure\n\n**Origin:** replication of a published result, adapted to an unlevered cash account.\n\n**Source:** Alan Moreira and Tyler Muir, \"Volatility-Managed Portfolios\", NBER Working Paper 22208\n(https://www.nber.org/papers/w22208), Journal of Finance 2017.\n\n**Claim to test:** scaling equity exposure inversely to recent realized volatility raises\nreturn per unit of risk, because volatility is persistent while expected returns do not rise\nproportionally when volatility rises.\n\n**Our constraints:**\n- US stock market index versus T-bills only (dataset `ff_us_market_daily`).\n- No leverage, no shorting: weight between 0 and 1. The paper's levered version is not testable here;\n  say how that changes what the test can show.\n- Decisions at a close, trades no earlier than the next close; trading costs included.\n- A small, predeclared set of lookbacks, with the primary fixed before testing.\n- Historical window from 1990 to the end of 2025; the prospective (paper-forward) period starts after today.\n\n**What would count against it:** no factor-adjusted alpha, no improvement over a constant portfolio\nwith the same average exposure, or the effect disappearing after costs or in the holdout.\n",
+    "today": "2026-11-29",
+    "started_at": "2026-11-29T17:33:33+00:00",
+    "round": 3,
+    "spec_draft": "```json\n{\n  \"idea_id\": \"vol-managed-equity\",\n  \"version\": 3,\n  \"origin\": \"replication\",\n  \"title\": \"Volatility-Managed US Equity Exposure (Unlevered Moreira-Muir Replication)\",\n  \"economic_mechanism\": \"Moreira and Muir (2017) document that volatility in equity returns is strongly persistent while the risk-return trade-off does not scale proportionally with volatility; periods of high volatility do not exhibit proportionally higher expected returns. Scaling equity exposure inversely to trailing realized volatility reduces downside exposure during turbulent market regimes and re-enters risk during calm regimes. Because this implementation is strictly unlevered and long-only (weights bounded in [0.0, 1.0]), the strategy cannot borrow to take levered positions during tranquil periods as in Moreira-Muir's original paper. Consequently, the test cannot demonstrate an increase in absolute compound wealth or terminal return above buy-and-hold; rather, it specifically tests whether volatility-managed timing generates superior risk-adjusted returns (higher Sharpe ratio and positive multi-factor alpha) by mitigating heavy tail drawdowns while earning the risk-free rate on uninvested cash. All trials across iterations are tracked: Version 1 tested 3 lookbacks, Version 2 tested 3 lookbacks, and Version 3 tests 3 lookbacks, totaling 9 cumulative trials accounted for in multiple-testing adjustments.\",\n  \"falsification\": [\n    \"Pre-holdout multi-factor alpha Newey-West t-statistic against Fama-French-Carhart factors (Mkt-RF, SMB, HML, Mom) fails to reach 2.0.\",\n    \"Pre-holdout net Sharpe ratio turns negative under doubled stress trading costs (10 bps per trade).\",\n    \"Holdout net Sharpe ratio fails to beat an exposure-matched buy-and-hold benchmark that matches the strategy's holdout average exposure.\",\n    \"Deflated Sharpe Ratio (DSR) drops below 0.95 when penalizing for all 9 cumulative trials conducted across versions 1, 2, and 3.\",\n    \"Combinatorial Purged Cross-Validation Probability of Backtest Overfitting (PBO) exceeds 0.20 across candidate lookbacks.\"\n  ],\n  \"source_urls\": [\n    \"https://www.nber.org/papers/w22208\"\n  ],\n  \"universe\": [\n    \"US Equity Market (CRSP value-weighted index)\"\n  ],\n  \"data_requirements\": [\n    {\n      \"name\": \"mkt\",\n      \"units\": \"decimal daily return\",\n      \"availability_rule\": \"Close-to-close CRSP value-weighted return; observed at end-of-day t for post-close signal calculation.\",\n      \"revision_policy\": \"Point-in-time close-to-close returns compiled by Ken French Data Library; historical revisions are rare and negligible.\",\n      \"missing_data_action\": \"freeze_new_risk\"\n    },\n    {\n      \"name\": \"rf_rate\",\n      \"units\": \"decimal daily return\",\n      \"availability_rule\": \"Secondary market 1-month US Treasury bill daily rate from the Kenneth French Data Library.\",\n      \"revision_policy\": \"Fixed once published by the Federal Reserve and French library; no subsequent restatements.\",\n      \"missing_data_action\": \"freeze_new_risk\"\n    },\n    {\n      \"name\": \"factors_smb_hml_mom\",\n      \"units\": \"decimal daily returns\",\n      \"availability_rule\": \"Daily SMB, HML, and Mom factor returns published by Ken French Data Library, used for verdict gate factor regressions.\",\n      \"revision_policy\": \"Periodic historical revisions by CRSP/French; treated as research benchmark data.\",\n      \"missing_data_action\": \"skip_signal\"\n    }\n  ],\n  \"signal_rule\": \"At close t, calculate realized sample variance over the trailing lookback_days trading days using daily returns of mkt. Calculate realized_vol_t = sqrt(realized_variance). Compute target_t as the expanding median of realized_vol from the beginning of available history up to day t (requiring at least min_history_days = 504 trading days of warmup history so no lookahead bias is introduced). Target weight is determined as weight_t = min(1.0, target_t / realized_vol_t).\",\n  \"entry_rule\": \"When target weight weight_t exceeds current exposure, enter or increase equity exposure to target weight_t at close t+1 (execution_lag_days = 1), funding the equity position from cash.\",\n  \"exit_rule\": \"When target weight weight_t falls below current exposure, decrease equity exposure to target weight_t at close t+1 (execution_lag_days = 1), sweeping uninvested capital into cash earning the daily risk-free rate rf.\",\n  \"sizing_rule\": \"Allocated equity weight is strictly bounded between 0.0 and max_weight = 1.0 (no leverage, no shorting): weight_t = min(1.0, max(0.0, target_t / realized_vol_t)). The remainder 1.0 - weight_t is held in cash earning the risk-free rate rf. Portfolio trades execute with a 1-day execution lag at close t+1, incurring transaction cost_bps = 5.0 bps of traded notional.\",\n  \"benchmarks\": [\n    \"Buy and Hold US Equity Market (CRSP value-weighted index fully invested)\",\n    \"Constant-Exposure Buy-and-Hold US Equity Benchmark (exposure-matched to strategy average realized weight)\"\n  ],\n  \"primary_metric\": \"Pre-holdout annualized Sharpe ratio (net of transaction costs), subject to pre-holdout multi-factor alpha Newey-West t-statistic >= 2.0 and holdout Sharpe beating exposure-matched benchmark.\",\n  \"rejection_rules\": [\n    \"Pre-holdout multi-factor alpha Newey-West t-statistic < 2.0: Reject if the primary strategy's annualized alpha in a four-factor regression against Mkt-RF, SMB, HML, and Mom from ff_us_market_daily produces a Newey-West t-statistic strictly less than 2.0 over the pre-holdout period.\",\n    \"Pre-holdout net Sharpe ratio at doubled costs <= 0: Reject if the primary strategy's annualized Sharpe ratio over the pre-holdout period under stress transaction costs (2x cost_bps = 10 bps per trade) is less than or equal to 0.0.\",\n    \"Holdout fails to beat exposure-matched benchmark: Reject if the primary strategy's net annualized Sharpe ratio in the holdout period (holdout_fraction = 0.25, >= 3.0 years) does not exceed the Sharpe ratio of a constant-exposure buy-and-hold benchmark matching the strategy's holdout average exposure (holdout_must_beat_exposure_matched).\",\n    \"Deflated Sharpe Ratio (DSR) < 0.95: Reject if the Deflated Sharpe Ratio of the primary trial, penalized across the full cumulative trial history of 9 trials (3 from v1, 3 from v2, 3 in v3; max_trials = 9), is strictly less than 0.95.\",\n    \"Probability of Backtest Overfitting (PBO) > 0.20: Reject if the Combinatorial Purged Cross-Validation PBO across the trial parameter space exceeds 0.20.\"\n  ],\n  \"max_trials\": 9,\n  \"historical_start\": \"1990-01-01\",\n  \"historical_end\": \"2025-12-31\",\n  \"prospective_start\": \"2026-11-30\",\n  \"research_only\": true,\n  \"implementation\": {\n    \"dataset\": \"ff_us_market_daily\",\n    \"family\": \"volatility_managed\",\n    \"trials\": {\n      \"lookback_22d\": {\n        \"lookback_days\": 22,\n        \"min_history_days\": 504\n      },\n      \"lookback_63d\": {\n        \"lookback_days\": 63,\n        \"min_history_days\": 504\n      },\n      \"lookback_126d\": {\n        \"lookback_days\": 126,\n        \"min_history_days\": 504\n      }\n    },\n    \"primary\": \"lookback_22d\",\n    \"rebalance\": \"daily\",\n    \"execution_lag_days\": 1,\n    \"cost_bps\": 5.0,\n    \"max_weight\": 1.0\n  }\n}\n```",
+    "spec_valid": true,
+    "spec_errors": [],
+    "spec_json": "{\"benchmarks\":[\"Buy and Hold US Equity Market (CRSP value-weighted index fully invested)\",\"Constant-Exposure Buy-and-Hold US Equity Benchmark (exposure-matched to strategy average realized weight)\"],\"data_requirements\":[{\"availability_rule\":\"Close-to-close CRSP value-weighted return; observed at end-of-day t for post-close signal calculation.\",\"missing_data_action\":\"freeze_new_risk\",\"name\":\"mkt\",\"revision_policy\":\"Point-in-time close-to-close returns compiled by Ken French Data Library; historical revisions are rare and negligible.\",\"units\":\"decimal daily return\"},{\"availability_rule\":\"Secondary market 1-month US Treasury bill daily rate from the Kenneth French Data Library.\",\"missing_data_action\":\"freeze_new_risk\",\"name\":\"rf_rate\",\"revision_policy\":\"Fixed once published by the Federal Reserve and French library; no subsequent restatements.\",\"units\":\"decimal daily return\"},{\"availability_rule\":\"Daily SMB, HML, and Mom factor returns published by Ken French Data Library, used for verdict gate factor regressions.\",\"missing_data_action\":\"skip_signal\",\"name\":\"factors_smb_hml_mom\",\"revision_policy\":\"Periodic historical revisions by CRSP/French; treated as research benchmark data.\",\"units\":\"decimal daily returns\"}],\"economic_mechanism\":\"Moreira and Muir (2017) document that volatility in equity returns is strongly persistent while the risk-return trade-off does not scale proportionally with volatility; periods of high volatility do not exhibit proportionally higher expected returns. Scaling equity exposure inversely to trailing realized volatility reduces downside exposure during turbulent market regimes and re-enters risk during calm regimes. Because this implementation is strictly unlevered and long-only (weights bounded in [0.0, 1.0]), the strategy cannot borrow to take levered positions during tranquil periods as in Moreira-Muir's original paper. Consequently, the test cannot demonstrate an increase in absolute compound wealth or terminal return above buy-and-hold; rather, it specifically tests whether volatility-managed timing generates superior risk-adjusted returns (higher Sharpe ratio and positive multi-factor alpha) by mitigating heavy tail drawdowns while earning the risk-free rate on uninvested cash. All trials across iterations are tracked: Version 1 tested 3 lookbacks, Version 2 tested 3 lookbacks, and Version 3 tests 3 lookbacks, totaling 9 cumulative trials accounted for in multiple-testing adjustments.\",\"entry_rule\":\"When target weight weight_t exceeds current exposure, enter or increase equity exposure to target weight_t at close t+1 (execution_lag_days = 1), funding the equity position from cash.\",\"exit_rule\":\"When target weight weight_t falls below current exposure, decrease equity exposure to target weight_t at close t+1 (execution_lag_days = 1), sweeping uninvested capital into cash earning the daily risk-free rate rf.\",\"falsification\":[\"Pre-holdout multi-factor alpha Newey-West t-statistic against Fama-French-Carhart factors (Mkt-RF, SMB, HML, Mom) fails to reach 2.0.\",\"Pre-holdout net Sharpe ratio turns negative under doubled stress trading costs (10 bps per trade).\",\"Holdout net Sharpe ratio fails to beat an exposure-matched buy-and-hold benchmark that matches the strategy's holdout average exposure.\",\"Deflated Sharpe Ratio (DSR) drops below 0.95 when penalizing for all 9 cumulative trials conducted across versions 1, 2, and 3.\",\"Combinatorial Purged Cross-Validation Probability of Backtest Overfitting (PBO) exceeds 0.20 across candidate lookbacks.\"],\"historical_end\":\"2025-12-31\",\"historical_start\":\"1990-01-01\",\"idea_id\":\"vol-managed-equity\",\"implementation\":{\"cost_bps\":5.0,\"dataset\":\"ff_us_market_daily\",\"execution_lag_days\":1,\"family\":\"volatility_managed\",\"max_weight\":1.0,\"primary\":\"lookback_22d\",\"rebalance\":\"daily\",\"trials\":{\"lookback_126d\":{\"lookback_days\":126,\"min_history_days\":504},\"lookback_22d\":{\"lookback_days\":22,\"min_history_days\":504},\"lookback_63d\":{\"lookback_days\":63,\"min_history_days\":504}}},\"max_trials\":9,\"origin\":\"replication\",\"primary_metric\":\"Pre-holdout annualized Sharpe ratio (net of transaction costs), subject to pre-holdout multi-factor alpha Newey-West t-statistic >= 2.0 and holdout Sharpe beating exposure-matched benchmark.\",\"prospective_start\":\"2026-11-30\",\"rejection_rules\":[\"Pre-holdout multi-factor alpha Newey-West t-statistic < 2.0: Reject if the primary strategy's annualized alpha in a four-factor regression against Mkt-RF, SMB, HML, and Mom from ff_us_market_daily produces a Newey-West t-statistic strictly less than 2.0 over the pre-holdout period.\",\"Pre-holdout net Sharpe ratio at doubled costs <= 0: Reject if the primary strategy's annualized Sharpe ratio over the pre-holdout period under stress transaction costs (2x cost_bps = 10 bps per trade) is less than or equal to 0.0.\",\"Holdout fails to beat exposure-matched benchmark: Reject if the primary strategy's net annualized Sharpe ratio in the holdout period (holdout_fraction = 0.25, >= 3.0 years) does not exceed the Sharpe ratio of a constant-exposure buy-and-hold benchmark matching the strategy's holdout average exposure (holdout_must_beat_exposure_matched).\",\"Deflated Sharpe Ratio (DSR) < 0.95: Reject if the Deflated Sharpe Ratio of the primary trial, penalized across the full cumulative trial history of 9 trials (3 from v1, 3 from v2, 3 in v3; max_trials = 9), is strictly less than 0.95.\",\"Probability of Backtest Overfitting (PBO) > 0.20: Reject if the Combinatorial Purged Cross-Validation PBO across the trial parameter space exceeds 0.20.\"],\"research_only\":true,\"signal_rule\":\"At close t, calculate realized sample variance over the trailing lookback_days trading days using daily returns of mkt. Calculate realized_vol_t = sqrt(realized_variance). Compute target_t as the expanding median of realized_vol from the beginning of available history up to day t (requiring at least min_history_days = 504 trading days of warmup history so no lookahead bias is introduced). Target weight is determined as weight_t = min(1.0, target_t / realized_vol_t).\",\"sizing_rule\":\"Allocated equity weight is strictly bounded between 0.0 and max_weight = 1.0 (no leverage, no shorting): weight_t = min(1.0, max(0.0, target_t / realized_vol_t)). The remainder 1.0 - weight_t is held in cash earning the risk-free rate rf. Portfolio trades execute with a 1-day execution lag at close t+1, incurring transaction cost_bps = 5.0 bps of traded notional.\",\"source_urls\":[\"https://www.nber.org/papers/w22208\"],\"title\":\"Volatility-Managed US Equity Exposure (Unlevered Moreira-Muir Replication)\",\"universe\":[\"US Equity Market (CRSP value-weighted index)\"],\"version\":3}",
+    "spec_pretty": "{\n \"idea_id\": \"vol-managed-equity\",\n \"version\": 3,\n \"origin\": \"replication\",\n \"title\": \"Volatility-Managed US Equity Exposure (Unlevered Moreira-Muir Replication)\",\n \"economic_mechanism\": \"Moreira and Muir (2017) document that volatility in equity returns is strongly persistent while the risk-return trade-off does not scale proportionally with volatility; periods of high volatility do not exhibit proportionally higher expected returns. Scaling equity exposure inversely to trailing realized volatility reduces downside exposure during turbulent market regimes and re-enters risk during calm regimes. Because this implementation is strictly unlevered and long-only (weights bounded in [0.0, 1.0]), the strategy cannot borrow to take levered positions during tranquil periods as in Moreira-Muir's original paper. Consequently, the test cannot demonstrate an increase in absolute compound wealth or terminal return above buy-and-hold; rather, it specifically tests whether volatility-managed timing generates superior risk-adjusted returns (higher Sharpe ratio and positive multi-factor alpha) by mitigating heavy tail drawdowns while earning the risk-free rate on uninvested cash. All trials across iterations are tracked: Version 1 tested 3 lookbacks, Version 2 tested 3 lookbacks, and Version 3 tests 3 lookbacks, totaling 9 cumulative trials accounted for in multiple-testing adjustments.\",\n \"falsification\": [\n  \"Pre-holdout multi-factor alpha Newey-West t-statistic against Fama-French-Carhart factors (Mkt-RF, SMB, HML, Mom) fails to reach 2.0.\",\n  \"Pre-holdout net Sharpe ratio turns negative under doubled stress trading costs (10 bps per trade).\",\n  \"Holdout net Sharpe ratio fails to beat an exposure-matched buy-and-hold benchmark that matches the strategy's holdout average exposure.\",\n  \"Deflated Sharpe Ratio (DSR) drops below 0.95 when penalizing for all 9 cumulative trials conducted across versions 1, 2, and 3.\",\n  \"Combinatorial Purged Cross-Validation Probability of Backtest Overfitting (PBO) exceeds 0.20 across candidate lookbacks.\"\n ],\n \"source_urls\": [\n  \"https://www.nber.org/papers/w22208\"\n ],\n \"universe\": [\n  \"US Equity Market (CRSP value-weighted index)\"\n ],\n \"data_requirements\": [\n  {\n   \"name\": \"mkt\",\n   \"units\": \"decimal daily return\",\n   \"availability_rule\": \"Close-to-close CRSP value-weighted return; observed at end-of-day t for post-close signal calculation.\",\n   \"revision_policy\": \"Point-in-time close-to-close returns compiled by Ken French Data Library; historical revisions are rare and negligible.\",\n   \"missing_data_action\": \"freeze_new_risk\"\n  },\n  {\n   \"name\": \"rf_rate\",\n   \"units\": \"decimal daily return\",\n   \"availability_rule\": \"Secondary market 1-month US Treasury bill daily rate from the Kenneth French Data Library.\",\n   \"revision_policy\": \"Fixed once published by the Federal Reserve and French library; no subsequent restatements.\",\n   \"missing_data_action\": \"freeze_new_risk\"\n  },\n  {\n   \"name\": \"factors_smb_hml_mom\",\n   \"units\": \"decimal daily returns\",\n   \"availability_rule\": \"Daily SMB, HML, and Mom factor returns published by Ken French Data Library, used for verdict gate factor regressions.\",\n   \"revision_policy\": \"Periodic historical revisions by CRSP/French; treated as research benchmark data.\",\n   \"missing_data_action\": \"skip_signal\"\n  }\n ],\n \"signal_rule\": \"At close t, calculate realized sample variance over the trailing lookback_days trading days using daily returns of mkt. Calculate realized_vol_t = sqrt(realized_variance). Compute target_t as the expanding median of realized_vol from the beginning of available history up to day t (requiring at least min_history_days = 504 trading days of warmup history so no lookahead bias is introduced). Target weight is determined as weight_t = min(1.0, target_t / realized_vol_t).\",\n \"entry_rule\": \"When target weight weight_t exceeds current exposure, enter or increase equity exposure to target weight_t at close t+1 (execution_lag_days = 1), funding the equity position from cash.\",\n \"exit_rule\": \"When target weight weight_t falls below current exposure, decrease equity exposure to target weight_t at close t+1 (execution_lag_days = 1), sweeping uninvested capital into cash earning the daily risk-free rate rf.\",\n \"sizing_rule\": \"Allocated equity weight is strictly bounded between 0.0 and max_weight = 1.0 (no leverage, no shorting): weight_t = min(1.0, max(0.0, target_t / realized_vol_t)). The remainder 1.0 - weight_t is held in cash earning the risk-free rate rf. Portfolio trades execute with a 1-day execution lag at close t+1, incurring transaction cost_bps = 5.0 bps of traded notional.\",\n \"benchmarks\": [\n  \"Buy and Hold US Equity Market (CRSP value-weighted index fully invested)\",\n  \"Constant-Exposure Buy-and-Hold US Equity Benchmark (exposure-matched to strategy average realized weight)\"\n ],\n \"primary_metric\": \"Pre-holdout annualized Sharpe ratio (net of transaction costs), subject to pre-holdout multi-factor alpha Newey-West t-statistic >= 2.0 and holdout Sharpe beating exposure-matched benchmark.\",\n \"rejection_rules\": [\n  \"Pre-holdout multi-factor alpha Newey-West t-statistic < 2.0: Reject if the primary strategy's annualized alpha in a four-factor regression against Mkt-RF, SMB, HML, and Mom from ff_us_market_daily produces a Newey-West t-statistic strictly less than 2.0 over the pre-holdout period.\",\n  \"Pre-holdout net Sharpe ratio at doubled costs <= 0: Reject if the primary strategy's annualized Sharpe ratio over the pre-holdout period under stress transaction costs (2x cost_bps = 10 bps per trade) is less than or equal to 0.0.\",\n  \"Holdout fails to beat exposure-matched benchmark: Reject if the primary strategy's net annualized Sharpe ratio in the holdout period (holdout_fraction = 0.25, >= 3.0 years) does not exceed the Sharpe ratio of a constant-exposure buy-and-hold benchmark matching the strategy's holdout average exposure (holdout_must_beat_exposure_matched).\",\n  \"Deflated Sharpe Ratio (DSR) < 0.95: Reject if the Deflated Sharpe Ratio of the primary trial, penalized across the full cumulative trial history of 9 trials (3 from v1, 3 from v2, 3 in v3; max_trials = 9), is strictly less than 0.95.\",\n  \"Probability of Backtest Overfitting (PBO) > 0.20: Reject if the Combinatorial Purged Cross-Validation PBO across the trial parameter space exceeds 0.20.\"\n ],\n \"max_trials\": 9,\n \"historical_start\": \"1990-01-01\",\n \"historical_end\": \"2025-12-31\",\n \"prospective_start\": \"2026-11-30\",\n \"research_only\": true,\n \"implementation\": {\n  \"dataset\": \"ff_us_market_daily\",\n  \"family\": \"volatility_managed\",\n  \"trials\": {\n   \"lookback_22d\": {\n    \"lookback_days\": 22,\n    \"min_history_days\": 504\n   },\n   \"lookback_63d\": {\n    \"lookback_days\": 63,\n    \"min_history_days\": 504\n   },\n   \"lookback_126d\": {\n    \"lookback_days\": 126,\n    \"min_history_days\": 504\n   }\n  },\n  \"primary\": \"lookback_22d\",\n  \"rebalance\": \"daily\",\n  \"execution_lag_days\": 1,\n  \"cost_bps\": 5.0,\n  \"max_weight\": 1.0\n }\n}",
+    "spec_hash": "41ae1eaff7966b34025a3dbbf3b70bf99eef49adb021271a8af10733629f5cf7",
+    "critique_raw": "```json\n{\n  \"decision\": \"revise\",\n  \"summary\": \"The strategy is testable, but its published rules need clarification on holdout independence, data availability, and the fixed verdict gates. The replication claim also overstates similarity to the original strategy.\",\n  \"issues\": [\n    {\n      \"severity\": \"major\",\n      \"category\": \"Holdout independence\",\n      \"description\": \"Versions 1 and 2 were already tested, but the spec does not say whether their holdout results were seen or influenced version 3. If they used the same holdout, it may no longer be an independent confirmation set. Counting nine trials does not by itself repair holdout reuse.\",\n      \"fix\": \"Document prior holdout access and how version 3 was chosen. If the holdout informed revisions, use a genuinely untouched confirmation period or label the holdout result exploratory.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Publication timing\",\n      \"description\": \"The spec says the French-library market return is observed at close t and directs missing factor data to skip the signal. The library is published roughly a month later; applied as written, the factor rule could prevent live signals even though factors are only needed for retrospective regressions.\",\n      \"fix\": \"Specify a contemporaneously available market-return proxy for signals and remove factor availability from live signal generation. Use the library factors retrospectively for the verdict regression.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Verdict rules\",\n      \"description\": \"The published holdout rejection rule requires only that strategy Sharpe exceed the matched benchmark. A negative strategy Sharpe could satisfy that rule when the benchmark Sharpe is lower, contrary to the fixed protocol's separate requirement that holdout Sharpe be positive.\",\n      \"fix\": \"Add rejection when holdout Sharpe is less than or equal to zero, and state that holdouts shorter than three years yield insufficient evidence.\"\n    },\n    {\n      \"severity\": \"major\",\n      \"category\": \"Replication claim\",\n      \"description\": \"The spec calls this a Moreira-Muir replication, but its inverse-volatility daily rule with an expanding-median target differs materially from the original inverse-variance scaling. The unlevered constraint is disclosed, but the different scaling rule is not made clear as a departure.\",\n      \"fix\": \"Describe the study as an adapted volatility-management test and identify the scaling and rebalance differences, or specify a genuine replication as a separate trial.\"\n    },\n    {\n      \"severity\": \"minor\",\n      \"category\": \"Data revisions\",\n      \"description\": \"The market data are described as point-in-time, although the available CRSP aggregate history is revised. Revisions are reported to be small, but the point-in-time claim is inaccurate.\",\n      \"fix\": \"Describe the dataset as revised historical research data and distinguish it from the live market-return proxy.\"\n    }\n  ]\n}\n```",
+    "rounds": [
+      {
+        "round": 1,
+        "spec_hash": "87c612fbdd8bac484c536598280f550e5dc6b102af3911446f2f6abca2cbf9e4",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Replication and mechanism",
+              "description": "The spec describes Moreira-Muir inverse-variance scaling, but implements target volatility divided by realized volatility, which is inverse-volatility scaling. The two rules respond differently to volatility changes, so this is not an unlevered replication of the stated rule.",
+              "fix": "Either implement a properly normalized inverse-variance rule with the stated cap, or describe the study as an inverse-volatility adaptation and revise the replication claim."
+            },
+            {
+              "severity": "major",
+              "category": "Verdict rules",
+              "description": "The spec places DSR in the holdout, makes PBO an unconditional rejection rule, and specifies stress-cost net alpha rather than positive Sharpe. The fixed protocol applies DSR before the holdout, requires PBO only when the primary was selected in-sample, and tests stress-cost Sharpe. The published rules also omit the explicit positive-holdout-Sharpe gate.",
+              "fix": "Align the falsification and rejection rules with the fixed gates and their evaluation periods. Label any additional analyses as non-verdict diagnostics."
+            },
+            {
+              "severity": "minor",
+              "category": "Signal definition",
+              "description": "The expanding median does not specify whether its realized-volatility observations are calculated daily or only at month-ends, or whether the 504-day minimum counts raw returns or valid volatility observations. These choices affect the weights and warm-up.",
+              "fix": "Specify the observation frequency, minimum-history convention, and portfolio behavior before sufficient history exists."
+            },
+            {
+              "severity": "minor",
+              "category": "Implementability",
+              "description": "The CRSP market index is not directly tradable. The assumed transaction charge does not by itself capture fund expense drag or tracking differences, and a modern ETF proxy was not available throughout the stated history.",
+              "fix": "Qualify the results as an index-based simulation and discuss fund expenses, tracking, historical instrument availability, and their potential effect on net performance."
+            }
+          ],
+          "summary": "The proposed rule differs materially from the claimed replication, and several published falsification rules conflict with the fixed evaluation protocol."
+        }
+      },
+      {
+        "round": 2,
+        "spec_hash": "626e66bdcfbacd9d43ef49ed5e31276bd92a33dc891a774ef1bce2cd0990cd45",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Verdict gates",
+              "description": "The spec labels multi-factor alpha a non-verdict diagnostic and places the doubled-cost Sharpe test in the holdout. The protocol instead requires a pre-holdout multi-factor alpha t-statistic of at least 2.0 and positive pre-holdout Sharpe at doubled costs.",
+              "fix": "State both pre-holdout tests as mandatory verdict gates, using the protocol's factors and Newey-West t-statistic."
+            },
+            {
+              "severity": "major",
+              "category": "Holdout tests",
+              "description": "The spec treats holdout CAPM alpha and doubled-cost holdout Sharpe as rejection gates, but the fixed protocol does not enforce either. A published verdict could therefore disagree with the stated rules.",
+              "fix": "Label these as supplementary diagnostics, or remove them; state the holdout gates exactly as enforced."
+            },
+            {
+              "severity": "major",
+              "category": "Multiple testing",
+              "description": "The DSR description refers only to the three candidate lookbacks, while the protocol counts every trial, including earlier versions. Version 2 and max_trials of three do not establish whether prior trials exist or are included.",
+              "fix": "Disclose the complete trial history and state that DSR counts all prior trials as well as the current three."
+            }
+          ],
+          "summary": "The strategy is repairable, but its published rejection rules conflict with the enforced evaluation protocol."
+        }
+      },
+      {
+        "round": 3,
+        "spec_hash": "41ae1eaff7966b34025a3dbbf3b70bf99eef49adb021271a8af10733629f5cf7",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Holdout independence",
+              "description": "Versions 1 and 2 were already tested, but the spec does not say whether their holdout results were seen or influenced version 3. If they used the same holdout, it may no longer be an independent confirmation set. Counting nine trials does not by itself repair holdout reuse.",
+              "fix": "Document prior holdout access and how version 3 was chosen. If the holdout informed revisions, use a genuinely untouched confirmation period or label the holdout result exploratory."
+            },
+            {
+              "severity": "major",
+              "category": "Publication timing",
+              "description": "The spec says the French-library market return is observed at close t and directs missing factor data to skip the signal. The library is published roughly a month later; applied as written, the factor rule could prevent live signals even though factors are only needed for retrospective regressions.",
+              "fix": "Specify a contemporaneously available market-return proxy for signals and remove factor availability from live signal generation. Use the library factors retrospectively for the verdict regression."
+            },
+            {
+              "severity": "major",
+              "category": "Verdict rules",
+              "description": "The published holdout rejection rule requires only that strategy Sharpe exceed the matched benchmark. A negative strategy Sharpe could satisfy that rule when the benchmark Sharpe is lower, contrary to the fixed protocol's separate requirement that holdout Sharpe be positive.",
+              "fix": "Add rejection when holdout Sharpe is less than or equal to zero, and state that holdouts shorter than three years yield insufficient evidence."
+            },
+            {
+              "severity": "major",
+              "category": "Replication claim",
+              "description": "The spec calls this a Moreira-Muir replication, but its inverse-volatility daily rule with an expanding-median target differs materially from the original inverse-variance scaling. The unlevered constraint is disclosed, but the different scaling rule is not made clear as a departure.",
+              "fix": "Describe the study as an adapted volatility-management test and identify the scaling and rebalance differences, or specify a genuine replication as a separate trial."
+            },
+            {
+              "severity": "minor",
+              "category": "Data revisions",
+              "description": "The market data are described as point-in-time, although the available CRSP aggregate history is revised. Revisions are reported to be small, but the point-in-time claim is inaccurate.",
+              "fix": "Describe the dataset as revised historical research data and distinguish it from the live market-return proxy."
+            }
+          ],
+          "summary": "The strategy is testable, but its published rules need clarification on holdout independence, data availability, and the fixed verdict gates. The replication claim also overstates similarity to the original strategy."
+        }
+      }
+    ],
+    "feedback": "- [major] Holdout independence: Versions 1 and 2 were already tested, but the spec does not say whether their holdout results were seen or influenced version 3. If they used the same holdout, it may no longer be an independent confirmation set. Counting nine trials does not by itself repair holdout reuse. Fix: Document prior holdout access and how version 3 was chosen. If the holdout informed revisions, use a genuinely untouched confirmation period or label the holdout result exploratory.\n- [major] Publication timing: The spec says the French-library market return is observed at close t and directs missing factor data to skip the signal. The library is published roughly a month later; applied as written, the factor rule could prevent live signals even though factors are only needed for retrospective regressions. Fix: Specify a contemporaneously available market-return proxy for signals and remove factor availability from live signal generation. Use the library factors retrospectively for the verdict regression.\n- [major] Verdict rules: The published holdout rejection rule requires only that strategy Sharpe exceed the matched benchmark. A negative strategy Sharpe could satisfy that rule when the benchmark Sharpe is lower, contrary to the fixed protocol's separate requirement that holdout Sharpe be positive. Fix: Add rejection when holdout Sharpe is less than or equal to zero, and state that holdouts shorter than three years yield insufficient evidence.\n- [major] Replication claim: The spec calls this a Moreira-Muir replication, but its inverse-volatility daily rule with an expanding-median target differs materially from the original inverse-variance scaling. The unlevered constraint is disclosed, but the different scaling rule is not made clear as a departure. Fix: Describe the study as an adapted volatility-management test and identify the scaling and rebalance differences, or specify a genuine replication as a separate trial.",
+    "approved": true,
+    "frozen": true
+  },
+  "study_id": "vol-managed-equity-93f662c8",
+  "verdict": "reject",
+  "lab_reported": {
+    "study_id": "vol-managed-equity-93f662c8",
+    "verdict": "reject"
+  },
+  "cost_usd": 0.2305053,
+  "calls": [
+    {
+      "id": 133,
+      "at": "2026-11-29T17:33:37+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 1999,
+      "output_tokens": 142,
+      "cost_usd": 0.00203175,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 134,
+      "at": "2026-11-29T17:33:39+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3079,
+      "output_tokens": 50,
+      "cost_usd": 0.00249675,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 135,
+      "at": "2026-11-29T17:34:20+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3595,
+      "output_tokens": 4643,
+      "cost_usd": 0.0201075,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 136,
+      "at": "2026-11-29T17:34:49+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 8346,
+      "output_tokens": 3547,
+      "cost_usd": 0.01956075,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 137,
+      "at": "2026-11-29T17:35:01+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 11999,
+      "output_tokens": 1625,
+      "cost_usd": 0.015093,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 138,
+      "at": "2026-11-29T17:35:41+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2303,
+      "output_tokens": 2036,
+      "cost_usd": 0.012483,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 139,
+      "at": "2026-11-29T17:35:45+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 2331,
+      "output_tokens": 45,
+      "cost_usd": 0.001917,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 140,
+      "at": "2026-11-29T17:35:59+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3314,
+      "output_tokens": 1520,
+      "cost_usd": 0.0081855,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 141,
+      "at": "2026-11-29T17:36:54+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 5300,
+      "output_tokens": 6093,
+      "cost_usd": 0.02682375,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 142,
+      "at": "2026-11-29T17:37:14+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 11497,
+      "output_tokens": 2686,
+      "cost_usd": 0.01869525,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 143,
+      "at": "2026-11-29T17:37:27+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2911,
+      "output_tokens": 860,
+      "cost_usd": 0.007211,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 144,
+      "at": "2026-11-29T17:37:29+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 2366,
+      "output_tokens": 74,
+      "cost_usd": 0.002052,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 145,
+      "at": "2026-11-29T17:37:39+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 3378,
+      "output_tokens": 1088,
+      "cost_usd": 0.0066135,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 146,
+      "at": "2026-11-29T17:38:48+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 4932,
+      "output_tokens": 8128,
+      "cost_usd": 0.034179,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 147,
+      "at": "2026-11-29T17:39:03+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 13126,
+      "output_tokens": 2062,
+      "cost_usd": 0.017577,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 148,
+      "at": "2026-11-29T17:39:23+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "spec_writer",
+      "model": "gemini-3.8-flash",
+      "mode": "record",
+      "input_tokens": 15293,
+      "output_tokens": 2578,
+      "cost_usd": 0.02113725,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 149,
+      "at": "2026-11-29T17:39:51+00:00",
+      "run_id": "run-20261129T173333Z-4a24",
+      "agent": "skeptic",
+      "model": "gpt-6.1-terra",
+      "mode": "record",
+      "input_tokens": 2890,
+      "output_tokens": 2161,
+      "cost_usd": 0.013695,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 150,
+      "at": "2026-11-29T17:39:52+00:00",
+      "run_id": null,
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 420,
+      "output_tokens": 70,
+      "cost_usd": 0.000301,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 151,
+      "at": "2026-11-29T17:39:54+00:00",
+      "run_id": null,
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 826,
+      "output_tokens": 39,
+      "cost_usd": 0.00034529999999999994,
+      "ok": 1,
+      "note": ""
+    }
+  ]
+}

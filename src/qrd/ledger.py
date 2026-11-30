@@ -113,6 +113,12 @@ class Ledger:
             row = c.execute("SELECT * FROM studies WHERE study_id = ?", (study_id,)).fetchone()
             return dict(row) if row else None
 
+    def tested_versions(self, idea_id: str) -> int:
+        """Distinct specs of this idea that have been run. Only these count as versions."""
+        with self._conn() as c:
+            return c.execute("SELECT COUNT(DISTINCT spec_hash) FROM studies WHERE idea_id = ?",
+                             (idea_id,)).fetchone()[0]
+
     def latest_study_for_spec(self, spec_hash: str) -> dict | None:
         with self._conn() as c:
             row = c.execute("SELECT * FROM studies WHERE spec_hash = ? ORDER BY at DESC LIMIT 1",

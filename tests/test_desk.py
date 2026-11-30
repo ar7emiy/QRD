@@ -77,3 +77,45 @@ def test_every_routed_model_has_a_price():
     cfg = router.model_config()
     for m in list(cfg["roles"].values()) + cfg["skeptic_candidates"]:
         assert router.price(m)["output"] > 0
+
+
+def test_skeptic_protocol_follows_gate_config():
+    from qrd.data.datasets import CATALOG
+    from qrd.desk import prompts
+    from qrd.quant.gate import load_gate
+    gate = load_gate(load().config_dir)
+    text = prompts.protocol(gate, CATALOG)
+    assert f"final {gate['holdout_fraction']:.0%}" in text
+    assert f"Deflated Sharpe >= {gate['thresholds']['min_dsr']}" in text
+    assert "ff_us_market_daily" in text
+    gate["thresholds"]["min_alpha_t"] = 3.5
+    assert "t-stat >= 3.5" in prompts.protocol(gate, CATALOG)
+
+
+def test_spec_check_enforces_version_from_ledger(tmp_path):
+    from qrd.desk.agents import SpecCheck
+    from qrd.hashing import digest
+    import json as _json
+    ledger = Ledger(tmp_path / "l.sqlite")
+    spec = StudySpec.model_validate(cases()[0]["spec"])          # version 1, idea vol-managed-us-equity
+    assert ledger.tested_versions(spec.idea_id) == 0
+    ledger.record_study(study_id="s1", spec_hash=digest(spec), idea_id=spec.idea_id, data_mode="synthetic",
+                        dataset_sha256=None, verdict="reject", result_path="x", trials=[])
+    assert ledger.tested_versions(spec.idea_id) == 1
+
+    async def check(s: dict) -> dict:
+        agent = SpecCheck(name="spec_check", ledger=ledger)
+        runner = Runner(app=App(name="t", root_agent=agent), session_service=InMemorySessionService())
+        sess = await runner.session_service.create_session(
+            app_name="t", user_id="u", state={"spec_draft": _json.dumps(s), "today": "2026-11-29"})
+        async for _ in runner.run_async(user_id="u", session_id=sess.id,
+                                        new_message=types.Content(role="user", parts=[types.Part(text="go")])):
+            pass
+        return (await runner.session_service.get_session(app_name="t", user_id="u", session_id=sess.id)).state
+
+    base = spec.model_dump(mode="json")
+    assert asyncio.run(check(base))["spec_valid"]                   # identical spec: a rerun, allowed
+    changed = {**base, "signal_rule": base["signal_rule"] + " (edited)"}
+    st = asyncio.run(check(changed))                                 # new design still claiming v1
+    assert not st["spec_valid"] and "version: must be 2" in st["spec_errors"][-1]
+    assert asyncio.run(check({**changed, "version": 2}))["spec_valid"]

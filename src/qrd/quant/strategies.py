@@ -21,7 +21,9 @@ def _int(params: dict, key: str, lo: int, hi: int, default: int | None = None) -
 
 
 def volatility_managed(mkt: pd.Series, params: dict) -> pd.Series:
-    """Scale exposure down when recent volatility is high (Moreira and Muir 2017, unlevered).
+    """Scale exposure down when recent volatility is high. Inspired by Moreira and Muir (2017),
+    but NOT a replication: they scale by inverse variance with leverage; this scales by inverse
+    volatility, capped at 1 (no leverage), so it reacts less strongly to volatility spikes.
 
     weight_t = min(1, target_t / realized_vol_t), where realized_vol_t uses the last
     ``lookback_days`` returns and target_t is the expanding median of realized vol

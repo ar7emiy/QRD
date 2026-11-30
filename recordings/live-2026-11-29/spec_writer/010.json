@@ -1,0 +1,36 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_4344496578144182754",
+     "args": {},
+     "name": "list_datasets"
+    },
+    "thought_signature": "EtACCs0CAVjVB3tgZ4QghUTYcI-ASAjE5Z_ZW4MHw3KqaKUVoMuegWysWVkVoV02mS6lVNko5qGEImxZdfjOQel_uyyZ0g3WWY6zZ6_79U_qqucpqjNkTT7BGBC2kMs0KdynqLJUkNl9g-Nu02qPbY493_tPQa9Zf-BJtUheftNxxr0xC3mfQhhwElpu1_4o6fBY_844AARNITs5rR8Ywculkd-fW_13VS3ZmmF3EPoLEOO8Kxty1nxdq9qRb368jzMwK1SRtdKdrPUmbi3ket45QebB-xUY7IXwYNvOKKEFRdquoDWfManxID7oYIawKpmcygvevO3xHUIbSJogGNEpt4gwMmWnae1YvePKB2y6guMAqReb4YaztL21rVJVhfenZg6zsvqY0oMiptLc7Jz42fBh-EGpDFg812IhIDSf3FksizXj1BdnKiHQ06KEcqwL"
+   },
+   {
+    "function_call": {
+     "id": "call_4344496578144183733",
+     "args": {},
+     "name": "list_strategy_families"
+    }
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 22,
+  "prompt_token_count": 2366,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2366
+   }
+  ],
+  "thoughts_token_count": 52,
+  "total_token_count": 2440
+ }
+}

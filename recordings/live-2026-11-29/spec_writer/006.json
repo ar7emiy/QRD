@@ -1,0 +1,36 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "function_call": {
+     "id": "call_542252740658872836",
+     "args": {},
+     "name": "list_datasets"
+    },
+    "thought_signature": "Ev0BCvoBAVjVB3tJiXLz_klQZ-F_zycrZDKh0zR0ggH6pVrLUmDHW3Bjv17TRCOdsl9HU3j4e76jQtwpjlZY4K46U3QNw2CCVkAGGmytHhwZ7e1Ht7F7SBICuZrHxEDIUdCTmfDY2t19N-KVvAZbp0MjvSM7md0BizxKV889MShBGaLkUGPj6uNRahU1iupWfwBoogYkzyQZ83KYYF_tflOmqoSs2V2hMzfieCxThc1bKD3rVIDJCUMR72jfM10UIDSigcN0zbs9GZd79rngQgjZKP-A86HkPLBftOpEvQnWfsvHtO4uhjtBaGhVErMmPHr_6gdFS9NAG-f_Anf8Lw=="
+   },
+   {
+    "function_call": {
+     "id": "call_542252740658876105",
+     "args": {},
+     "name": "list_strategy_families"
+    }
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 22,
+  "prompt_token_count": 2331,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2331
+   }
+  ],
+  "thoughts_token_count": 23,
+  "total_token_count": 2376
+ }
+}

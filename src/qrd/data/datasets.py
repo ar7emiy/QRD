@@ -33,8 +33,12 @@ CATALOG = {
                     "Mkt-RF": "market excess return", "SMB": "size factor", "HML": "value factor",
                     "Mom": "momentum factor"},
         "frequency": "daily (trading days)",
-        "availability": "Library updates monthly with a lag of about one month; returns are "
-                        "known at each day's close. Not point-in-time: CRSP data are revised.",
+        "availability": "Each day's mkt value is the value-weighted return from the previous close "
+                        "to that day's close, so a live trader could compute a near-identical number "
+                        "from index closes that evening; the library itself publishes about a month "
+                        "later, which affects data freshness, not backtest timing. Not point-in-time: "
+                        "CRSP revises history, though revisions to the aggregate market return are "
+                        "small. Live trading would use a fund, whose returns differ slightly.",
         "source": FRENCH_TERMS,
         "rights": "Copyright Eugene F. Fama and Kenneth R. French; private research use only here.",
         "tradable_proxy": "A broad US equity index ETF (not modeled: index, not fund, returns)",

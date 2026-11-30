@@ -15,6 +15,7 @@ from google.adk.models.anthropic_llm import AnthropicLlm
 from google.adk.models.base_llm import BaseLlm
 from google.adk.models.google_llm import Gemini
 from google.adk.models.lite_llm import LiteLlm
+from google.genai import types
 
 from qrd.settings import load as load_settings
 
@@ -44,7 +45,10 @@ def build(model: str) -> BaseLlm:
     max_out = model_config()["max_output_tokens"]
     provider = cfg["provider"]
     if provider == "gemini":
-        return Gemini(model=model)
+        # 503 "high demand" is common on new Gemini models; back off and retry. 429 quota errors
+        # are not retried: they do not clear within a run.
+        return Gemini(model=model, retry_options=types.HttpRetryOptions(
+            attempts=5, initial_delay=2.0, max_delay=60.0, http_status_codes=[408, 500, 502, 503, 504]))
     if provider == "anthropic":
         return AnthropicLlm(model=model, max_tokens=max_out)
     if provider == "openai":

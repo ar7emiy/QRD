@@ -68,7 +68,15 @@ def _spec_writer_instruction(ctx: ReadonlyContext) -> str:
 
 
 def _skeptic_instruction(ctx: ReadonlyContext) -> str:
-    return prompts.SKEPTIC.format(schema=prompts.critique_schema(), spec=ctx.state.get("spec_pretty", "{}"))
+    return prompts.SKEPTIC.format(protocol=_protocol(), schema=prompts.critique_schema(),
+                                  spec=ctx.state.get("spec_pretty", "{}"))
+
+
+def _protocol() -> str:
+    from qrd.data.datasets import CATALOG
+    from qrd.quant.gate import load_gate
+    from qrd.settings import load
+    return prompts.protocol(load_gate(load().config_dir), CATALOG)
 
 
 def mcp(url: str, tools: list[str]) -> McpToolset:
@@ -97,6 +105,7 @@ def build_skeptic(model: str | None = None) -> LlmAgent:
 
 class SpecCheck(BaseAgent):
     """Parse and validate the draft. Code rules cannot be overridden by any reviewer."""
+    ledger: Any = None
 
     async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
         raw = ctx.session.state.get("spec_draft", "")
@@ -105,6 +114,16 @@ class SpecCheck(BaseAgent):
         try:
             spec = StudySpec.model_validate(extract_json(raw))
             errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
+            if self.ledger is not None:
+                # Versions count tested designs, which only the ledger knows. Review drafts are not
+                # versions; in the first live run the writer bumped the version each round and then
+                # claimed trials from "earlier versions" that were never run.
+                tested = self.ledger.tested_versions(spec.idea_id)
+                rerun = self.ledger.latest_study_for_spec(digest(spec)) is not None
+                if spec.version != tested + 1 and not rerun:
+                    errors.append(f"version: must be {tested + 1}; {tested} tested version(s) of "
+                                  f"'{spec.idea_id}' exist in the ledger and review rounds do not "
+                                  "create versions. Do not claim trials from untested versions.")
         except ValidationError as e:
             errors = [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()][:15]
         except ValueError as e:
@@ -143,12 +162,17 @@ class ReviewGate(BaseAgent):
             if crit is not None:
                 record.update(outcome=crit.decision, critique=crit.model_dump())
                 approved = not crit.blocking and (not crit.major or rnd == MAX_ROUNDS)
+                # Last-round approval may leave major issues open; they must show in the report.
+                record["open_major"] = len(crit.major) if approved else 0
                 feedback = "\n".join(f"- [{i.severity}] {i.category}: {i.description} Fix: {i.fix}"
                                      for i in crit.issues if i.severity != "minor")
+        record["approved"] = approved
         rounds.append(record)
         self.ledger.log("review_round", record, run_id=st.get("run_id"))
         state = {"round": rnd, "rounds": rounds, "feedback": feedback, "approved": approved}
         msg = f"Round {rnd}: {'approved' if approved else record['outcome']}."
+        if record.get("open_major"):
+            msg = f"Round {rnd}: approved on the last round with {record['open_major']} major issue(s) open."
         yield _event(self, ctx, msg, state=state, escalate=approved)
 
 
@@ -198,7 +222,7 @@ class Reporter(BaseAgent):
 
 def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
     loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
-        build_spec_writer(settings), SpecCheck(name="spec_check"), build_skeptic(),
+        build_spec_writer(settings), SpecCheck(name="spec_check", ledger=ledger), build_skeptic(),
         ReviewGate(name="review_gate", ledger=ledger)])
     lab = RemoteA2aAgent(name="quant_lab", agent_card=settings.lab_card_url,
                          description="Runs frozen specs through the deterministic backtest.",

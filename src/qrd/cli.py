@@ -117,22 +117,29 @@ def cmd_eval_skeptic(args) -> int:
                 cats = [f"{i.category}: {i.description}" for i in crit.blocking]
             except Exception as e:   # unparseable review counts as a failure of the reviewer
                 flagged, parsed, cats = None, False, [f"unparseable: {str(e)[:80]}"]
+            # A provider error (quota, overload) says nothing about judgment: count it apart.
+            errored = not parsed and (not calls or not any(c["ok"] for c in calls))
+            if errored:
+                cats = [f"provider error: {(calls[-1]['note'] if calls else 'no call recorded')[:160]}"]
             correct = parsed and (flagged == case["flawed"])
             rows.append({"case": case["case"], "flawed": case["flawed"], "planted": case["category"],
-                         "flagged": flagged, "correct": correct, "blocking_categories": cats,
-                         "cost_usd": sum(c["cost_usd"] for c in calls), "seconds": round(secs, 1),
-                         "parsed": parsed})
+                         "flagged": flagged, "correct": correct, "errored": errored,
+                         "blocking_categories": cats, "cost_usd": sum(c["cost_usd"] for c in calls),
+                         "seconds": round(secs, 1), "parsed": parsed})
+            outcome = "ERROR" if errored else ("right" if correct else "WRONG")
             print(f"{m:20s} {case['case']:28s} {'flagged' if flagged else 'passed ':8s} "
-                  f"{'right' if correct else 'WRONG'} ${rows[-1]['cost_usd']:.4f} {secs:4.1f}s", flush=True)
+                  f"{outcome} ${rows[-1]['cost_usd']:.4f} {secs:4.1f}s", flush=True)
             if any(c["mode"] == "blocked" for c in calls):
                 print("Budget stop reached; ending the evaluation.")
                 break
         caught = sum(r["correct"] for r in rows if r["flawed"])
-        false_rej = sum(not r["correct"] for r in rows if not r["flawed"])
+        false_rej = sum(not r["correct"] and not r["errored"] for r in rows if not r["flawed"])
+        errors = sum(r["errored"] for r in rows)
         cost = sum(r["cost_usd"] for r in rows)
-        passes = caught >= 6 and false_rej <= 1 and len(rows) == len(all_cases)
+        passes = caught >= 6 and false_rej <= 1 and errors == 0 and len(rows) == len(all_cases)
         summary.append({"model": m, "flaws_caught": caught, "of_flawed": sum(r["flawed"] for r in rows),
                         "clean_wrongly_rejected": false_rej, "of_clean": sum(not r["flawed"] for r in rows),
+                        "provider_errors": errors,
                         "cost_usd": cost, "mean_seconds": sum(r["seconds"] for r in rows) / max(len(rows), 1),
                         "passes_bar": passes, "cost_per_correct": cost / max(sum(r["correct"] for r in rows), 1),
                         "rows": rows})
@@ -143,10 +150,10 @@ def cmd_eval_skeptic(args) -> int:
     path = out / f"skeptic-{stamp}.json"
     path.write_text(json.dumps({"at": stamp, "bar": "caught >= 6/8 and wrongly rejected <= 1/4",
                                 "mode": s.model_mode, "results": summary}, indent=2), encoding="utf-8")
-    print("\nmodel                caught  false-rej  cost $   s/case  passes")
+    print("\nmodel                caught  false-rej  errors  cost $   s/case  passes")
     for r in summary:
         print(f"{r['model']:20s} {r['flaws_caught']}/{r['of_flawed']}     {r['clean_wrongly_rejected']}/{r['of_clean']}"
-              f"        {r['cost_usd']:.4f}  {r['mean_seconds']:5.1f}   {r['passes_bar']}")
+              f"        {r['provider_errors']:2d}    {r['cost_usd']:.4f}  {r['mean_seconds']:5.1f}   {r['passes_bar']}")
     print(f"Saved {path}")
     return 0
 

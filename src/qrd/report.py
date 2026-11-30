@@ -62,7 +62,12 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
 
     L += ["## Spec review rounds", ""]
     for r in state.get("rounds", []):
-        L.append(f"### Round {r['round']}: {r['outcome']}")
+        L.append(f"### Round {r['round']}: Skeptic said {r['outcome']}")
+        if r.get("open_major"):
+            L.append(f"**Frozen anyway: last round, no blocking issues, {r['open_major']} major issue(s) left "
+                     "open.** The rule allows majors on the final round; they are listed below and were "
+                     "not fixed in the tested spec.")
+            L.append("")
         if r.get("errors"):
             L += [f"- code: {e}" for e in r["errors"]]
         crit = r.get("critique")
