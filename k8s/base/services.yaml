@@ -1,4 +1,4 @@
-# Five long-running services. Each: a Deployment (keeps one pod running, replaces it if it dies)
+# Five long-running services (the sixth, the sandbox, is in sandbox.yaml). Each: a Deployment (keeps one pod running, replaces it if it dies)
 # and a Service (a stable DNS name, e.g. http://data-mcp:8101, the same name Compose uses).
 apiVersion: apps/v1
 kind: Deployment

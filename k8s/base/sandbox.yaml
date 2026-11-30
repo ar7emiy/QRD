@@ -1,0 +1,53 @@
+# The sandbox: runs agent-written strategy code and nothing else (src/qrd/quant/custom.py).
+# Unlike every other pod it gets no ConfigMap, no API keys (only the service token, picked out of the
+# Secret by key), no data volume and no service-account token. Its filesystem is read-only, it runs
+# without Linux capabilities, and each request runs in a fresh process with its own limits.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: sandbox}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: sandbox}}
+  template:
+    metadata: {labels: {app: sandbox}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: sandbox
+          image: qrd
+          command: ["python", "-m", "qrd.sandbox.server"]
+          ports: [{containerPort: 8301}]
+          env:
+            - name: QRD_INTERNAL_TOKEN
+              valueFrom: {secretKeyRef: {name: qrd-api-keys, key: QRD_INTERNAL_TOKEN, optional: true}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8301}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /healthz, port: 8301}, periodSeconds: 20, failureThreshold: 3}
+          resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "2", memory: 4Gi}}
+      volumes: [{name: tmp, emptyDir: {medium: Memory, sizeLimit: 16Mi}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: sandbox}
+spec: {selector: {app: sandbox}, ports: [{port: 8301, targetPort: 8301}]}
+---
+# Only the backtest server and desk/research runs may call the sandbox, and the sandbox may call
+# nothing (no egress rules = all outbound traffic denied). Enforced where the cluster's network plugin
+# supports NetworkPolicy (GKE Dataplane V2 does); Docker Desktop's built-in cluster ignores it, so
+# there the other layers carry the protection.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: sandbox}
+spec:
+  podSelector: {matchLabels: {app: sandbox}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions: [{key: app, operator: In, values: [backtest-mcp, qrd-run, research]}]
+      ports: [{port: 8301, protocol: TCP}]

@@ -24,6 +24,23 @@ def _fmt(x, nd=3):
     return str(x)
 
 
+def _code_section(ledger: Ledger, state: dict) -> list[str]:
+    """Agent-written code is part of the evidence: print it, its hash and who approved it."""
+    row = ledger.get_spec(state["spec_hash"]) if state.get("frozen") and state.get("spec_hash") else None
+    if row is None:
+        return []
+    impl = json.loads(row["spec_json"])["implementation"]
+    if impl.get("family") != "custom":
+        return []
+    from qrd.quant.custom import code_sha256
+    a = ledger.code_approval(row["spec_hash"])
+    approval = (f"approved by {a['approved_by']} at {a['at']}: {a['note']}" if a
+                else "not approved yet")
+    return ["## Strategy code (agent-written)", "",
+            f"Written by the Spec Writer, run only in the sandbox. sha256 `{code_sha256(impl['code'])[:16]}…`; "
+            f"{approval}.", "", "```python", impl["code"].rstrip(), "```", ""]
+
+
 def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_text: str,
           lab_study_id: str | None, lab_verdict: str | None) -> Path:
     out_dir = settings.data_dir / "reports"
@@ -50,6 +67,13 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
                   "The ledger value is authoritative.", ""]
         if result["reasons"]:
             L += ["Reasons:"] + [f"- {r}" for r in result["reasons"]] + [""]
+    elif state.get("status") == "awaiting_code_approval":
+        h = state["spec_hash"]
+        L += ["**Awaiting owner approval. Nothing has been backtested.**", "",
+              "The approved spec runs agent-written strategy code (below). It passed the code rules and "
+              f"{state.get('code_checks', 0)} look-ahead and repeat-run checks in the sandbox on synthetic "
+              "data. It will not run on real data until the owner has read it and approved this exact code:", "",
+              "```", f"qrd show-code {h[:12]}", f"qrd approve {h[:12]}", f"qrd test {h[:12]}", "```", ""]
     else:
         L += [f"**No study ran.** Status: {state.get('status', 'unknown')}", ""]
         if lab_text:
@@ -58,7 +82,10 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
     L += ["## Run", "", f"- Started {state.get('started_at')}, finished {ended}",
           f"- Model mode: {settings.model_mode}; data mode: {settings.data_mode}",
           f"- Model cost: ${cost:.4f} across {len(calls)} calls (upper bound: cache discounts ignored)",
-          f"- Spec hash: `{state.get('spec_hash')}`" if state.get("frozen") else "- No spec frozen", ""]
+          f"- Spec hash: `{state.get('spec_hash')}`" if state.get("frozen") else "- No spec frozen"]
+    if state.get("freeze_run_id"):
+        L.append(f"- Spec frozen earlier, in run {state['freeze_run_id']}; its review rounds are below")
+    L.append("")
 
     L += ["## Spec review rounds", ""]
     for r in state.get("rounds", []):
@@ -108,7 +135,8 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
               ", ".join(f"{k} {a['coef'][k]:.2f}" for k in a["coef"] if k != "alpha") + "."]
         L += [f"Deflated Sharpe {m['dsr']:.3f}; probabilistic Sharpe vs zero {m['psr_vs_zero']:.3f}."]
         if m.get("lookahead_checks"):
-            L.append(f"Look-ahead test: passed {m['lookahead_checks']} checks (every trial, three cut points).")
+            how = m.get("lookahead_method") or "3 cut points, later returns changed"
+            L.append(f"Look-ahead test: passed {m['lookahead_checks']} checks ({how}).")
         L.append("")
         pub = result.get("publication_split")
         if pub:
@@ -126,6 +154,7 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
                 L.append(f"| Buy and hold, after publication | - | {b.get('sharpe_annual') or 0:.2f} | {b.get('max_drawdown') or 0:.2f} |")
             L.append("")
 
+    L += _code_section(ledger, state)
     L += ["## Model calls", "", "| Agent | Model | Mode | In tokens | Out tokens | Cost $ | OK |",
           "|---|---|---|---|---|---|---|"]
     L += [f"| {c['agent']} | {c['model']} | {c['mode']} | {c['input_tokens']} | {c['output_tokens']} | "

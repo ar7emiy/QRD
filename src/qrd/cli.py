@@ -8,6 +8,10 @@ qrd scout [--want 3]      Scout searches recent papers and queues testable ideas
 qrd research [--target 3] Research Lead scouts and tests until it has that many new verdicts
 qrd queue [--status s]    show the research queue
 qrd video <run_id>        ask the studio for the short video and explainer of a finished run
+qrd show-code <hash>      print a frozen spec's agent-written code and what it is meant to do
+qrd approve <hash>        the owner approves that code (only a person runs this; no agent can)
+qrd test <hash>           backtest a frozen spec whose code the owner approved: lab, report, videos
+qrd spec-status <hash>    a frozen spec's history as JSON (parked, approved, tested)
 """
 from __future__ import annotations
 
@@ -153,9 +157,139 @@ def cmd_run(args) -> int:
         brief, label, expected = idea["brief"], f"queue:{args.idea}", args.idea
     else:
         brief, label, expected = open(args.brief, encoding="utf-8").read(), args.brief, None
-    final = asyncio.run(run_desk(s, ledger, brief, label=label, expected_idea_id=expected))
+    final = asyncio.run(run_desk(s, ledger, brief, label=label, expected_idea_id=expected,
+                                 replay_scope=args.scope or (f"desk-{args.idea}" if args.idea else None)))
+    if args.idea:
+        _record_outcome(ledger, args.idea, final)
     print(f"\nRun {final['run_id']} finished in {final['seconds']:.0f}s. Report: {final.get('report_path')}")
+    if final.get("status") == "awaiting_code_approval":
+        h = final["spec_hash"][:12]
+        print(f"The spec uses agent-written code. Read it, then approve and test:\n"
+              f"  qrd show-code {h}\n  qrd approve {h}\n  qrd test {h}")
     return 0 if final.get("report_path") else 1
+
+
+def _record_outcome(ledger: Ledger, idea_id: str, final: dict) -> None:
+    """Keep the research queue in step with a run started from the command line."""
+    if final.get("verdict"):
+        ledger.update_idea(idea_id, status="tested", run_id=final["run_id"], verdict=final["verdict"])
+    elif final.get("status") == "awaiting_code_approval":
+        ledger.update_idea(idea_id, status="awaiting_approval", run_id=final["run_id"],
+                           verdict="awaiting code approval")
+    elif not final.get("frozen"):
+        ledger.update_idea(idea_id, status="failed", run_id=final["run_id"], verdict="no spec approved")
+
+
+def _frozen(ledger: Ledger, ref: str) -> dict | None:
+    row = ledger.find_spec(ref)
+    if row is None:
+        print(f"No single frozen spec matches {ref!r} (give at least 8 characters of its hash)")
+    return row
+
+
+def cmd_show_code(args) -> int:
+    from qrd.contracts import StudySpec
+    from qrd.quant.custom import code_sha256
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    row = _frozen(ledger, args.spec)
+    if row is None:
+        return 2
+    spec = StudySpec.model_validate_json(row["spec_json"])
+    impl = spec.implementation
+    if impl.family != "custom":
+        print(f"Spec {row['spec_hash'][:12]} uses family {impl.family!r}: no agent-written code.")
+        return 0
+    a = ledger.code_approval(row["spec_hash"])
+    print(f"Spec {row['spec_hash']}  idea {spec.idea_id} v{spec.version}  frozen {row['at']} in {row['run_id']}")
+    print(f"Title: {spec.title}\nSource: {', '.join(map(str, spec.source_urls))}\n")
+    for k in ("signal_rule", "entry_rule", "exit_rule", "sizing_rule"):
+        print(f"{k}: {getattr(spec, k)}")
+    print(f"\nTrials (primary {impl.primary}): {json.dumps(impl.trials)}")
+    print(f"Engine: lag {impl.execution_lag_days} day(s), rebalance {impl.rebalance}, cost {impl.cost_bps} bps, "
+          f"max weight {impl.max_weight}")
+    print(f"\n--- code (sha256 {code_sha256(impl.code)}) ---\n{impl.code.rstrip()}\n--- end of code ---")
+    rounds = ledger.review_rounds(row["run_id"]) if row["run_id"] else []
+    if rounds:
+        last = rounds[-1].get("critique") or {}
+        print(f"\nSkeptic, last round: {last.get('summary', '(no review)')}")
+        for i in last.get("issues", []):
+            print(f"  [{i['severity']}] {i['category']}: {i['description']}")
+    print("\nApproval: " + (f"approved by {a['approved_by']} at {a['at']} ({a['note']})" if a else
+                            f"not approved. If the code does what the rules say: qrd approve {row['spec_hash'][:12]}"))
+    return 0
+
+
+def cmd_approve(args) -> int:
+    """The owner's approval of agent-written code. Deliberately a command a person types: no agent has
+    a tool that reaches it, and it asks for confirmation unless --yes is given."""
+    from qrd.contracts import StudySpec
+    from qrd.quant.custom import code_sha256
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    row = _frozen(ledger, args.spec)
+    if row is None:
+        return 2
+    spec = StudySpec.model_validate_json(row["spec_json"])
+    if spec.implementation.family != "custom":
+        print("This spec has no agent-written code; nothing to approve.")
+        return 2
+    sha = code_sha256(spec.implementation.code)
+    if not args.yes:
+        print(f"Approve code {sha[:16]}... of spec {row['spec_hash'][:12]} ({spec.idea_id})? "
+              "You should have read it (qrd show-code). Type 'approve' to confirm: ", end="", flush=True)
+        if sys.stdin.readline().strip() != "approve":
+            print("Not approved.")
+            return 1
+    ledger.approve_code(spec_hash=row["spec_hash"], code_sha256=sha, approved_by="owner",
+                        note=args.note or "read and approved by the owner")
+    ledger.log("code_approved", {"spec_hash": row["spec_hash"], "code_sha256": sha, "note": args.note or ""})
+    idea = ledger.get_idea(spec.idea_id)
+    if idea and idea["status"] == "awaiting_approval":
+        ledger.update_idea(spec.idea_id, status="approved", verdict="code approved, not yet tested")
+    print(f"Approved. Backtest it with: qrd test {row['spec_hash'][:12]}")
+    return 0
+
+
+def cmd_spec_status(args) -> int:
+    """A frozen spec's life in the ledger, as JSON: when it was parked, approved and tested."""
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    row = _frozen(ledger, args.spec)
+    if row is None:
+        return 2
+    h = row["spec_hash"]
+    with ledger._conn() as c:
+        parked = c.execute("SELECT MIN(at) FROM events WHERE kind = 'code_awaiting_approval' AND payload LIKE ?",
+                           (f'%"{h}"%',)).fetchone()[0]
+        studies = [dict(r) for r in c.execute("SELECT study_id, at, verdict, data_mode FROM studies "
+                                              "WHERE spec_hash = ? ORDER BY at", (h,))]
+    a = ledger.code_approval(h)
+    family = json.loads(row["spec_json"])["implementation"]["family"]
+    print(json.dumps({"spec_hash": h, "idea_id": row["idea_id"], "family": family, "frozen_at": row["at"],
+                      "awaiting_approval_at": parked, "approved_at": a["at"] if a else None,
+                      "studies": studies}))
+    return 0
+
+
+def cmd_test(args) -> int:
+    from qrd.runtime import run_frozen
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    row = _frozen(ledger, args.spec)
+    if row is None:
+        return 2
+    try:
+        final = asyncio.run(run_frozen(s, ledger, row["spec_hash"], label=f"frozen:{row['spec_hash'][:12]}"))
+    except ValueError as e:
+        print(str(e))
+        return 2
+    idea = ledger.get_idea(row["idea_id"])
+    if idea and final.get("verdict"):
+        ledger.update_idea(row["idea_id"], status="tested", run_id=final["run_id"], verdict=final["verdict"])
+    print(f"\nRun {final['run_id']} finished in {final['seconds']:.0f}s. Verdict: {final.get('verdict')}. "
+          f"Report: {final.get('report_path')}")
+    return 0 if final.get("verdict") else 1
 
 
 def cmd_scout(args) -> int:
@@ -232,13 +366,19 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("smoke"); a.add_argument("--models"); a.set_defaults(fn=cmd_smoke)
     a = sub.add_parser("eval-skeptic"); a.add_argument("--models"); a.set_defaults(fn=cmd_eval_skeptic)
-    a = sub.add_parser("run"); a.add_argument("brief", nargs="?"); a.add_argument("--idea"); a.set_defaults(fn=cmd_run)
+    a = sub.add_parser("run"); a.add_argument("brief", nargs="?"); a.add_argument("--idea")
+    a.add_argument("--scope", help="recording folder for this run (default desk-<idea>)"); a.set_defaults(fn=cmd_run)
     a = sub.add_parser("costs"); a.set_defaults(fn=cmd_costs)
     a = sub.add_parser("scout"); a.add_argument("--want", type=int, default=3); a.set_defaults(fn=cmd_scout)
     a = sub.add_parser("research"); a.add_argument("--target", type=int, default=3); a.set_defaults(fn=cmd_research)
     a = sub.add_parser("queue"); a.add_argument("--status"); a.set_defaults(fn=cmd_queue)
     a = sub.add_parser("video"); a.add_argument("run_id"); a.set_defaults(fn=cmd_video)
     a = sub.add_parser("make-scripted"); a.set_defaults(fn=cmd_make_scripted)
+    a = sub.add_parser("show-code"); a.add_argument("spec"); a.set_defaults(fn=cmd_show_code)
+    a = sub.add_parser("approve"); a.add_argument("spec"); a.add_argument("--note", default="")
+    a.add_argument("--yes", action="store_true", help="skip the typed confirmation"); a.set_defaults(fn=cmd_approve)
+    a = sub.add_parser("test"); a.add_argument("spec"); a.set_defaults(fn=cmd_test)
+    a = sub.add_parser("spec-status"); a.add_argument("spec"); a.set_defaults(fn=cmd_spec_status)
     args = p.parse_args(argv)
     return args.fn(args)
 

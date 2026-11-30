@@ -141,8 +141,11 @@ def test_desk_prompts_render():
     from qrd.desk import prompts
     w = prompts.SPEC_WRITER.format(today="2026-11-30", brief="b", round=1, max_rounds=3, feedback="",
                                    schema=prompts.spec_schema())
-    assert '{"program": {...}}' in w
-    prompts.SKEPTIC.format(protocol="p", schema=prompts.critique_schema(), spec="{}")
+    assert '{"program": {...}}' in w and 'family "custom"' in w
+    plain = prompts.SKEPTIC.format(protocol="p", schema=prompts.critique_schema(), spec="{}", code_section="")
+    assert plain.rstrip().endswith("```")
+    code = prompts.SKEPTIC_CODE.format(code="def weights(data, params):\n    return {}", checks=9)
+    assert "9 automatic checks" in code and "return {}" in code
 
 
 def test_every_module_imports():

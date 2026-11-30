@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Adaptive Feedback-Controlled Volatility Targeting on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Adaptive Feedback-Controlled Volatility Targeting on US Equities\",\n   \"narration\": \"Can closed-loop feedback improve classic volatility targeting on US equities?\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Open-loop volatility targeting lags during market regime shifts\",\n   \"narration\": \"Conventional volatility targeting scales exposure inversely with past volatility. But during sudden shifts, estimation lag can cause major tracking errors.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Feedback control dampens exposure when realized volatility overshoots\",\n   \"narration\": \"A 2026 paper proposes adding an adaptive feedback controller. It compares portfolio volatility to target volatility and trims exposure when risk overshoots.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_t = \\\\min\\\\left(\\\\exp(\\\\kappa_t) \\\\frac{\\\\sigma_{\\\\text{tar}}}{\\\\hat{\\\\sigma}_t}, 1.0\\\\right)\",\n   \"narration\": \"Target weight multiplies open-loop scaling by an exponential feedback term kappa, capped at one point zero for an unlevered long-only account.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"\\\\kappa_t = (1 - \\\\theta) \\\\operatorname{clip}(-g e_t, -1.0, 1.0) + \\\\theta \\\\kappa_{t-1}\",\n   \"narration\": \"The controller state kappa smooths clipped tracking error e sub t with memory parameter theta and gain g.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Backtest uses daily index returns from 1990 through 2025\",\n   \"narration\": \"We backtest on daily US market index returns from 1990 through 2025, charging five basis points of transaction cost and a one-day execution lag.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Strategy performance across full backtest and holdout\",\n   \"narration\": \"Here is growth of one dollar. In sample, the strategy achieved a Sharpe ratio of 0.49, compared to 0.45 for buy and hold.\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"on_screen\": \"Strategy equity allocation over time\",\n   \"narration\": \"Target weight averaged 0.89 with annual turnover of 2.85. The rule dialed back exposure during sharp market stress.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Evaluation against five gating checks\",\n   \"narration\": \"We test across five strict checks. With three trials charged, deflated Sharpe passes at 0.993. Stressed cost Sharpe and holdout Sharpe also pass.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Alpha and holdout excess checks fail\",\n   \"narration\": \"However, the four-factor alpha t-statistic is only 0.48, failing the required 2.0. In the holdout, its Sharpe was 0.61, trailing the exposure-matched benchmark at 0.7.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The idea is rejected. While adaptive control trimmed drawdown, it generated negligible risk-adjusted outperformance over simple benchmarks after costs.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Eq0BCqoBAVjVB3sJB24qS_xtltSSB45q_HcqV4JaYiJYxmKh5oVZnI53ChPlXHldmCkG42wyLFNaHMigH2euypYgUoqLDfIvVu-a3rE_j5HRWcZlCCHEdPHXODyQfUE8f1Ck0LUiJsyRKfkc4AD9Ru1BUbo2hQm0DGCXDl6Diyts54BlrVqqMGJdksAZZL-GLCRcUXHWa6XCshK8G_lFONiDGmo66-TaEWQHjP5TYeM="
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 851,
+  "prompt_token_count": 4884,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4884
+   }
+  ],
+  "total_token_count": 5735
+ }
+}

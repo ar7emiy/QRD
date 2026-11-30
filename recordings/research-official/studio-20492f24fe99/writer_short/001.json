@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"short\",\n \"title\": \"Adaptive Feedback Volatility Targeting\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Adaptive Feedback Volatility Targeting\",\n   \"narration\": \"Can an adaptive feedback loop fix the lag in standard volatility targeting?\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_t = \\\\min\\\\left(e^{\\\\kappa_t} \\\\frac{\\\\sigma_{\\\\text{tar}}}{\\\\hat{\\\\sigma}_t}, 1.0\\\\right)\",\n   \"narration\": \"Target weight scales by target volatility over estimated market volatility, adjusted by feedback state kappa.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Backtest vs Buy and Hold\",\n   \"narration\": \"In backtests on US index returns, the strategy achieved a holdout Sharpe ratio of 0.61.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Gate Evaluation\",\n   \"narration\": \"However, exposure-matched buy and hold reached a Sharpe of 0.7, leaving the strategy with an alpha t-statistic of only 0.48.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"The verdict is reject: the feedback control failed to generate significant excess return over simple exposure matching.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Eq0BCqoBAVjVB3tam5VOXeukt2ah8Y8PuXAgWjnhbZCWA3lVfF0_2NPLk8UGpu0F3PP4DNMSpdie3Cl2Tx7lOlHJugOgV0gl5FGywQOF52_Wv40ZWcA6Mjtm3h_BaqxFMO2_AKU4-ue09ZC8-a1mYfU6VULdhD0W0xe9XpgVMLsZeVtJuf9eVKfKNhNLA7rhnJVnEx9s5NVgmSivTnqp399kPqrCLoMMzYQVGAfSXww="
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 345,
+  "prompt_token_count": 4836,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4836
+   }
+  ],
+  "total_token_count": 5181
+ }
+}

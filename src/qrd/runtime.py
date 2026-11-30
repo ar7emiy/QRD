@@ -73,3 +73,31 @@ async def run_desk(settings: Settings, ledger: Ledger, brief: str, *, label: str
     ledger.log("run_finished", {"seconds": secs}, run_id=run_id)
     final["seconds"] = secs
     return final
+
+
+async def run_frozen(settings: Settings, ledger: Ledger, spec_hash: str, *, label: str,
+                     verbose: bool = True, prefix: str = "") -> dict:
+    """Backtest a spec frozen in an earlier run: lab over A2A, report, videos. No model writes or reviews
+    anything here. Used once the owner has approved a spec's agent-written code."""
+    from qrd.contracts import StudySpec
+    from qrd.desk.agents import build_desk
+    from qrd.quant.custom import approval_problem
+    row = ledger.get_spec(spec_hash)
+    if row is None:
+        raise ValueError(f"no frozen spec {spec_hash}")
+    spec = StudySpec.model_validate_json(row["spec_json"])
+    if (why := approval_problem(ledger, spec_hash, spec)) is not None:
+        raise ValueError(why)
+    run_id = new_run_id()
+    state = {"run_id": run_id, "today": str(date.today()), "started_at": now(), "spec_hash": spec_hash,
+             "frozen": True, "ready_to_test": True, "approved": True, "freeze_run_id": row["run_id"],
+             "spec_json": row["spec_json"],
+             "rounds": ledger.review_rounds(row["run_id"]) if row["run_id"] else []}
+    ledger.log("run_started", {"brief": label, "frozen_spec": spec_hash, "model_mode": settings.model_mode,
+                               "data_mode": settings.data_mode}, run_id=run_id)
+    t = time.time()
+    final = await run_agent(settings, ledger, build_desk(settings, ledger, frozen_only=True), state,
+                            "Test the frozen spec.", verbose=verbose, prefix=prefix)
+    final["seconds"] = round(time.time() - t, 1)
+    ledger.log("run_finished", {"seconds": final["seconds"]}, run_id=run_id)
+    return final

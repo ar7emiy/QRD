@@ -13,7 +13,7 @@ task (Anthropic is supported). The same containers run on Docker Desktop, local 
 > **Research only.** No orders, no broker connection, no investment advice. Most ideas should
 > fail; a rejected idea is a successful run.
 
-**Status (2026-11-30):** one unattended session scouted recent arXiv papers and produced 3 verdicts on real data; [scripts/acceptance.ps1](scripts/acceptance.ps1) passed twice (tests, publication check, offline demo, and replays on fresh Docker Compose and Kubernetes environments reproducing every verdict and spec hash at $0); the same replay ran on GKE and the cluster was torn down. A guided tour of the system is in [docs/guide/qrd-guide.html](docs/guide/qrd-guide.html).
+**Status (2026-11-30):** one unattended session scouted recent arXiv papers and produced 3 verdicts on real data; a fourth idea needed agent-written code, which ran in the sandbox and was backtested after the owner approved it; [scripts/acceptance.ps1](scripts/acceptance.ps1) passed all 12 checks twice (tests, publication check, offline demo, sandbox self-check, and replays on fresh Docker Compose and Kubernetes environments reproducing every verdict and spec hash at $0, the code path in its required order included); the same replay ran on GKE and the cluster was torn down. A guided tour of the system is in [docs/guide/qrd-guide.html](docs/guide/qrd-guide.html).
 
 ## How it works
 
@@ -36,7 +36,7 @@ flowchart TB
             RG["review_gate<br/>code"]
             SW --> SC --> SK --> RG
         end
-        FR["freezer<br/>code: hash + ledger"]
+        FR["freezer<br/>code: hash + ledger;<br/>custom code waits for owner"]
         REP["reporter<br/>code"]
         LOOP --> FR
     end
@@ -53,13 +53,18 @@ flowchart TB
     LMCP[("literature MCP<br/>arXiv")]
     DMCP[("data MCP<br/>Ken French")]
     BMCP["backtest MCP<br/>engine, blocks,<br/>look-ahead test, gate"]
-    LEDGER[("ledger<br/>ideas, specs, trials,<br/>studies, costs")]
+    LEDGER[("ledger<br/>ideas, specs, trials,<br/>studies, costs, approvals")]
+    SBX["sandbox<br/>runs agent-written code:<br/>no keys, no data, no network"]
+    OWNER([owner: qrd approve])
     SCR -- MCP --> LMCP
     RD -- MCP --> LMCP
     SW -- MCP --> DMCP
     SW -- MCP --> BMCP
     FR -- "A2A over HTTPS<br/>spec hash only" --> QL
     QL -- MCP --> BMCP
+    SC -- "custom code" --> SBX
+    BMCP -- "custom code" --> SBX
+    OWNER -- "approves code hash" --> LEDGER
     BMCP --> LEDGER
     ADM --> LEDGER
     FR --> LEDGER
@@ -70,9 +75,9 @@ flowchart TB
     classDef data fill:#FBBC04,stroke:#E37400,color:#202124
     classDef human fill:#EA4335,stroke:#B31412,color:#fff
     class RL,SCR,RD,SW,SK,QL,SWR agent
-    class ADM,SC,RG,FR,REP,BMCP,CHK,RND code
+    class ADM,SC,RG,FR,REP,BMCP,CHK,RND,SBX code
     class LMCP,DMCP,LEDGER data
-    class CRON human
+    class CRON,OWNER human
 ```
 
 Ground rules, enforced in code:
@@ -84,12 +89,18 @@ Ground rules, enforced in code:
 4. **Every trial counts, once.** Earlier studies of the same idea lower the Deflated Sharpe of later ones;
    replays are not new trials.
 5. **No look-ahead.** Every trial's signals are re-computed with future returns scrambled at three points;
-   a trial whose past signals change is refused.
+   a trial whose past signals change is refused. Agent-written code gets a stronger test: four cut points,
+   later rows changed and removed, and a repeat run.
 6. **Every model call is priced and capped.** A plugin reserves the worst case before each call and blocks it
    if the cap would be crossed.
 7. **Videos only say what the data say.** Every number in a script must come from the study; trial counts
    are checked exactly; charts are drawn from the data, not from the script.
 8. **Services authenticate to each other** with a per-environment token; A2A traffic is HTTPS.
+9. **Agent-written code runs only in the sandbox, and only after you approve it.** When no fixed family or
+   building-block program can express a paper's rule, the Spec Writer may write it as one Python function.
+   It runs in a separate container with no keys, no data and no network, must pass the look-ahead tests,
+   and is not backtested until you have read it and approved its exact hash, before any result exists
+   ([docs/learning/10-agent-written-code.md](docs/learning/10-agent-written-code.md)).
 
 ## Results
 
@@ -110,6 +121,22 @@ Writer as a building-block program, not as new engine code.
 
 Buy and hold over the same periods: Sharpe 0.45 / 0.70. Each run also produced a vertical short and a
 landscape explainer (kept out of git: their charts plot series derived from licensed data).
+
+**First agent-written strategy, 2026-11-30.** The one idea the session could not specify, adaptive
+volatility control (Devanathan et al., [arXiv:2603.01298](https://arxiv.org/abs/2603.01298), March 2026),
+was run again once the code path existed. Its rule is a feedback controller: exposure targets 15%
+volatility and corrects itself from the strategy's own realized volatility, which no building-block
+program can express. The Spec Writer wrote it as a Python function. It passed 27 look-ahead checks in the
+sandbox and was frozen after three review rounds with 7 major issues open. The owner read it and approved
+it, and only then was it backtested ($0.28 in all, videos included). Unlevered, unlike the paper.
+
+| Idea | Primary rule | Sharpe 1990-2016 / holdout | Failed checks | Reports |
+|---|---|---|---|---|
+| Adaptive volatility control | weight = min(e^kappa x 15% / EWMA vol, 1); kappa is a leaky, saturated controller on the strategy's own realized volatility | 0.49 / 0.61 | alpha t 0.48, holdout below exposure-matched (0.61 vs 0.70) | [frozen, parked](reports/run-20261130T212621Z-ca36.md), [tested](reports/run-20261130T214117Z-a8c4.md) |
+
+It passed the Deflated Sharpe gate (0.99) and cut the holdout drawdown from 34% to 21%, but its
+returns are explained by market exposure (beta 0.68, average weight 0.89). The same rule with the feedback
+switched off (trial 3) did about as well: holdout Sharpe 0.59.
 
 **First manual run, 2026-11-29.** Unlevered volatility-managed US equity: **reject** (alpha t-stat 0.64; the
 gate needs 2.0). It cut the holdout drawdown from 34% to 16% and nudged the Sharpe ratio up, which is not
@@ -158,6 +185,14 @@ docker compose run --rm desk qrd research --target 3            # scout, test, r
 docker compose run --rm desk qrd run ideas/vol-managed-equity.md   # one brief through the desk
 docker compose run --rm desk qrd queue                          # every idea the Scout looked at, and why
 docker compose run --rm desk qrd costs
+```
+
+When a run ends "awaiting owner approval", the spec contains agent-written code. Read it, then decide:
+
+```powershell
+docker compose run --rm desk qrd show-code <hash>     # the rules, the trials, the code, the Skeptic's review
+docker compose run --rm desk qrd approve <hash>       # type "approve" to record your approval of that exact code
+docker compose run --rm desk qrd test <hash>          # backtest, report, videos
 ```
 
 Reports, results, videos and the ledger live in the `qrd-data` volume under `/data`. Copy them out with
@@ -218,7 +253,8 @@ src/qrd/desk/      the desk: spec loop, code checks, freezer, reporter, studio c
 src/qrd/lab/       Quant Lab agent and its A2A server
 src/qrd/studio/    fact sheet, script checks, Manim rendering, narration; A2A server
 src/qrd/servers/   MCP servers (data, backtest, literature) and service-token auth
-src/qrd/quant/     engine, building blocks, strategies, study, verdict gate, statistics
+src/qrd/quant/     engine, building blocks, custom-code rules and look-ahead tests, strategies, study, gate
+src/qrd/sandbox/   the only place agent-written code runs: HTTP service, per-call worker with limits
 src/qrd/data/      Ken French download, arXiv client
 src/qrd/llm/       model routing and the spend guard plugin
 config/            models, roles, prices, budget, reasoning levels, gate thresholds

@@ -47,7 +47,8 @@ class FactSheet(BaseAgent):
         factsheet.save(self.settings, f)
         rep_state = json.loads((self.settings.data_dir / "reports" / f"{f['run_id']}.json")
                                .read_text(encoding="utf-8"))["state"]
-        spec = json.loads(rep_state["spec_json"])
+        spec = json.loads(rep_state.get("spec_json") or self.ledger.get_spec(rep_state["spec_hash"])["spec_json"])
+        spec.get("implementation", {}).pop("code", None)   # the script explains the rule, not the source
         prompt_facts = {k: v for k, v in f.items() if k not in ("curves", "allowed_numbers")}
         yield _event(self, ctx, f"Fact sheet ready for {f['run_id']}.", state={
             "facts_ok": True, "run_id": f"studio:{f['run_id']}", "video_run": f["run_id"],

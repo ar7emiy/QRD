@@ -25,13 +25,16 @@ in this session, spending as little as possible.
 Tools:
 - `queue_status()`: queued ideas (best first), what this session has done, budget left.
 - `scout_for_ideas(how_many)`: ask the Scout for more ideas when the queue cannot reach the goal.
-- `test_idea(idea_id)`: run the full desk on one queued idea (spec, review, frozen backtest, report).
+- `test_idea(idea_id)`: run the full desk on one queued idea (spec, review, frozen backtest, report),
+  or backtest an "approved" idea (its agent-written code was approved by the owner).
 - `skip_idea(idea_id, reason)`: drop an idea you judge not worth testing (duplicate of a tested idea,
   too vague, or not really about the US stock market).
 
 Work: check the queue; scout if needed; test the most promising idea; repeat until the goal is reached
-or a tool says to stop. Prefer ideas that differ from each other. Never test an idea twice. When done,
-reply with a short plain summary: each idea tested, its verdict, and anything skipped and why."""
+or a tool says to stop. Prefer ideas that differ from each other. Never test an idea twice. A run that
+ends "awaiting owner approval" is not a verdict: it waits for the owner, so move on to another idea.
+When done, reply with a short plain summary: each idea tested, its verdict, anything awaiting the
+owner's approval, and anything skipped and why."""
 
 
 class Lead:
@@ -42,6 +45,7 @@ class Lead:
         self.s, self.ledger, self.target, self.max_scouts, self.verbose = settings, ledger, target, max_scouts, verbose
         self.tested: list[dict] = []
         self.scouts = 0
+        self.runs = 0           # every desk run, verdict or not
         self.budget = SpendGuard(settings, ledger).budget
 
     def _left(self) -> float:
@@ -51,7 +55,10 @@ class Lead:
         """Queued ideas, this session's progress and the budget left."""
         queued = [{"idea_id": i["idea_id"], "title": i["title"], "published": i["published"],
                    "score": i["score"], "why": (i["reason"] or "")[:300]} for i in self.ledger.ideas("queued")]
-        return {"queued": queued[:12], "tested_this_session": self.tested,
+        approved = [{"idea_id": i["idea_id"], "title": i["title"]} for i in self.ledger.ideas("approved")]
+        waiting = [i["idea_id"] for i in self.ledger.ideas("awaiting_approval")]
+        return {"queued": queued[:12], "approved_code_ready_to_test": approved,
+                "awaiting_owner_approval": waiting, "tested_this_session": self.tested,
                 "verdicts_needed": max(self.target - len(self.tested), 0),
                 "scouts_left": self.max_scouts - self.scouts, "budget_left_usd": round(self._left(), 2)}
 
@@ -69,22 +76,35 @@ class Lead:
     async def test_idea(self, idea_id: str) -> dict[str, Any]:
         """Run the full research desk on one queued idea and return its verdict."""
         from qrd.runtime import run_desk
+        from qrd.runtime import run_frozen
         idea = self.ledger.get_idea(idea_id)
-        if idea is None or idea["status"] != "queued":
-            return {"error": f"{idea_id!r} is not a queued idea."}
-        if len(self.tested) >= self.target + 2:
+        if idea is None or idea["status"] not in ("queued", "approved"):
+            return {"error": f"{idea_id!r} is not a queued or approved idea."}
+        if self.runs >= self.target + 3:
             return {"error": "Run limit for this session reached; stop."}
         if self._left() < RESERVE_USD:
             return {"error": f"Less than ${RESERVE_USD:.2f} left under the cap; stop."}
+        was = idea["status"]
+        self.runs += 1
         self.ledger.update_idea(idea_id, status="running")
         spent0 = self.ledger.total_cost()
         try:
-            final = await run_desk(self.s, self.ledger, idea["brief"], label=f"queue:{idea_id}",
-                                   expected_idea_id=idea_id, approval_note=AUTONOMOUS_APPROVAL,
-                                   replay_scope=f"desk-{idea_id}", verbose=self.verbose, prefix="    ")
+            if was == "approved":   # code approved by the owner: backtest the spec frozen earlier
+                spec = self.ledger.latest_spec_for_idea(idea_id)
+                final = await run_frozen(self.s, self.ledger, spec["spec_hash"], label=f"queue:{idea_id}",
+                                         verbose=self.verbose, prefix="    ")
+            else:
+                final = await run_desk(self.s, self.ledger, idea["brief"], label=f"queue:{idea_id}",
+                                       expected_idea_id=idea_id, approval_note=AUTONOMOUS_APPROVAL,
+                                       replay_scope=f"desk-{idea_id}", verbose=self.verbose, prefix="    ")
         except Exception as e:    # a failed run is recorded, never retried silently
             self.ledger.update_idea(idea_id, status="failed", reason=f"{type(e).__name__}: {str(e)[:300]}")
             return {"idea_id": idea_id, "error": f"run failed: {type(e).__name__}"}
+        if final.get("status") == "awaiting_code_approval":
+            self.ledger.update_idea(idea_id, status="awaiting_approval", run_id=final.get("run_id"),
+                                    verdict="awaiting code approval")
+            return {"idea_id": idea_id, "status": "awaiting owner approval of agent-written code; not a verdict",
+                    "run_id": final.get("run_id"), "cost_usd": round(self.ledger.total_cost() - spent0, 4)}
         verdict = final.get("verdict") or ("no spec approved" if not final.get("frozen") else "no result")
         self.ledger.update_idea(idea_id, status="tested" if final.get("verdict") else "failed",
                                 run_id=final.get("run_id"), verdict=verdict)

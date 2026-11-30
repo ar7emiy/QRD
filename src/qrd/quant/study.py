@@ -42,14 +42,28 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
                max_weight=impl.max_weight)
 
     factors = f[[c for c in ("SMB", "HML", "Mom") if c in f]]
-    targets = {name: strategies.weights(impl.family, mkt, params, rf, factors) for name, params in impl.trials.items()}
-    # Second line of defence against look-ahead: every trial must ignore future returns.
-    cuts = [int(len(f) * q) for q in (0.4, 0.7, 0.9)]
-    for name, params in impl.trials.items():
-        bad = [c for c in cuts if not perturbation_check(impl.family, params, mkt, c, rf, factors)]
-        if bad:
-            raise ValueError(f"trial {name} failed the look-ahead test: its signals up to day {bad[0]} "
-                             "change when later returns change")
+    if impl.family == "custom":
+        # Agent-written code: one sandbox call for all trials, then the full look-ahead suite on the
+        # real data (later rows changed, later rows removed, repeat run) before anything is scored.
+        from qrd.quant import custom
+        data = custom.frame(mkt, rf, factors)
+        targets = dict(zip(impl.trials, custom.run(impl.code, data, list(impl.trials.values()))))
+        problems, n_checks = custom.lookahead_problems(impl.code, data, impl.trials, base=targets)
+        if problems:
+            raise ValueError("look-ahead test failed: " + "; ".join(problems[:3]))
+        lookahead = {"checks": n_checks, "method": "custom: 4 cut points, later rows changed and removed, "
+                                                   "plus a repeat run"}
+    else:
+        targets = {name: strategies.weights(impl.family, mkt, params, rf, factors)
+                   for name, params in impl.trials.items()}
+        # Second line of defence against look-ahead: every trial must ignore future returns.
+        cuts = [int(len(f) * q) for q in (0.4, 0.7, 0.9)]
+        for name, params in impl.trials.items():
+            bad = [c for c in cuts if not perturbation_check(impl.family, params, mkt, c, rf, factors)]
+            if bad:
+                raise ValueError(f"trial {name} failed the look-ahead test: its signals up to day {bad[0]} "
+                                 "change when later returns change")
+        lookahead = {"checks": len(cuts) * len(impl.trials), "method": "3 cut points, later returns changed"}
     # Evaluate only once every trial has a live signal that has reached the book.
     ready = max(t.first_valid_index() for t in targets.values() if t.first_valid_index() is not None)
     pos = f.index.get_loc(ready) + impl.execution_lag_days + 1
@@ -88,7 +102,8 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
         "holdout_exposure_matched_sharpe_annual":
             _diag(benches["exposure_matched"]["excess"][benches["exposure_matched"].index >= split])["sharpe_annual"],
         "holdout_years": float((window >= split).sum() / 252),
-        "pbo": pbo, "selection": "predeclared", "lookahead_checks": len(cuts) * len(impl.trials),
+        "pbo": pbo, "selection": "predeclared", "lookahead_checks": lookahead["checks"],
+        "lookahead_method": lookahead["method"],
     }
     gate = evaluate(metrics, gate_cfg)
 
@@ -111,6 +126,9 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
               "cost_bps": impl.cost_bps, "stress_cost_bps": impl.cost_bps * gate_cfg["stress_cost_multiplier"],
               "rebalance": impl.rebalance, "max_weight": impl.max_weight, "primary": impl.primary,
               "trials": impl.trials, "gate_version": gate_cfg["version"]}
+    if impl.code is not None:
+        from qrd.quant.custom import code_sha256
+        design["code_sha256"] = code_sha256(impl.code)
     return {
         "format": "qrd-study-v1", "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "design": design, "design_sha256": digest(design),

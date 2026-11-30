@@ -17,5 +17,14 @@
    "spec_hash": "a998f3a6bf815915e9ba8f4febd616b07e13b6f8bb7c0233937fcd34007572b2",
    "run_id": "run-20261130T131528Z-d5ea"
   }
+ },
+ "code_path": {
+  "idea_id": "adaptive-vol-feedback-control",
+  "scope": "desk-adaptive-vol-feedback-control-code",
+  "spec_hash": "20492f24fe998d2f6eb9d65cd5d53773839816540c2ceda6eb9c180bae766b88",
+  "verdict": "reject",
+  "approved": "2026-11-30",
+  "freeze_run_id": "run-20261130T212621Z-ca36",
+  "test_run_id": "run-20261130T214117Z-a8c4"
  }
 }

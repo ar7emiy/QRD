@@ -30,6 +30,8 @@ def list_strategy_families() -> dict:
     """Strategy families, their parameters and the engine's fixed rules."""
     s = load()
     return {"families": strategies.FAMILY_DOCS, "building_blocks": blocks.docs(),
+            "choose": "a fixed family if one matches the paper exactly; else a composite program; "
+                      "custom code only if neither can express the rule",
             "engine_rules": {"execution": "signal at close t, trade at close t+lag, lag >= 1",
                              "weights": "between 0 and max_weight <= 1; no leverage, no shorting",
                              "cash": "uninvested capital earns the risk-free rate",
@@ -47,7 +49,8 @@ def validate_spec(spec_json: str) -> dict:
     problems = code_checks(spec, date.today())
     if spec.implementation.dataset not in datasets.CATALOG:
         problems.append(f"unknown dataset {spec.implementation.dataset}")
-    problems += strategies.trial_problems(spec.implementation.family, spec.implementation.trials)
+    problems += strategies.trial_problems(spec.implementation.family, spec.implementation.trials,
+                                          spec.implementation.code)
     return {"valid": not problems, "errors": problems, "spec_hash": digest(spec) if not problems else None}
 
 
@@ -62,6 +65,9 @@ def run_study(spec_hash: str) -> dict:
     spec = StudySpec.model_validate_json(row["spec_json"])
     if digest(spec) != row["spec_hash"]:
         return {"error": "Stored spec does not match its hash; refusing to run"}
+    from qrd.quant.custom import approval_problem
+    if (why := approval_problem(ledger, row["spec_hash"], spec)) is not None:
+        return {"error": why}
     ds = datasets.load(spec.implementation.dataset, s.datasets_dir, s.data_mode)
     result = study.run(spec, ds, load_gate(s.config_dir),
                        ledger.prior_trial_sharpes(spec.idea_id, exclude_spec=spec_hash, data_mode=ds.mode))

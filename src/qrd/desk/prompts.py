@@ -26,6 +26,12 @@ Call it a replication only if the engine's rule matches the paper's; otherwise s
 Use a fixed family only when it matches the paper's rule exactly. Otherwise use family "composite" and
 write the rule as a program from `building_blocks` (in `list_strategy_families`): each trial is
 {{"program": {{...}}}}, built only from the listed operations, with the final node named "weight".
+Only if no program can express the rule (state that depends on the strategy's own past weights or
+returns, a model refitted on past data, a recursion), use family "custom": put Python source in
+implementation.code following the contract in `list_strategy_families` (families.custom.contract), and
+make each trial's params the values that differ between trials. Custom code runs in a sandbox, is
+tested for look-ahead by code, and waits for the owner's approval before any backtest, so say plainly
+in the rules how the code implements the paper and where it differs.
 Set publication_date to when the source first became public, if the brief gives it.
 
 Research brief:
@@ -54,6 +60,7 @@ Check at least:
 - Falsifiability and whether the economic mechanism actually implies the rule.
 - For a "composite" program: does it compute exactly the rule the text and the source describe
   (signals, states, estimates, the final weight)? A program that silently differs from the text is a flaw.
+- For "custom" code (shown below the spec when present): see the code checklist there.
 
 Severity:
 - blocking: the backtest would be invalid or misleading whatever the result. Must be fixed.
@@ -72,6 +79,24 @@ Reply with only one ```json fenced block matching this schema:
 Spec under review:
 ```json
 {spec}
+```
+{code_section}"""
+
+SKEPTIC_CODE = """
+Agent-written strategy code for this spec (family "custom"). The owner will read it before any
+backtest; your review is what they read first. Code has already run it in a sandbox and it passed
+{checks} automatic checks: at several cut points the weights up to the cut did not change when later
+rows were changed or removed, and a repeat run matched. Those tests catch most look-ahead but not all
+(for example a constant fitted by hand to the whole history). Check:
+- Does the code compute exactly the rule in signal_rule, entry_rule, exit_rule and sizing_rule, with the
+  parameters each trial names? List every place it differs.
+- Hidden look-ahead the tests could miss: hard-coded values that could only be known from later data,
+  thresholds tuned to this history, dates that switch behaviour.
+- Edge cases: warm-up (NaN until enough data), division by zero, NaN factor values early in the data.
+- Anything that is not about computing a weight (it should do nothing else).
+
+```python
+{code}
 ```
 """
 

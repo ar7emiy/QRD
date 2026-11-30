@@ -122,6 +122,34 @@ def test_lead_limits(env, monkeypatch):
     assert lead.queue_status()["verdicts_needed"] == 0
 
 
+def test_lead_parks_code_awaiting_approval_and_tests_it_once_approved(env, monkeypatch):
+    s, ledger = env
+    put_paper(s.literature_dir, "2301.00001", "2023-01-02")
+    admit(s, ledger, scout_reply(cand("2301.00001", "feedback-rule")))
+    lead = lead_mod.Lead(s, ledger, target=1, verbose=False)
+    lead.budget = 100.0
+
+    async def fake_desk(settings, ledger_, brief, **kw):
+        return {"run_id": "run-1", "frozen": True, "spec_hash": "a" * 64, "status": "awaiting_code_approval"}
+
+    async def fake_frozen(settings, ledger_, spec_hash, **kw):
+        assert spec_hash == "a" * 64
+        return {"run_id": "run-2", "frozen": True, "verdict": "reject", "report_path": "r.md"}
+    monkeypatch.setattr("qrd.runtime.run_desk", fake_desk)
+    monkeypatch.setattr("qrd.runtime.run_frozen", fake_frozen)
+
+    row = asyncio.run(lead.test_idea("feedback-rule"))
+    assert "awaiting owner approval" in row["status"] and not lead.tested       # not a verdict
+    assert ledger.get_idea("feedback-rule")["status"] == "awaiting_approval"
+    assert lead.queue_status()["awaiting_owner_approval"] == ["feedback-rule"]
+    assert "error" in asyncio.run(lead.test_idea("feedback-rule"))             # waits for the owner
+    ledger.freeze_spec(spec_hash="a" * 64, run_id="run-1", idea_id="feedback-rule", version=1, spec_json="{}",
+                       approval="t")
+    ledger.update_idea("feedback-rule", status="approved")                     # what `qrd approve` does
+    row = asyncio.run(lead.test_idea("feedback-rule"))
+    assert row["verdict"] == "reject" and ledger.get_idea("feedback-rule")["status"] == "tested"
+
+
 def test_example_brief_matches_the_repo_copy():
     from pathlib import Path
     from qrd.research.scout import EXAMPLE_BRIEF

@@ -43,6 +43,18 @@ def test_fact_sheet_comes_from_the_result(run):
     assert len(f["curves"]["primary_weight"]) > 100
 
 
+def test_fact_sheet_for_a_run_that_only_tested_a_frozen_spec(run):
+    """`qrd test` runs carry no spec in their state; the studio reads the frozen copy from the ledger."""
+    s, ledger, f, res = run
+    spec = StudySpec.model_validate(clean_spec())
+    ledger.freeze_spec(spec_hash=digest(spec), run_id="run-t-0", idea_id=spec.idea_id, version=1,
+                       spec_json=canonical_json(spec), approval="t")
+    (s.data_dir / "reports" / "run-t-2.json").write_text(json.dumps({
+        "run_id": "run-t-2", "study_id": "st-1", "state": {"spec_hash": digest(spec), "frozen": True}}),
+        encoding="utf-8")
+    assert fs.build(s, ledger, "run-t-2")["title"] == f["title"]
+
+
 def test_number_check(run):
     s, ledger, f, res = run
     allowed = f["allowed_numbers"]

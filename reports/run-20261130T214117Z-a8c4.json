@@ -1,0 +1,197 @@
+{
+  "run_id": "run-20261130T214117Z-a8c4",
+  "state": {
+    "run_id": "run-20261130T214117Z-a8c4",
+    "today": "2026-11-30",
+    "started_at": "2026-11-30T21:41:17+00:00",
+    "spec_hash": "20492f24fe998d2f6eb9d65cd5d53773839816540c2ceda6eb9c180bae766b88",
+    "frozen": true,
+    "ready_to_test": true,
+    "approved": true,
+    "freeze_run_id": "run-20261130T212621Z-ca36",
+    "rounds": [
+      {
+        "round": 1,
+        "spec_hash": "80f31e330a6aed5d3f39309034359c97d6918363f833bddcfcb4c5583ac5078c",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "Execution timing",
+              "description": "The feedback calculation applies w_prev, the target decided at close k-1, to the market return ending at close k. Under the enforced one-day execution lag, that target is not traded until close k and cannot earn that return. Thus the controller tracks a portfolio different from the one the engine trades.",
+              "fix": "Reconstruct portfolio returns using the weights actually in force over each return interval, including the execution lag and initial holdings, and use those returns in the feedback EWMA."
+            },
+            {
+              "severity": "blocking",
+              "category": "Portfolio return calculation",
+              "description": "The code defines the strategy return as w_prev * mkt and omits the return on the cash allocation. The specified portfolio invests the remainder in T-bills, so its realized volatility and feedback state differ from those calculated by the code, especially at low equity weights.",
+              "fix": "Include the cash return using rf and define whether the feedback index is gross or net of transaction costs; reconstruct it consistently with that definition and the engine's holdings."
+            },
+            {
+              "severity": "major",
+              "category": "Holdout and rejection rules",
+              "description": "The falsification criteria call for comparisons with Trial 3 over the full 1990\u20132025 window, including the holdout. The protocol scores only the primary trial on the holdout; the always-computed benchmarks do not include Trial 3. The published open-loop comparisons therefore cannot be evaluated as stated under the fixed protocol.",
+              "fix": "Specify the Trial 3 comparisons on the pre-holdout period, and reserve holdout evaluation for the primary trial and the protocol's permitted benchmarks."
+            },
+            {
+              "severity": "major",
+              "category": "Falsifiability",
+              "description": "The falsification and rejection lists do not define the same performance test: one refers to Sharpe or Kalmar being lower than both comparators, while the other rejects when Sharpe fails to exceed either comparator and substitutes maximum drawdown for Kalmar. Tracking-error estimation, subsamples, and 'severely deteriorates' are also undefined.",
+              "fix": "Publish one consistent set of comparison operators and evaluation periods, and define the volatility-tracking estimator, subsamples, and quantitative deterioration threshold."
+            },
+            {
+              "severity": "minor",
+              "category": "Missing data and initialization",
+              "description": "After a missing market return, the code skips the EWMA recursion but still advances the normalization exponent using the calendar-row index, so resumed estimates are not the stated normalized EWMA. It also uses a variance floor and begins with a single observation without specifying those conventions.",
+              "fix": "Define and implement consistent missing-observation decay and normalization, initialization, numerical floors, and any required warm-up."
+            }
+          ],
+          "summary": "The feedback state does not represent the portfolio traded by the engine. Correct its timing and cash returns, then align the comparison and rejection rules with the fixed evaluation protocol."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 2,
+        "spec_hash": "c5b6326481794c21eff9889b2ccab35c74ef9b3e0de8570f3f75741832f01415",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "blocking",
+              "category": "Execution timing and feedback",
+              "description": "Both the spec and code use w_target[t-1] as the holding over the return ending at close t. With a one-day execution lag, that target is not traded until close t; the holding over that return generally comes from the target decided at t-2. Consequently, the controller estimates volatility from a portfolio different from the one the engine trades.",
+              "fix": "Reconstruct active holdings using the engine's execution timing, including initial holdings and pending orders, and update the spec and code together."
+            },
+            {
+              "severity": "major",
+              "category": "Missing data",
+              "description": "The declared freeze_new_risk policy is not implemented. A missing market or risk-free return can contaminate the recursive estimators; NaN comparisons in the clipping code can then produce an unintended allocation rather than freeze risk.",
+              "fix": "Explicitly handle missing inputs, prevent invalid observations from contaminating state, and implement and test the stated risk-freeze policy."
+            },
+            {
+              "severity": "major",
+              "category": "Data availability",
+              "description": "The spec treats the Fama-French risk-free return as available daily at the decision close, although the library is published with a lag. Unlike the market return, no contemporaneously observable proxy or point-in-time reconstruction is specified for the feedback calculation.",
+              "fix": "Specify a demonstrably available contemporaneous T-bill proxy or lag the library input to its actual availability, and apply the same convention in the controller."
+            },
+            {
+              "severity": "major",
+              "category": "Mechanism and rule",
+              "description": "The mechanism describes control based on cumulative tracking error, but the implemented state is an exponentially smoothed, clipped function of the current log volatility ratio, not a cumulative error integral. With g=55, the proportional input also saturates outside a narrow error range. This tests a materially different controller from the one advertised.",
+              "fix": "Describe and justify the implemented leaky, saturated controller, or implement the intended cumulative-error rule and align the source replication with it."
+            },
+            {
+              "severity": "major",
+              "category": "Selection bias",
+              "description": "The provenance of the selected gains and primary trial is not stated. A replication published after the historical window may incorporate prior testing on overlapping data; counting only the three listed trials would understate the search if those choices reflect such testing.",
+              "fix": "Document how the parameters and primary were chosen, disclose relevant prior searches and overlapping tests, and include all applicable trials in the protocol's multiple-testing accounting."
+            },
+            {
+              "severity": "minor",
+              "category": "Estimator edge cases",
+              "description": "The code floors both variance estimates at 1e-12, whereas the written equations have no floor. This changes the specified rule when an estimate is zero or sufficiently small.",
+              "fix": "Declare the numerical floor and its intended behavior in the spec, or implement another explicitly specified zero-variance policy."
+            }
+          ],
+          "summary": "The feedback loop uses exposure one day earlier than the engine can execute it. Missing-data handling and the timing of risk-free data also need correction before the backtest is interpretable."
+        },
+        "open_major": 0,
+        "approved": false
+      },
+      {
+        "round": 3,
+        "spec_hash": "20492f24fe998d2f6eb9d65cd5d53773839816540c2ceda6eb9c180bae766b88",
+        "outcome": "revise",
+        "critique": {
+          "decision": "revise",
+          "issues": [
+            {
+              "severity": "major",
+              "category": "Execution timing",
+              "description": "On day 1, the code applies the day-0 target to the return ending at close 1. With a one-day execution lag, that target is traded at close 1 and cannot earn that return. The spec's active_w_1 initialization makes the same mistake. This fictitious return enters the recursive portfolio-volatility estimate and can affect later weights.",
+              "fix": "Use the actual initial holding for the return ending at close 1; apply the day-0 target only to returns after its close-1 execution."
+            },
+            {
+              "severity": "major",
+              "category": "Portfolio feedback",
+              "description": "The code's portfolio-return estimate uses rf lagged by 22 days, with zero substituted for the first 22 observations, rather than the contemporaneous rf_t in the stated return formula and engine return. It also omits rebalancing costs, although the controller is described as monitoring realized strategy volatility. Missing current rf values therefore do not trigger the stated freeze, while missing lagged values can trigger it on a different day.",
+              "fix": "Reconcile the controller with the returns actually earned by the lagged, cost-paying portfolio and implement the stated missing-data behavior. If only a lagged or gross-return proxy is feasible, explicitly specify and evaluate that different controller."
+            },
+            {
+              "severity": "major",
+              "category": "Controller specification",
+              "description": "The mechanism says the feedback error is clipped to [-1, 1], but the rule and code clip -g times the error. For g=55, the implemented input saturates once the absolute log error exceeds about 0.018, not 1. These are materially different controllers.",
+              "fix": "Verify the source's controller equation and make the mechanism, signal rule and implementation agree, including the order of gain and clipping."
+            },
+            {
+              "severity": "major",
+              "category": "Volatility estimator",
+              "description": "The code estimates the square root of an EWMA of squared raw returns without subtracting a mean. This is a root-mean-square return, not a centered return volatility; dividing by 1-beta^n corrects the initialized weight mass, not finite-sample variance bias. The distinction affects both sizing and feedback.",
+              "fix": "Implement and specify the intended centered volatility estimator and normalization, or explicitly define the intended statistic as RMS return and justify it against the source."
+            },
+            {
+              "severity": "major",
+              "category": "Selection bias",
+              "description": "The source was published after the entire 1990-2025 test window, and its primary parameters were established using equity cohorts. The spec does not establish whether that research used data overlapping this holdout or count the source's parameter and model searches. Three local trials alone may therefore understate selection, and the nominal holdout may not be independent.",
+              "fix": "Audit the source's datasets and full selection history, include relevant earlier trials in the multiple-testing accounting, and use genuinely untouched post-selection data for an independent holdout if overlap cannot be excluded."
+            },
+            {
+              "severity": "major",
+              "category": "Evaluation protocol",
+              "description": "The rejection rules place the factor-alpha t-statistic gate in the holdout, whereas the enforced gate is pre-holdout. They also require a holdout Sharpe comparison with Trial 3, although the protocol scores only the primary trial in the holdout.",
+              "fix": "Publish the enforced pre-holdout alpha gate accurately and remove the incompatible holdout trial comparison, or establish that the open-loop comparator can be computed as a benchmark without scoring a non-primary trial."
+            },
+            {
+              "severity": "major",
+              "category": "Benchmark labeling",
+              "description": "Trial 3 scales exposure inversely with volatility, but is repeatedly labeled the Moreira-Muir benchmark. The cited volatility-managed portfolio construction scales by inverse variance, so this trial cannot by itself substantiate claims of outperforming that construction.",
+              "fix": "Label Trial 3 as an inverse-volatility baseline, or specify a faithful Moreira-Muir comparator and distinguish its results from those of Trial 3."
+            }
+          ],
+          "summary": "The controller does not track the engine's realized portfolio returns, and the published evaluation rules conflict with the fixed protocol. The post-sample source also requires a selection-bias audit."
+        },
+        "open_major": 7,
+        "approved": true
+      }
+    ]
+  },
+  "study_id": "adaptive-vol-feedback-control-ce88bc24",
+  "verdict": "reject",
+  "lab_reported": {
+    "study_id": "adaptive-vol-feedback-control-ce88bc24",
+    "verdict": "reject"
+  },
+  "cost_usd": 0.0007298999999999999,
+  "calls": [
+    {
+      "id": 224,
+      "at": "2026-11-30T21:41:20+00:00",
+      "run_id": "lab:20492f24fe99",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 423,
+      "output_tokens": 73,
+      "cost_usd": 0.0003094,
+      "ok": 1,
+      "note": ""
+    },
+    {
+      "id": 225,
+      "at": "2026-11-30T21:41:48+00:00",
+      "run_id": "lab:20492f24fe99",
+      "agent": "quant_lab",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "record",
+      "input_tokens": 860,
+      "output_tokens": 65,
+      "cost_usd": 0.0004205,
+      "ok": 1,
+      "note": ""
+    }
+  ]
+}

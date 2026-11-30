@@ -26,7 +26,8 @@ def build(settings: Settings, ledger: Ledger, run_id: str) -> dict[str, Any]:
     if study_row is None:
         raise ValueError(f"run {run_id} has no study result to make a video from")
     res = json.loads((settings.results_dir / study_row["result_path"]).read_text(encoding="utf-8"))
-    spec = json.loads(state["spec_json"])
+    # runs that only test a spec frozen earlier (qrd test) have no spec in their state: use the ledger's copy
+    spec = json.loads(state.get("spec_json") or ledger.get_spec(study_row["spec_hash"])["spec_json"])
     m, prim = res["metrics"], next(t for t in res["trials"] if t["is_primary"])
     bench = res["benchmarks"]
     pub = res.get("publication_split") or {}

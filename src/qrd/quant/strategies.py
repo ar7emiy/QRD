@@ -83,11 +83,32 @@ FAMILY_DOCS: dict[str, dict[str, Any]] = {
                          "matches the paper. Use the fixed families when one matches exactly.",
                   "params": {"program": "object of node_name: [op, args...]; see building_blocks"},
                   "warmup_days": "whatever the program's windows need; data from 1926 is available"},
+    "custom": {"doc": "Last resort: write the rule as a Python function in implementation.code, only when "
+                      "neither a fixed family nor a building-block program can express it (for example a "
+                      "feedback rule whose state depends on its own past weights, or a model refitted on "
+                      "past data). The code runs in an isolated sandbox, must pass look-ahead tests, and "
+                      "is not backtested until the owner has read and approved it.",
+               "params": {"(any)": "each trial's params are passed to weights(data, params) unchanged"},
+               "warmup_days": "whatever the code needs; data from 1926 is available",
+               "contract": None},   # filled below from qrd.quant.custom.CONTRACT
 }
 
 
+def _custom_contract() -> str:
+    from qrd.quant.custom import CONTRACT
+    return CONTRACT
+
+
+FAMILY_DOCS["custom"]["contract"] = _custom_contract()
+
+
 def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = None,
-            factors: pd.DataFrame | None = None) -> pd.Series:
+            factors: pd.DataFrame | None = None, code: str | None = None) -> pd.Series:
+    if family == "custom":
+        from qrd.quant import custom
+        if code is None:
+            raise ValueError("family custom needs implementation.code")
+        return custom.run(code, custom.frame(mkt, rf, factors), [params])[0]
     if family not in FAMILIES:
         raise ValueError(f"Unknown family {family!r}")
     if family == "composite":
@@ -95,13 +116,16 @@ def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = No
     return FAMILIES[family](mkt, params)
 
 
-def trial_problems(family: str, trials: dict) -> list[str]:
+def trial_problems(family: str, trials: dict, code: str | None = None) -> list[str]:
     """Run every trial on synthetic data. A spec whose rules cannot run is never frozen.
 
     Used by the backtest server's validate_spec tool and by the desk's own code check, so the
-    spec that gets frozen is checked even if the writer changed it after validating.
+    spec that gets frozen is checked even if the writer changed it after validating. Agent-written
+    code also gets the full look-ahead and determinism tests here, before anyone reviews it.
     """
     from qrd.data import datasets
+    if family == "custom":
+        return custom_problems(code, trials, datasets.synthetic_market(years=40))[0]
     probe = datasets.synthetic_market(years=40 if family == "composite" else 3)
     problems = []
     for name, params in trials.items():
@@ -113,3 +137,26 @@ def trial_problems(family: str, trials: dict) -> list[str]:
         if family == "composite" and w.notna().sum() == 0:
             problems.append(f"trial {name}: the program never produces a weight on 40 years of test data")
     return problems
+
+
+def custom_problems(code: str | None, trials: dict, probe: pd.DataFrame) -> tuple[list[str], int]:
+    """Code rules, a run of every trial, then the look-ahead tests, all in the sandbox."""
+    from qrd.quant import custom
+    if code is None:
+        return ["family custom needs implementation.code"], 0
+    rules = custom.check_code(code)
+    if rules:
+        return [f"code: {p}" for p in rules], 0
+    data = custom.frame(probe["mkt"], probe["rf"], probe[["SMB", "HML", "Mom"]])
+    try:
+        base = dict(zip(trials, custom.run(code, data, list(trials.values()))))
+    except custom.CodeError as e:
+        return [f"code: {e}"], 0
+    empty = [n for n, w in base.items() if w.notna().sum() == 0]
+    if empty:
+        return [f"trial {n}: the code never produces a weight on 40 years of test data" for n in empty], 0
+    try:
+        problems, checks = custom.lookahead_problems(code, data, trials, base=base)
+    except custom.CodeError as e:
+        return [f"code (look-ahead test run): {e}"], 0
+    return problems, checks

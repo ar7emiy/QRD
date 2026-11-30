@@ -6,7 +6,8 @@ desk_lead (SequentialAgent)
 │   ├── spec_check    code: schema + code rules
 │   ├── skeptic       LLM, no tools, sees only the spec (skipped if spec_check failed)
 │   └── review_gate   code: approve (exit loop) or send feedback to the next round
-├── freezer           code: hash the approved spec and write it to the ledger
+├── freezer           code: hash the approved spec and write it to the ledger; a spec with
+│                     agent-written code stops here until the owner approves the code
 ├── quant_lab         remote agent over A2A (separate service)
 └── reporter          code: load the study result and write the report
 
@@ -70,8 +71,11 @@ def _spec_writer_instruction(ctx: ReadonlyContext) -> str:
 
 
 def _skeptic_instruction(ctx: ReadonlyContext) -> str:
+    code = ctx.state.get("spec_code")
+    code_section = (prompts.SKEPTIC_CODE.format(code=code, checks=ctx.state.get("code_checks", 0))
+                    if code else "")
     return prompts.SKEPTIC.format(protocol=_protocol(), schema=prompts.critique_schema(),
-                                  spec=ctx.state.get("spec_pretty", "{}"))
+                                  spec=ctx.state.get("spec_pretty", "{}"), code_section=code_section)
 
 
 def _protocol() -> str:
@@ -133,13 +137,20 @@ class SpecCheck(BaseAgent):
         raw = ctx.session.state.get("spec_draft", "")
         errors: list[str] = []
         spec = None
+        checks = 0
         try:
-            spec = StudySpec.model_validate(extract_json(raw))
+            spec = StudySpec.model_validate(_with_code_block(extract_json(raw), raw))
             errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
-            from qrd.quant.strategies import trial_problems
+            from qrd.quant import strategies
+            from qrd.data.datasets import synthetic_market
             # check the spec exactly as it will be stored and later run: canonical JSON, keys sorted
             stored = StudySpec.model_validate_json(canonical_json(spec))
-            errors += trial_problems(stored.implementation.family, stored.implementation.trials)
+            impl = stored.implementation
+            if impl.family == "custom":   # runs in the sandbox service, never in this process
+                problems, checks = strategies.custom_problems(impl.code, impl.trials, synthetic_market(years=40))
+                errors += problems
+            else:
+                errors += strategies.trial_problems(impl.family, impl.trials)
             want = ctx.session.state.get("expected_idea_id")
             if want and spec.idea_id != want:
                 errors.append(f"idea_id: must be {want!r}, the id this idea has in the research queue")
@@ -161,10 +172,30 @@ class SpecCheck(BaseAgent):
             yield _event(self, ctx, "Spec failed code checks:\n- " + "\n- ".join(errors),
                          state={"spec_valid": False, "spec_errors": errors})
             return
-        yield _event(self, ctx, f"Spec passed code checks (hash {digest(spec)[:12]}).",
+        shown = spec.model_dump(mode="json", exclude_none=True)
+        code = shown["implementation"].pop("code", None)
+        if code is not None:
+            shown["implementation"]["code"] = "(Python source shown separately below)"
+        msg = f"Spec passed code checks (hash {digest(spec)[:12]})."
+        if code is not None:
+            msg += f" Agent-written code passed {checks} look-ahead and repeat-run checks in the sandbox."
+        yield _event(self, ctx, msg,
                      state={"spec_valid": True, "spec_errors": [], "spec_json": canonical_json(spec),
-                            "spec_pretty": json.dumps(spec.model_dump(mode="json"), indent=1),
-                            "spec_hash": digest(spec)})
+                            "spec_pretty": json.dumps(shown, indent=1), "spec_code": code,
+                            "code_checks": checks, "spec_hash": digest(spec)})
+
+
+_PY_BLOCK = re.compile(r"```python\s*\n(.*?)```", re.S)
+
+
+def _with_code_block(data: dict, raw: str) -> dict:
+    """Writers sometimes put custom code in a ```python block next to the JSON instead of inside it."""
+    impl = data.get("implementation") if isinstance(data, dict) else None
+    if isinstance(impl, dict) and impl.get("family") == "custom" and "def weights" not in (impl.get("code") or ""):
+        m = _PY_BLOCK.search(raw or "")
+        if m:
+            impl["code"] = m.group(1)
+    return data
 
 
 class ReviewGate(BaseAgent):
@@ -222,7 +253,18 @@ class Freezer(BaseAgent):
         self.ledger.log("spec_frozen", {"spec_hash": st["spec_hash"],
                                         "approval": st.get("approval_note", APPROVAL_NOTE)},
                         run_id=st.get("run_id"))
-        yield _event(self, ctx, f"Spec frozen.\nspec_hash: {st['spec_hash']}", state={"frozen": True})
+        from qrd.quant.custom import approval_problem, code_sha256
+        if approval_problem(self.ledger, st["spec_hash"], spec) is not None:
+            # Agent-written code: the owner reads and approves it before any result exists.
+            self.ledger.log("code_awaiting_approval", {"spec_hash": st["spec_hash"],
+                                                       "code_sha256": code_sha256(spec.implementation.code)},
+                            run_id=st.get("run_id"))
+            yield _event(self, ctx, "Spec frozen with agent-written code; it is not tested until the owner "
+                                    f"approves the code.\nspec_hash: {st['spec_hash']}",
+                         state={"frozen": True, "ready_to_test": False, "status": "awaiting_code_approval"})
+            return
+        yield _event(self, ctx, f"Spec frozen.\nspec_hash: {st['spec_hash']}",
+                     state={"frozen": True, "ready_to_test": True})
 
 
 def _lab_request(ctx: InvocationContext, agent_name: str, converter) -> tuple[list, Optional[str]]:
@@ -279,16 +321,20 @@ class StudioCall(BaseAgent):
             yield _event(self, ctx, f"Studio unavailable: {type(e).__name__}")
 
 
-def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:
-    loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
-        build_spec_writer(settings), SpecCheck(name="spec_check", ledger=ledger), build_skeptic(),
-        ReviewGate(name="review_gate", ledger=ledger)])
+def build_desk(settings: Settings, ledger: Ledger, frozen_only: bool = False) -> SequentialAgent:
+    """The full desk, or with ``frozen_only`` just lab, report and studio for a spec frozen earlier
+    (used after the owner approves agent-written code)."""
     from qrd.servers.auth import a2a_client
     lab = RemoteA2aAgent(name="quant_lab", agent_card=settings.lab_card_url, httpx_client=a2a_client(900),
                          description="Runs frozen specs through the deterministic backtest.",
                          context_builder=_lab_request, timeout=900,
-                         before_agent_callback=_skip_unless("frozen", "Lab skipped: no frozen spec."))
-    steps = [loop, Freezer(name="freezer", ledger=ledger), lab, Reporter(name="reporter", settings=settings, ledger=ledger)]
+                         before_agent_callback=_skip_unless("ready_to_test", "Lab skipped: no spec ready to test."))
+    steps: list[BaseAgent] = [lab, Reporter(name="reporter", settings=settings, ledger=ledger)]
+    if not frozen_only:
+        loop = LoopAgent(name="spec_loop", max_iterations=MAX_ROUNDS, sub_agents=[
+            build_spec_writer(settings), SpecCheck(name="spec_check", ledger=ledger), build_skeptic(),
+            ReviewGate(name="review_gate", ledger=ledger)])
+        steps = [loop, Freezer(name="freezer", ledger=ledger)] + steps
     if settings.studio_card_url:
         studio = RemoteA2aAgent(name="studio", agent_card=settings.studio_card_url, httpx_client=a2a_client(3600),
                                 description="Makes the short video and the explainer for a finished run.",

@@ -1,9 +1,9 @@
 """Research contracts: what an LLM may propose, and what code will accept.
 
 ``ResearchIdea`` and ``DataRequirement`` are adapted from the author's private research
-code. ``Implementation`` maps the idea onto
-strategy families the deterministic engine supports, so a spec can be run without
-any model writing executable code.
+code. ``Implementation`` maps the idea onto strategy families the deterministic engine supports.
+Only the "custom" family carries agent-written code, and that code runs only in the sandbox, after
+code checks, look-ahead tests and the owner's approval (see qrd.quant.custom).
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ class DataRequirement(Contract):
     missing_data_action: Literal["skip_signal", "freeze_new_risk", "exit_under_existing_plan"]
 
 
-StrategyFamily = Literal["volatility_managed", "time_series_momentum", "buy_and_hold", "composite"]
+StrategyFamily = Literal["volatility_managed", "time_series_momentum", "buy_and_hold", "composite", "custom"]
 Rebalance = Literal["daily", "weekly", "monthly"]
 
 
@@ -39,11 +39,17 @@ class Implementation(Contract):
     execution_lag_days: int = Field(ge=1, le=5)
     cost_bps: float = Field(ge=0, le=100)
     max_weight: float = Field(gt=0, le=1.0)
+    code: Optional[str] = Field(
+        default=None, max_length=12000,
+        description='Only for family "custom": Python source defining weights(data, params). '
+                    'Every trial runs this same code with its own params.')
 
     @model_validator(mode="after")
     def primary_is_a_trial(self):
         if self.primary not in self.trials:
             raise ValueError("primary must name one of the trials")
+        if (self.family == "custom") != (self.code is not None):
+            raise ValueError('code is required for family "custom" and not allowed for any other family')
         return self
 
 

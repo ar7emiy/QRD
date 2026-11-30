@@ -8,6 +8,7 @@ resources:
   - config.yaml
   - storage.yaml
   - services.yaml
+  - sandbox.yaml
   - research-cronjob.yaml
 labels:
   - pairs: {app.kubernetes.io/part-of: qrd}

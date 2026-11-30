@@ -1,4 +1,5 @@
-# Local stack: three MCP tool servers, two A2A services (Quant Lab, Studio), and the desk (run on demand).
+# Local stack: three MCP tool servers, two A2A services (Quant Lab, Studio), the sandbox for
+# agent-written strategy code, and the desk (run on demand).
 #   docker compose up -d --build            start the services
 #   docker compose run --rm desk qrd run ideas/vol-managed-equity.md
 # Keys come from .env (gitignored). All services share the "qrd-data" volume (ledger, data, results).
@@ -15,6 +16,7 @@ x-common: &common
     QRD_LAB_PUBLIC_URL: https://lab:8201
     QRD_STUDIO_CARD_URL: https://studio:8202/.well-known/agent-card.json
     QRD_STUDIO_PUBLIC_URL: https://studio:8202
+    QRD_SANDBOX_URL: http://sandbox:8301
     QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*,literature-mcp:*"
     QRD_REPLAY_DIR: ${QRD_REPLAY_DIR:-/app/recordings/scripted}
     # live | record | replay. Shell value wins over .env, e.g. to record a run:
@@ -34,6 +36,7 @@ services:
     <<: *common
     command: ["python", "-m", "qrd.servers.backtest_mcp"]
     ports: ["127.0.0.1:8102:8102"]
+    networks: [default, sandbox]   # runs custom specs through the sandbox
   literature-mcp:
     <<: *common
     command: ["python", "-m", "qrd.servers.literature_mcp"]
@@ -66,17 +69,47 @@ services:
       test: ["CMD", "python", "-c", "import ssl, urllib.request; urllib.request.urlopen('https://localhost:8202/.well-known/agent-card.json', context=ssl.create_default_context(cafile='/data/tls/ca.pem'))"]
       interval: 5s
       retries: 30
+  sandbox:
+    # Runs agent-written strategy code and nothing else (src/qrd/quant/custom.py). Deliberately NOT
+    # built on *common: no .env (no API keys), no data volume. Its only network is internal, so it
+    # has no route out; only backtest-mcp and the desk can reach it. Read-only filesystem, no Linux
+    # capabilities, few processes; each request also runs in a fresh process with its own limits.
+    image: qrd:local
+    pull_policy: never
+    command: ["python", "-m", "qrd.sandbox.server"]
+    environment:
+      QRD_INTERNAL_TOKEN: ${QRD_INTERNAL_TOKEN:-}   # the service token only, read from .env by Compose
+    networks: [sandbox]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 4g
+    cpus: 2
+    depends_on: [data-mcp]       # data-mcp builds the image
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8301/healthz')"]
+      interval: 5s
+      retries: 20
   desk:
     <<: *common
     profiles: ["run"]      # not started by `up`; used with `docker compose run`
+    networks: [default, sandbox]
     environment:
       <<: *env
       SSL_CERT_FILE: /data/tls/bundle.pem   # public roots + the local CA, so the desk trusts the lab
     depends_on:
       lab: {condition: service_healthy}
       studio: {condition: service_healthy}
+      sandbox: {condition: service_healthy}
       data-mcp: {condition: service_started}
       literature-mcp: {condition: service_started}
+
+networks:
+  default:
+  sandbox:
+    internal: true      # no gateway: containers on it cannot reach the internet
 
 volumes:
   qrd-data:

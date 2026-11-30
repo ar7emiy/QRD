@@ -76,7 +76,7 @@ switch ($Action) {
         Step "Apply the gke overlay with this project's image names"
         (kubectl kustomize k8s/overlays/gke) -replace "REGION-docker.pkg.dev/PROJECT/qrd/", "$registry/" |
             kubectl --context $ctx apply -f -
-        foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio") {
+        foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio", "sandbox") {
             kubectl --context $ctx -n qrd rollout status "deployment/$d" --timeout=900s
         }
         kubectl --context $ctx -n qrd get pods -o wide

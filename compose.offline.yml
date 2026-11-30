@@ -15,3 +15,4 @@ services:
   lab: {environment: *offline}
   studio: {environment: *offline}
   desk: {environment: *offline}
+  sandbox: {environment: {QRD_INTERNAL_TOKEN: offline-demo-token}}

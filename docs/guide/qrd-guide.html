@@ -90,7 +90,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
 
 <header class="top"><div class="wrap">
   <div class="dots" aria-hidden="true"><i style="background:#4285F4"></i><i style="background:#EA4335"></i><i style="background:#FBBC05"></i><i style="background:#34A853"></i></div>
-  <div class="kicker">QRD · github.com/ar7emiy/QRD · guide as of 2026-11-30 · model spend to date $7.18 of $25</div>
+  <div class="kicker">QRD · github.com/ar7emiy/QRD · guide as of 2026-11-30 · model spend to date $7.46 of $25</div>
   <h1>QRD System Guide</h1>
   <p class="lede">How the quant research desk is put together, what one autonomous run actually does, and how it was built and debugged, one tab at a time. Every number here comes from a recorded run or the repository.</p>
 </div></header>
@@ -101,6 +101,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
   <li><a href="#run">One run, traced</a></li>
   <li><a href="#agents">Agents and ADK</a></li>
   <li><a href="#protocols">MCP, A2A, blocks</a></li>
+  <li><a href="#code">Agent-written code</a></li>
   <li><a href="#honesty">Honesty and safety</a></li>
   <li><a href="#infra">Docker to GKE</a></li>
   <li><a href="#history">How it was built</a></li>
@@ -120,13 +121,13 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
   <div class="status" id="criteria">
     <div><span class="pill ok">done</span><span>Scout finds testable ideas posted since 2022 on arXiv (terms checked), and code admits them only after checking the id, the date and duplicates.</span></div>
     <div><span class="pill ok">done</span><span>Three new verdicts from one unattended session (<code>qrd research --target 3</code>): all reject, $1.43 in model calls, about 25 minutes.</span></div>
-    <div><span class="pill ok">done</span><span>Strategies built from building blocks, not new code; every trial passes the look-ahead test before a study runs.</span></div>
+    <div><span class="pill ok">done</span><span>Three strategies built from building blocks and one from agent-written code; every trial passes the look-ahead test before a study runs.</span></div>
     <div><span class="pill ok">done</span><span>Every run leaves a report, a ledger that counts each trial once and prices every model call, recordings that replay at $0, and a short plus an explainer video checked against the study.</span></div>
     <div><span class="pill ok">done</span><span>CI on GitHub: tests, the publication check (secrets, private names, data rights, author emails) and an offline end-to-end run.</span></div>
     <div><span class="pill ok">done</span><span>Docker Desktop and local Kubernetes: all services deployed with probes; a run completes as a Kubernetes Job.</span></div>
     <div id="crit-gke"><span class="pill ok">done</span><span>GKE Autopilot (project <code>qrd-desk-ljkr9v</code>, $10 budget alert): the recorded session replayed on Google Cloud with the same 3 verdicts and spec hashes at $0, both videos per run; the lab pod was killed and replaced in 8 s. Then torn down and verified: no clusters, disks or images left.</span></div>
-    <div id="crit-acc"><span class="pill ok">done</span><span>Repeatable: <code>scripts/acceptance.ps1</code> passed all 9 checks twice in a row (tests, publication check, offline demo, and replays on fresh Compose and Kubernetes environments reproducing every verdict and spec hash at $0 with 3 shorts and 3 explainers).</span></div>
-    <div><span class="pill info">deferred</span><span>Agent-written strategy code (with sandbox and your approval). Building blocks covered every idea so far; this is the riskier path and waits for your decision.</span></div>
+    <div id="crit-acc"><span class="pill ok">done</span><span>Repeatable: <code>scripts/acceptance.ps1</code> now has 12 checks and passed them all twice: tests, publication check, offline demo, a sandbox self-check, and replays on fresh Compose and Kubernetes environments. Each replay reproduces every verdict and spec hash at $0, replays the code path in order (parked, approved, then tested), and makes 4 shorts and 4 explainers.</span></div>
+    <div><span class="pill ok">done</span><span>Agent-written strategy code: runs only in a sandbox with no keys, data or network, passes look-ahead tests, and waits for your approval before any backtest. The first one, adaptive volatility control, was approved and rejected by the gate. The acceptance replay checks the order: parked, approved, then tested.</span></div>
   </div>
 
   <h3>How to use this guide</h3>
@@ -137,7 +138,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
 <!-- ======================================================== ARCHITECTURE -->
 <section class="tab" id="tab-architecture" data-tab="architecture" hidden>
   <h2>Architecture: who talks to whom</h2>
-  <p>Seven containers. Blue boxes call a model; green boxes are deterministic code. Only two kinds of message cross a service boundary between agents: a spec hash (to the lab) and a run id (to the studio). Everything else is read from the shared ledger.</p>
+  <p>Seven containers: six long-running services and the desk, started for each run. Blue boxes call a model; green boxes are deterministic code; red is you. Only two kinds of message cross a service boundary between agents: a spec hash (to the lab) and a run id (to the studio). Everything else is read from the shared ledger.</p>
 
   <figure class="figure">
     <svg viewBox="0 0 990 560" role="img" aria-label="Research Lead calls the Scout and the desk; the desk calls MCP tools and reaches the lab and the studio over A2A with only a hash or a run id; all results land in the ledger.">
@@ -197,10 +198,14 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
           <rect x="600" y="380" width="200" height="56" rx="8"/>
           <rect x="280" y="480" width="520" height="56" rx="8"/>
         </g>
+        <rect x="830" y="480" width="140" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <rect x="40" y="480" width="200" height="56" rx="8" fill="#EA4335" fill-opacity=".12" stroke="#EA4335" stroke-width="1.5"/>
         <g text-anchor="middle" font-weight="500">
           <text x="140" y="403">literature MCP</text><text x="140" y="420" font-size="11" font-weight="400" fill-opacity=".75">arXiv, 1 request per 3 s</text>
           <text x="380" y="403">data MCP</text><text x="380" y="420" font-size="11" font-weight="400" fill-opacity=".75">Ken French catalog</text>
           <text x="700" y="403">backtest MCP</text><text x="700" y="420" font-size="11" font-weight="400" fill-opacity=".75">engine, look-ahead test, gate</text>
+          <text x="900" y="503">sandbox</text><text x="900" y="520" font-size="11" font-weight="400" fill-opacity=".75">agent-written code only</text>
+          <text x="140" y="503">you: qrd approve</text><text x="140" y="520" font-size="11" font-weight="400" fill-opacity=".75">reads code before any result</text>
           <text x="540" y="503">ledger + data volume</text><text x="540" y="520" font-size="11" font-weight="400" fill-opacity=".75">ideas · specs · trials · studies · model calls · reports · videos</text>
         </g>
         <g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ah)">
@@ -223,6 +228,8 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
           <path d="M250 252 L290 476"/>
           <path d="M570 242 V478"/>
           <path d="M700 436 V478"/>
+          <path d="M780 436 L860 478"/>
+          <path d="M240 508 L278 508"/>
         </g>
         <g font-size="11" font-family="Roboto Mono, monospace">
           <text x="334" y="72" text-anchor="middle">test</text>
@@ -235,10 +242,12 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
           <text x="282" y="372" text-anchor="end">writes ideas</text>
           <text x="576" y="366">writes spec</text>
           <text x="706" y="462">writes study, trials</text>
+          <text x="828" y="452">custom code</text>
+          <text x="259" y="500" text-anchor="middle" fill="#EA4335">✓</text>
         </g>
       </g>
     </svg>
-    <figcaption>The research loop decides what to test; the desk decides nothing by model alone (its order is fixed in code); the lab and studio are separate services reached over A2A with one identifier each. Arrows are the calls that actually happen in <code>src/qrd</code>.</figcaption>
+    <figcaption>The research loop decides what to test; the desk decides nothing by model alone (its order is fixed in code); the lab and studio are separate services reached over A2A with one identifier each. Agent-written strategy code runs only in the sandbox (called by the backtest server, and by spec check before freezing), and only after your approval is in the ledger. Arrows are the calls that actually happen in <code>src/qrd</code>.</figcaption>
   </figure>
 
   <div class="tablewrap"><table>
@@ -252,6 +261,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
       <tr><td>Quant Lab</td><td>LLM router behind A2A</td><td>gemini-3.5-flash-lite</td><td><code>lab/</code></td></tr>
       <tr><td>Backtest engine and verdict gate</td><td>code behind MCP</td><td>none</td><td><code>quant/</code>, <code>servers/backtest_mcp.py</code></td></tr>
       <tr><td>Studio</td><td>LLM scriptwriter, code checks and rendering</td><td>gemini-3.8-flash, gpt-4o-mini-tts</td><td><code>studio/</code></td></tr>
+      <tr><td>Sandbox</td><td>code: runs agent-written strategy code, nothing else</td><td>none</td><td><code>sandbox/</code>, <code>quant/custom.py</code></td></tr>
     </tbody>
   </table></div>
   <div class="pager"><a href="#start">← Start here</a><a href="#run">One run, traced →</a></div>
@@ -364,7 +374,69 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
     </svg>
     <figcaption>What crosses each A2A boundary: one identifier, over HTTPS with the service token. Nothing a model writes can alter a frozen spec in transit, because the lab never receives the spec.</figcaption>
   </figure>
-  <div class="pager"><a href="#agents">← Agents and ADK</a><a href="#honesty">Honesty and safety →</a></div>
+  <div class="pager"><a href="#agents">← Agents and ADK</a><a href="#code">Agent-written code →</a></div>
+</section>
+
+<!-- ======================================================== CODE -->
+<section class="tab" id="tab-code" data-tab="code" hidden>
+  <h2>Agent-written code: when blocks are not enough</h2>
+  <p>Some rules cannot be written as a block program. A volatility controller that adjusts exposure from the strategy's own realized volatility feeds yesterday's weights into today's decision, and block programs have no recursion. In the first unattended session, that idea (arXiv:2603.01298) ended "no spec approved" after three rounds. Now the Spec Writer may write such a rule as one Python function, <code>weights(data, params)</code>. Four layers stand between that code and a verdict.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 960 250" role="img" aria-label="Code from the Spec Writer passes code rules, runs in the sandbox with look-ahead tests, is reviewed by the Skeptic and frozen, then waits for the owner's approval before the backtest runs it again in the sandbox on real data.">
+      <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-family="Roboto Flex, Segoe UI, sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+        <rect x="10" y="30" width="130" height="56" rx="8" fill="#4285F4" fill-opacity=".14" stroke="#4285F4" stroke-width="1.5"/>
+        <text x="75" y="55" font-weight="500">Spec Writer</text><text x="75" y="72" font-size="11" fill-opacity=".75">writes weights()</text>
+        <rect x="170" y="30" width="130" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <text x="235" y="55" font-weight="500">1 · code rules</text><text x="235" y="72" font-size="11" fill-opacity=".75">imports, names, size</text>
+        <rect x="330" y="30" width="150" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <text x="405" y="55" font-weight="500">2 · sandbox</text><text x="405" y="72" font-size="11" fill-opacity=".75">no keys, data, network</text>
+        <rect x="510" y="30" width="150" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <text x="585" y="55" font-weight="500">3 · look-ahead</text><text x="585" y="72" font-size="11" fill-opacity=".75">synthetic, 9 per trial</text>
+        <rect x="690" y="30" width="120" height="56" rx="8" fill="#4285F4" fill-opacity=".14" stroke="#4285F4" stroke-width="1.5"/>
+        <text x="750" y="55" font-weight="500">Skeptic</text><text x="750" y="72" font-size="11" fill-opacity=".75">code checklist</text>
+        <rect x="840" y="30" width="110" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <text x="895" y="55" font-weight="500">freezer</text><text x="895" y="72" font-size="11" fill-opacity=".75">parks the spec</text>
+        <rect x="690" y="160" width="260" height="56" rx="8" fill="#EA4335" fill-opacity=".12" stroke="#EA4335" stroke-width="1.5"/>
+        <text x="820" y="185" font-weight="500">4 · you: show-code, approve</text><text x="820" y="202" font-size="11" fill-opacity=".75">before any result exists</text>
+        <rect x="370" y="160" width="270" height="56" rx="8" fill="#34A853" fill-opacity=".14" stroke="#34A853" stroke-width="1.5"/>
+        <text x="505" y="185" font-weight="500">backtest: approval + hash checked</text><text x="505" y="202" font-size="11" fill-opacity=".75">sandbox again, look-ahead on real data</text>
+        <rect x="10" y="160" width="300" height="56" rx="8" fill="#FBBC05" fill-opacity=".18" stroke="#B06D00" stroke-width="1.5"/>
+        <text x="160" y="185" font-weight="500">verdict, report with the code, videos</text><text x="160" y="202" font-size="11" fill-opacity=".75">every trial charged, as for any idea</text>
+        <g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ah3)">
+          <path d="M140 58 L168 58"/><path d="M300 58 L328 58"/><path d="M480 58 L508 58"/><path d="M660 58 L688 58"/><path d="M810 58 L838 58"/>
+          <path d="M895 86 L895 158"/><path d="M690 188 L642 188"/><path d="M370 188 L312 188"/>
+        </g>
+        <g font-family="Roboto Mono, monospace" font-size="11"><text x="905" y="126" text-anchor="start" fill="#EA4335">waits</text><text x="666" y="152" text-anchor="middle">qrd test</text></g>
+      </g>
+    </svg>
+    <figcaption>Green is code, blue a model, red you. The code runs in the sandbox twice: on synthetic data before it can be frozen, and on real data only after your approval of its exact hash.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card"><h3>The sandbox is the boundary</h3><p>A separate container with no API keys (only the service token), no data volume, no route out (an internal-only network in Compose, a NetworkPolicy in Kubernetes), a read-only filesystem and no Linux capabilities. Each call runs in a fresh process that lowers its own limits before the code starts: CPU seconds, 3 GB of memory, no file writes, no new processes. Checked from inside the running container: no route to the internet, other services do not resolve, writing fails.</p></div>
+    <div class="card"><h3>Look-ahead, stronger than for blocks</h3><p>At 30, 50, 70 and 90% of the sample, later returns are negated and tripled, and separately removed; weights up to the cut must not move. A repeat run must match exactly. Removing rows catches code that uses the sample's length or end date, which a shock can miss. Tests plant a full-sample mean, <code>shift(-1)</code>, <code>len(data)</code> and unseeded randomness; each is caught.</p></div>
+    <div class="card"><h3>Approval before results</h3><p>A frozen custom spec is parked, not tested. Seeing the verdict first would make approval one more way to choose the outcome. <code>qrd approve</code> is a command a person types, it records the code's SHA-256, and the backtest server refuses to run without a matching approval. The Research Lead skips parked ideas and can test them once approved.</p></div>
+    <div class="card"><h3>Still the same honesty rules</h3><p>The code is part of the spec hash, every trial still counts against the Deflated Sharpe, versions come from the ledger, and the report prints the code with its hash and who approved it.</p></div>
+  </div>
+
+  <h3>The first one: adaptive volatility control</h3>
+  <p>The idea that had no spec (Devanathan et al., arXiv:2603.01298) was run again once this path existed. The Spec Writer wrote the controller as code on its first draft: exposure targets 15% volatility, and a leaky, saturated controller nudges it from the strategy's own realized volatility, using the engine's real timing (a target decided at close t earns returns from t+2). The code passed 27 sandbox checks, and three Skeptic rounds fixed the timing and the cash return in the feedback loop. It was frozen with 7 major issues open, mostly wording that disagreed with the fixed protocol. The run stopped at "Awaiting owner approval". After you read the code and approved it, the backtest ran the 27 checks again on the real data, then scored it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Check</th><th>Value</th><th>Needs</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Deflated Sharpe</td><td>0.993</td><td>≥ 0.95</td><td>pass</td></tr>
+      <tr><td>Alpha t-stat (4 factors)</td><td>0.48</td><td>≥ 2.0</td><td>fail</td></tr>
+      <tr><td>Sharpe at double costs</td><td>0.47</td><td>&gt; 0</td><td>pass</td></tr>
+      <tr><td>Holdout Sharpe</td><td>0.61</td><td>&gt; 0</td><td>pass</td></tr>
+      <tr><td>Holdout vs exposure-matched</td><td>−0.085</td><td>&gt; 0</td><td>fail</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Verdict: reject.</strong> It cut the holdout drawdown from 34% to 21%, but owning 89% of the market on average explains its returns, and the same rule without feedback (trial 3) did about as well. Cost: $0.23 to write and review the spec, under $0.01 for the backtest, $0.06 for the two videos. Reports: <code>reports/run-20261130T212621Z-ca36.md</code> (parked) and <code>reports/run-20261130T214117Z-a8c4.md</code> (tested, with the code).</p>
+
+  <p>Files: <code>src/qrd/quant/custom.py</code>, <code>src/qrd/sandbox/</code>, <code>k8s/base/sandbox.yaml</code>, <code>tests/test_custom.py</code>; notes in <code>docs/learning/10-agent-written-code.md</code>.</p>
+  <div class="pager"><a href="#protocols">← MCP, A2A, blocks</a><a href="#honesty">Honesty and safety →</a></div>
 </section>
 
 <!-- ======================================================== HONESTY -->
@@ -375,6 +447,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
     <tbody>
       <tr><td>A model decides the verdict</td><td>Thresholds in <code>config/gate.yaml</code>, committed before the first real backtest; the gate is code</td><td><code>quant/gate.py</code></td></tr>
       <tr><td>Look-ahead bias</td><td>Every trial is re-run with later returns scrambled at three cut points; any change in earlier signals refuses the study. Execution is next close or later.</td><td><code>quant/study.py</code>, <code>quant/engine.py</code></td></tr>
+      <tr><td>Running model-written code</td><td>Only in the sandbox (no keys, data or network; limits per call); code rules first; stronger look-ahead tests; your approval of the exact code before any backtest</td><td><code>quant/custom.py</code>, <code>sandbox/</code></td></tr>
       <tr><td>Trying until something works</td><td>Every trial is charged to the Deflated Sharpe, including earlier versions of the idea; replays are not new trials; version numbers come from the ledger</td><td><code>ledger.py</code>, desk spec check</td></tr>
       <tr><td>Editing a spec after the fact</td><td>Frozen by SHA-256; the lab gets the hash and re-verifies it</td><td>freezer, <code>run_study</code></td></tr>
       <tr><td>Selling a mismatch</td><td>The Skeptic (another provider) reviews before any backtest; open majors are printed in the report</td><td>desk, <code>report.py</code></td></tr>
@@ -386,7 +459,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
     </tbody>
   </table></div>
   <p class="note">Known limits, stated in the reports: index returns are not a tradable fund; the data are revised, not point-in-time; recent papers have little history after publication, so the prospective period is the real test; and specs are often frozen with major issues still open on the last round.</p>
-  <div class="pager"><a href="#protocols">← MCP, A2A, blocks</a><a href="#infra">Docker to GKE →</a></div>
+  <div class="pager"><a href="#code">← Agent-written code</a><a href="#infra">Docker to GKE →</a></div>
 </section>
 
 <!-- ======================================================== INFRA -->
@@ -441,6 +514,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); bord
       <tr><td>Official run, first try</td><td>Two programs failed in the backtest after freezing; the Spec Writer returned nothing in four rounds.</td><td>Canonical JSON sorts keys, so programs must run in dependency order. "Medium" reasoning used the whole output cap thinking.</td></tr>
       <tr><td>Kubernetes</td><td>A "replay" quietly ran live ($0.48): PowerShell 5.1 dropped the quotes in a JSON argument.</td><td>Verify state changes before acting on them; pass patches as files.</td></tr>
       <tr><td>Studio</td><td>An explainer said "nine trials"; later, correct drafts were rejected ("two-hundred" read as 102).</td><td>Checks need tests in both directions: catch the false claim, pass the true one.</td></tr>
+      <tr><td>Agent-written code</td><td>The sandbox's import guard broke numpy: its C code imports its own internals through the caller's import function. Later the studio failed on the first approved run, because a test-only run had no spec in its state.</td><td>A runtime guard must allow what the library itself needs. A new kind of run has to be traced through every consumer, not just the step that changed.</td></tr>
     </tbody>
   </table></div>
   <div class="pager"><a href="#infra">← Docker to GKE</a><a href="#learn">Learn by doing →</a></div>
@@ -470,6 +544,8 @@ docker compose -p qrd-replay run --rm desk qrd research --target 3</pre></div>
 kubectl -n qrd describe pod -l app=lab</pre><p>Read the events: probes, restarts, scheduling.</p></div>
     <div class="card"><h3>8 · Evals (live, about $0.10)</h3><pre>docker compose run --rm desk qrd eval-skeptic --models gpt-6-luna</pre><p>Then add your own flawed case to <code>src/qrd/evals/cases.py</code> and see which model catches it.</p></div>
     <div class="card"><h3>9 · The research loop (live, about $1.50)</h3><pre>docker compose run --rm desk qrd research --target 3</pre><p>Then read <code>qrd queue</code>: every paper the Scout looked at, and why it was or was not tested.</p></div>
+    <div class="card"><h3>10 · Agent-written code</h3><pre>docker compose run --rm desk python -m qrd.sandbox.selfcheck
+docker compose exec sandbox python -c "import socket; socket.create_connection(('1.1.1.1', 443), 3)"</pre><p>The first sends a good strategy, a look-ahead cheat and a file read through the real sandbox. The second fails: the sandbox has no route out. <strong>Break it:</strong> remove <code>internal: true</code> from the sandbox network in <code>docker-compose.yml</code> and run the second command again.</p></div>
   </div>
   <div class="pager"><a href="#history">← How it was built</a><a href="#start">Back to start</a></div>
 </section>

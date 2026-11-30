@@ -6,6 +6,7 @@ services:
       QRD_STUDIO_CARD_URL: ""
     depends_on: !override
       lab: {condition: service_healthy}
+      sandbox: {condition: service_healthy}
       data-mcp: {condition: service_started}
       literature-mcp: {condition: service_started}
   studio:

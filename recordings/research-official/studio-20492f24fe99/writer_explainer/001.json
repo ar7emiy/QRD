@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.8-flash",
+ "content": {
+  "parts": [
+   {
+    "text": "```json\n{\n \"format\": \"explainer\",\n \"title\": \"Adaptive Feedback-Controlled Volatility Targeting on US Equities\",\n \"scenes\": [\n  {\n   \"kind\": \"title\",\n   \"on_screen\": \"Adaptive Feedback-Controlled Volatility Targeting on US Equities\",\n   \"narration\": \"Can closed-loop feedback improve classic volatility targeting on US equities? Let us test the data.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Open-loop volatility targeting suffers from estimation lags during regime shifts\",\n   \"narration\": \"Classic volatility targeting scales exposure inversely with trailing risk. But sudden market shocks cause estimation lags and large drawdowns.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"e_t = \\\\ln(\\\\hat{\\\\sigma}_{p,t} / \\\\sigma_{tar})\",\n   \"on_screen\": \"Log tracking error\",\n   \"narration\": \"A recent paper introduces closed-loop control. It measures tracking error e t as the log ratio of portfolio realized volatility to target volatility.\"\n  },\n  {\n   \"kind\": \"formula\",\n   \"latex\": \"w_t = \\\\min(\\\\exp(\\\\kappa_t) \\\\cdot \\\\sigma_{tar} / \\\\hat{\\\\sigma}_t, 1.0)\",\n   \"on_screen\": \"Target equity weight\",\n   \"narration\": \"A leaky controller kappa scales exposure. If realized volatility overshoots, negative feedback trims equity weight below the standard open-loop inverse volatility ceiling.\"\n  },\n  {\n   \"kind\": \"statement\",\n   \"on_screen\": \"Three trials charged with a one-day realistic execution lag\",\n   \"narration\": \"We test this unlevered rule on daily US market index returns from 1990 through 2025. All three tested trials are charged in our evaluation.\"\n  },\n  {\n   \"kind\": \"curves\",\n   \"on_screen\": \"Growth of $1 across in-sample and 9-year holdout\",\n   \"narration\": \"The nine-year holdout starts in late 2016. In the holdout, the strategy achieves a Sharpe of 0.61, while buy-and-hold reached 0.7.\"\n  },\n  {\n   \"kind\": \"weights\",\n   \"on_screen\": \"Equity weight clamped between 0 and 1\",\n   \"narration\": \"With an average market weight of 0.89 and annual turnover of 2.85, the strategy cut equity risk during major downturns, keeping holdout drawdown to 0.21.\"\n  },\n  {\n   \"kind\": \"checks\",\n   \"on_screen\": \"Verdict gate checks\",\n   \"narration\": \"Deflated Sharpe passed at 0.993. But the alpha t-statistic was only 0.48, well below 2.0. Holdout versus exposure-matched Sharpe failed at negative 0.085.\"\n  },\n  {\n   \"kind\": \"verdict\",\n   \"on_screen\": \"Verdict: Reject\",\n   \"narration\": \"Verdict: reject. After realistic trading costs, closed-loop feedback failed to deliver statistically significant excess return over an exposure-matched benchmark.\"\n  }\n ]\n}\n```",
+    "thought_signature": "Eq0BCqoBAVjVB3td5dHcvzWDyKUwV46kQAZ80WIWtfFDRLRnaB1_Pz9NNG8h_Bh4lSb1asinZvEMBIKFtOBSOhQ2ud2TQlUnujMUTpy1ek44n-nmoUrpD_lvaW-fTJhbPYXTriBCzYaurbGwGcF5OyiRRBckigSQXNa5zm50o62HP8edQcAKAVXoOUQZUmssq8om-dIDywa_kjp-B38mUk6hkf6iHHnuBnA-S7SNCpA="
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 745,
+  "prompt_token_count": 4839,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 4839
+   }
+  ],
+  "total_token_count": 5584
+ }
+}

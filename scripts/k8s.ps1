@@ -26,7 +26,7 @@ if (-not $Context) { $Context = if ($Overlay -eq "local") { "docker-desktop" } e
 $k = @("--context", $Context, "-n", "qrd")
 
 function Wait-Rollouts {
-    foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio") {
+    foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio", "sandbox") {
         kubectl @k rollout status "deployment/$d" --timeout=600s | Out-Host
     }
 }
@@ -84,7 +84,7 @@ switch ($Action) {
         Remove-Item $file
         $now = kubectl @k get configmap qrd-config -o jsonpath="{.data.QRD_MODEL_MODE}"
         if ($now -ne $mode) { throw "ConfigMap still says $now; not restarting" }
-        foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio") { kubectl @k rollout restart "deployment/$d" | Out-Null }
+        foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio", "sandbox") { kubectl @k rollout restart "deployment/$d" | Out-Null }
         Wait-Rollouts
     }
     "status" {

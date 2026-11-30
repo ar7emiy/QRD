@@ -36,6 +36,10 @@ CREATE TABLE IF NOT EXISTS ideas (
   title TEXT NOT NULL, url TEXT, published TEXT, status TEXT NOT NULL, score REAL,
   brief TEXT NOT NULL, reason TEXT, run_id TEXT, verdict TEXT, updated TEXT
 );
+CREATE TABLE IF NOT EXISTS code_approvals (
+  spec_hash TEXT PRIMARY KEY, at TEXT NOT NULL, code_sha256 TEXT NOT NULL, approved_by TEXT NOT NULL,
+  note TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY, at TEXT NOT NULL, run_id TEXT, kind TEXT NOT NULL, payload TEXT NOT NULL
 );
@@ -94,6 +98,37 @@ class Ledger:
             row = c.execute("SELECT * FROM specs WHERE spec_hash = ?", (spec_hash,)).fetchone()
             return dict(row) if row else None
 
+    def find_spec(self, prefix: str) -> dict | None:
+        """A frozen spec by its full hash or a unique prefix of at least 8 characters."""
+        prefix = prefix.strip().lower()
+        if len(prefix) < 8 or any(ch not in "0123456789abcdef" for ch in prefix):
+            return None
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM specs WHERE spec_hash LIKE ?", (prefix + "%",)).fetchall()
+            return dict(rows[0]) if len(rows) == 1 else None
+
+    def latest_spec_for_idea(self, idea_id: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM specs WHERE idea_id = ? ORDER BY at DESC, rowid DESC LIMIT 1",
+                            (idea_id,)).fetchone()
+            return dict(row) if row else None
+
+    # --- owner approval of agent-written code --------------------------------
+    def approve_code(self, *, spec_hash: str, code_sha256: str, approved_by: str, note: str) -> None:
+        """Recorded only by the owner's `qrd approve` command; no agent has a tool that calls this."""
+        with self._conn() as c:
+            c.execute("INSERT OR REPLACE INTO code_approvals VALUES (?,?,?,?,?)",
+                      (spec_hash, now(), code_sha256, approved_by, note))
+
+    def code_approval(self, spec_hash: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM code_approvals WHERE spec_hash = ?", (spec_hash,)).fetchone()
+            return dict(row) if row else None
+
+    def review_rounds(self, run_id: str) -> list[dict]:
+        """The Skeptic rounds of the run that froze a spec (for reports of later test runs)."""
+        return [json.loads(e["payload"]) for e in self.events(run_id) if e["kind"] == "review_round"]
+
     def prior_trial_sharpes(self, idea_id: str, exclude_spec: str, data_mode: str | None = None) -> list[float]:
         """Per-period Sharpes of every earlier trial of this idea: all of them count, each once.
 
@@ -135,7 +170,9 @@ class Ledger:
                              (idea_id,)).fetchone()[0]
 
     # -- idea queue ---------------------------------------------------------------
-    IDEA_STATUSES = ("queued", "running", "tested", "skipped", "failed")
+    # awaiting_approval: frozen with agent-written code, waiting for the owner to read and approve it;
+    # approved: the owner approved it, ready to be backtested.
+    IDEA_STATUSES = ("queued", "running", "tested", "skipped", "failed", "awaiting_approval", "approved")
 
     def add_idea(self, *, idea_id: str, source: str, source_id: str, title: str, url: str | None,
                  published: str | None, score: float | None, brief: str, reason: str = "") -> bool:

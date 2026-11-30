@@ -1,0 +1,24 @@
+{
+ "model_version": "gemini-3.5-flash-lite",
+ "content": {
+  "parts": [
+   {
+    "text": "STUDY adaptive-vol-feedback-control-ce88bc24 VERDICT reject\nalpha_t_stat = 0.481, needs >= 2.0\nholdout_vs_exposure_matched = -0.085, needs > 0 (Sharpe difference)",
+    "thought_signature": "EqQBCqEBAVjVB3s_y9HUCcCIs_kKrELLfBv2rNb1v1cMv8Kzdd1BT7ow4GKostC_BTm2s05POqnxLN65sqr6Pol2wyzteWIy4UM2BlQCaLBoUE1yHFGEZVAnRSFWQkSDNBx06hnz06NoHZMNGZHDVV_E9nfJSIcDFrIeq7k0Nzp7napyfgV9CIzMuUUe4lDnVmcd3M4NGq7iCNwC5JinfVenfQOgcWE="
+   }
+  ],
+  "role": "model"
+ },
+ "finish_reason": "STOP",
+ "usage_metadata": {
+  "candidates_token_count": 65,
+  "prompt_token_count": 860,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 860
+   }
+  ],
+  "total_token_count": 925
+ }
+}

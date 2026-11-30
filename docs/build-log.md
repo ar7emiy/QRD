@@ -163,3 +163,45 @@ hashes on GKE at $0, with both videos per run; the lab pod was deleted on purpos
 **Teardown.** Deleting the cluster left the data volume's disk behind (a billable resource); `verify`
 caught it. `teardown` now deletes the namespace first and removes leftover `pvc-` disks. Final state:
 no clusters, disks or images in the project.
+
+## Agent-written strategy code (2026-11-30)
+
+**Why.** In the unattended session, one of four queued ideas (adaptive volatility control,
+arXiv:2603.01298) ended "no spec approved": its controller feeds the strategy's own realized volatility
+back into the next weight, and building-block programs have no recursion. So the Spec Writer may now
+write a rule as one Python function (`family: "custom"`), behind four layers: code rules, a sandbox
+service, stronger look-ahead tests, and the owner's approval before any backtest
+(docs/learning/10-agent-written-code.md).
+
+**numpy and the import guard.** The worker gives the strategy an import function that knows only numpy,
+pandas and math. The first real strategy then failed on `.std()`: numpy's C code imports
+`numpy._core._methods` through the builtins of the calling frame, which is the strategy's. The runtime
+guard now allows numpy and pandas submodules; the static rules still stop the strategy importing them.
+
+**Shell quoting.** Several patch scripts written as bash heredocs failed to parse in the tool's shell
+(an apostrophe count problem). Patches went into files instead.
+
+**Isolation, checked from inside.** In the running sandbox container: only the service token in the
+environment, no `/data`, writes to `/app` fail, `1.1.1.1:443` unreachable, other services do not resolve.
+From the desk, a causal strategy passed 18 checks in 19 s, a full-sample-mean cheat failed 16, and a
+strategy calling `open` was refused before running.
+
+**The first real one.** Adaptive volatility control, run again in the recorded `qrd-official`
+environment with its own recording scope (`desk-adaptive-vol-feedback-control-code`), so the original
+session still replays as it happened. The Spec Writer chose `custom` on its first draft. Three Skeptic
+rounds moved the controller onto the engine's real timing and added the cash leg to its feedback
+return; the spec froze with 7 majors open and stopped at "Awaiting owner approval" ($0.23). After the
+owner approved it, `qrd test` ran the look-ahead suite again on real data (27 checks) and the gate
+rejected it: alpha t 0.48, holdout Sharpe 0.61 against 0.70 for the exposure-matched portfolio.
+
+**Studio on a test-only run.** The studio read the spec from the run's state, which a `qrd test` run
+did not carry, so both the fact sheet and the script step failed. Both now fall back to the ledger's
+frozen copy, test runs carry the spec, and the scriptwriter is not shown the code. Videos made.
+
+**Acceptance.** The script gained a sandbox self-check and a code-path replay on Compose and Kubernetes,
+which uses `qrd spec-status` to prove the order: parked, approved, then tested. The first full run passed
+all 12 checks, but the Compose replay of the code path made no videos (3 shorts, not 4). The check
+then required only 3, so it passed anyway. The video check now requires one pair per verdict.
+A repro on a fresh Compose project made both videos, and a second full run passed all 12 with 4 shorts
+and 4 explainers on both platforms. The first miss is unexplained: the studio answered within seconds
+and the log filter hid its reply. The filter now shows studio lines.

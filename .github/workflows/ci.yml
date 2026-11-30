@@ -28,6 +28,8 @@ jobs:
         run: docker compose -f docker-compose.yml -f compose.offline.yml -f compose.ci.yml -p qrd-ci up -d --build --wait
       - name: Run the desk end to end (spec, review, freeze, A2A lab, MCP backtest, report)
         run: docker compose -f docker-compose.yml -f compose.offline.yml -f compose.ci.yml -p qrd-ci run --rm desk qrd run ideas/vol-managed-equity.md
+      - name: Sandbox (agent-written code runs isolated; a look-ahead cheat and file access are refused)
+        run: docker compose -f docker-compose.yml -f compose.offline.yml -f compose.ci.yml -p qrd-ci run --rm desk python -m qrd.sandbox.selfcheck
       - name: Show the report
         if: always()
         run: docker compose -f docker-compose.yml -f compose.offline.yml -f compose.ci.yml -p qrd-ci exec -T lab sh -c 'cat /data/reports/*.md | head -60'

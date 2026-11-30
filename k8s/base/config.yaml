@@ -14,6 +14,7 @@ data:
   QRD_LAB_PUBLIC_URL: https://lab:8201
   QRD_STUDIO_CARD_URL: https://studio:8202/.well-known/agent-card.json
   QRD_STUDIO_PUBLIC_URL: https://studio:8202
+  QRD_SANDBOX_URL: http://sandbox:8301
   QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*,literature-mcp:*"
   QRD_MODEL_MODE: live
   QRD_DATA_MODE: french
