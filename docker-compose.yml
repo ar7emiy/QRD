@@ -13,13 +13,16 @@ x-common: &common
     QRD_LAB_PUBLIC_URL: https://lab:8201
     QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*"
     QRD_REPLAY_DIR: ${QRD_REPLAY_DIR:-/app/recordings/scripted}
+    # live | record | replay. Shell value wins over .env, e.g. to record a run:
+    #   $env:QRD_MODEL_MODE="record"; $env:QRD_REPLAY_DIR="/data/recordings/<name>"; docker compose up -d --wait
+    QRD_MODEL_MODE: ${QRD_MODEL_MODE:-live}
   volumes: [qrd-data:/data]
 
 services:
   data-mcp:
     <<: *common
     build: {context: ., dockerfile: docker/Dockerfile}   # one build; every service reuses the image
-    pull_policy: build
+    pull_policy: missing     # build only when absent; `up --build` forces a rebuild
     command: ["python", "-m", "qrd.servers.data_mcp"]
     ports: ["127.0.0.1:8101:8101"]
   backtest-mcp:

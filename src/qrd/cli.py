@@ -66,7 +66,12 @@ def cmd_smoke(args) -> int:
         agent = LlmAgent(name="smoke", model=router.build(m), instruction="Reply with exactly: OK")
         run_id = f"smoke-{uuid.uuid4().hex[:6]}"
         t = time.time()
-        asyncio.run(_run_agent(s, ledger, agent, {"run_id": run_id}, "ping", verbose=False))
+        try:
+            asyncio.run(_run_agent(s, ledger, agent, {"run_id": run_id}, "ping", verbose=False))
+        except Exception as e:   # one provider failing must not hide the others' results
+            print(f"{m:24s} FAIL {type(e).__name__}: {str(e)[:160]}")
+            ok = False
+            continue
         calls = ledger.calls(run_id)
         good = bool(calls) and all(c["ok"] for c in calls)
         ok &= good
@@ -99,13 +104,17 @@ def cmd_eval_skeptic(args) -> int:
             state = {"run_id": run_id, "spec_valid": True,
                      "spec_pretty": json.dumps(spec.model_dump(mode="json"), indent=1)}
             t = time.time()
-            final = asyncio.run(_run_agent(s, ledger, build_skeptic(m), state, "Review the spec.", verbose=False))
+            try:
+                final = asyncio.run(_run_agent(s, ledger, build_skeptic(m), state, "Review the spec.", verbose=False))
+            except Exception as e:   # provider error: record as an unparseable review, keep going
+                print(f"{m:20s} {case['case']:28s} provider error {type(e).__name__}: {str(e)[:120]}")
+                final = {}
             secs = time.time() - t
             calls = ledger.calls(run_id)
             try:
                 crit = Critique.model_validate(extract_json(final.get("critique_raw")))
                 flagged, parsed = bool(crit.blocking), True
-                cats = [i.category for i in crit.blocking]
+                cats = [f"{i.category}: {i.description}" for i in crit.blocking]
             except Exception as e:   # unparseable review counts as a failure of the reviewer
                 flagged, parsed, cats = None, False, [f"unparseable: {str(e)[:80]}"]
             correct = parsed and (flagged == case["flawed"])
