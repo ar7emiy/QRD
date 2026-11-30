@@ -5,7 +5,10 @@ MCP server's ``run_study`` tool. The verdict comes from code inside that server.
 """
 from __future__ import annotations
 
+import re
+
 from google.adk.agents import LlmAgent
+from google.adk.agents.callback_context import CallbackContext
 from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 
@@ -22,12 +25,24 @@ INSTRUCTION = """You are the Quant Lab. Requests contain a line `spec_hash: <64 
 If the request has no spec_hash, reply `ERROR no spec_hash in request`."""
 
 
+def _scope_by_spec(callback_context: CallbackContext):
+    """Name this session after the spec it runs, for the cost log and for recordings."""
+    content = callback_context.user_content
+    text = " ".join(p.text or "" for p in (content.parts if content and content.parts else []))
+    m = re.search(r"[0-9a-f]{64}", text)
+    if m and "replay_scope" not in callback_context.state:
+        callback_context.state["replay_scope"] = f"lab-{m.group(0)[:12]}"
+        callback_context.state["run_id"] = f"lab:{m.group(0)[:12]}"
+    return None
+
+
 def build(settings: Settings) -> LlmAgent:
     return LlmAgent(
         name="quant_lab",
         description="Runs frozen research specs through the deterministic backtest and verdict gate.",
         model=router.build(router.model_for_role("lab")),
         instruction=INSTRUCTION,
+        before_agent_callback=_scope_by_spec,
         tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(
             url=settings.backtest_mcp_url, timeout=30, sse_read_timeout=900),
             tool_filter=["run_study"])],

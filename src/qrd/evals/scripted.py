@@ -34,7 +34,7 @@ def build(root: Path) -> str:
     crit = Critique(decision="approve", summary="Scripted review for the offline demo; not a real review.",
                     issues=[])
     _write(root, "skeptic", 1, _text("```json\n" + crit.model_dump_json() + "\n```"))
-    _write(root, "quant_lab", 1, LlmResponse(content=types.Content(role="model", parts=[
+    _write(root, f"lab-{h[:12]}/quant_lab", 1, LlmResponse(content=types.Content(role="model", parts=[
         types.Part(function_call=types.FunctionCall(id="scripted-1", name="run_study", args={"spec_hash": h}))])))
-    _write(root, "quant_lab", 2, _text("STUDY scripted VERDICT see-ledger\nScripted lab reply: the ledger holds the real verdict."))
+    _write(root, f"lab-{h[:12]}/quant_lab", 2, _text("STUDY scripted VERDICT see-ledger\nScripted lab reply: the ledger holds the real verdict."))
     return h

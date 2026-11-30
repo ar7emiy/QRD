@@ -55,8 +55,11 @@ class SpendGuard(BasePlugin):
         self._calls: dict[tuple[str, str], int] = defaultdict(int)
         self._last_model: dict[tuple[str, str], str] = {}
 
-    def _replay_path(self, agent: str, n: int) -> Path:
-        return self.settings.replay_dir / agent / f"{n:03d}.json"
+    def _replay_path(self, agent: str, n: int, scope: str | None = None) -> Path:
+        # A session may set state["replay_scope"] so several runs in one process (or one lab
+        # serving many specs) keep separate recordings. No scope keeps the original layout.
+        base = self.settings.replay_dir / scope if scope else self.settings.replay_dir
+        return base / agent / f"{n:03d}.json"
 
     def _key(self, ctx: CallbackContext) -> tuple[str, str]:
         return (ctx.session.id if ctx.session else "-", ctx.agent_name)
@@ -69,7 +72,7 @@ class SpendGuard(BasePlugin):
         self._last_model[key] = model
         run_id = callback_context.state.get("run_id")
         if self.settings.model_mode == "replay":
-            path = self._replay_path(key[1], self._calls[key])
+            path = self._replay_path(key[1], self._calls[key], callback_context.state.get("replay_scope"))
             if not path.exists():
                 return LlmResponse(error_code="REPLAY_MISSING",
                                    error_message=f"No recorded response at {path}")
@@ -102,7 +105,7 @@ class SpendGuard(BasePlugin):
                                 cost_usd=cost, ok=llm_response.error_code is None,
                                 note=llm_response.error_message or "")
         if self.settings.model_mode == "record":
-            path = self._replay_path(key[1], self._calls[key])
+            path = self._replay_path(key[1], self._calls[key], callback_context.state.get("replay_scope"))
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(llm_response.model_dump_json(exclude_none=True, indent=1), encoding="utf-8")
         return None

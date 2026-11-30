@@ -50,7 +50,8 @@ def validate_spec(spec_json: str) -> dict:
     for name, params in spec.implementation.trials.items():
         try:
             probe = datasets.synthetic_market(years=40 if spec.implementation.family == "composite" else 3)
-            w = strategies.weights(spec.implementation.family, probe["mkt"], params, probe["rf"])
+            w = strategies.weights(spec.implementation.family, probe["mkt"], params, probe["rf"],
+                                   probe[["SMB", "HML", "Mom"]])
             if spec.implementation.family == "composite" and w.notna().sum() == 0:
                 problems.append(f"trial {name}: the program never produces a weight on 40 years of test data")
         except ValueError as e:

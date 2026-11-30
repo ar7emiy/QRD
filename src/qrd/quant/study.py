@@ -41,11 +41,12 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
     sim = dict(lag=impl.execution_lag_days, cost_bps=impl.cost_bps, rebalance=impl.rebalance,
                max_weight=impl.max_weight)
 
-    targets = {name: strategies.weights(impl.family, mkt, params, rf) for name, params in impl.trials.items()}
+    factors = f[[c for c in ("SMB", "HML", "Mom") if c in f]]
+    targets = {name: strategies.weights(impl.family, mkt, params, rf, factors) for name, params in impl.trials.items()}
     # Second line of defence against look-ahead: every trial must ignore future returns.
     cuts = [int(len(f) * q) for q in (0.4, 0.7, 0.9)]
     for name, params in impl.trials.items():
-        bad = [c for c in cuts if not perturbation_check(impl.family, params, mkt, c, rf)]
+        bad = [c for c in cuts if not perturbation_check(impl.family, params, mkt, c, rf, factors)]
         if bad:
             raise ValueError(f"trial {name} failed the look-ahead test: its signals up to day {bad[0]} "
                              "change when later returns change")
@@ -133,15 +134,19 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
 
 
 def perturbation_check(family: str, params: dict, mkt: pd.Series, cut: int,
-                       rf: pd.Series | None = None) -> bool:
+                       rf: pd.Series | None = None, factors: pd.DataFrame | None = None) -> bool:
     """Signals decided at or before day ``cut`` must not change when later returns change.
 
     Later returns are negated and tripled, so any dependence on them shows up. The
     engine's own lag (tested separately) then keeps positions a further day behind.
     """
-    base = strategies.weights(family, mkt, params, rf)
+    base = strategies.weights(family, mkt, params, rf, factors)
     shocked = mkt.copy()
     shocked.iloc[cut + 1:] = -3 * mkt.iloc[cut + 1:]
-    alt = strategies.weights(family, shocked, params, rf)
+    f_shocked = None
+    if factors is not None:
+        f_shocked = factors.copy()
+        f_shocked.iloc[cut + 1:] = -3 * factors.iloc[cut + 1:]
+    alt = strategies.weights(family, shocked, params, rf, f_shocked)
     a, b = base.iloc[: cut + 1].to_numpy(), alt.iloc[: cut + 1].to_numpy()
     return bool(np.array_equal(np.isnan(a), np.isnan(b)) and np.allclose(a[~np.isnan(a)], b[~np.isnan(b)]))

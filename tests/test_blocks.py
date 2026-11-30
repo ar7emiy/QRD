@@ -133,3 +133,14 @@ def test_dynamic_trend_passes_lookahead_test(market):
 def test_bad_programs_are_rejected(market, program, message):
     with pytest.raises(blocks.ProgramError, match=message):
         blocks.evaluate(program, market["mkt"], market["rf"])
+
+
+def test_calendar_and_factor_inputs(market):
+    prog = {"last3": ["le", "trading_days_left_in_month", 2], "first3": ["le", "trading_day_of_month", 3],
+            "weight": ["or", "last3", "first3"]}
+    w = blocks.evaluate(prog, market["mkt"], market["rf"], market[["SMB", "HML", "Mom"]])
+    assert 0.2 < w.mean() < 0.4                     # about 6 of ~21 trading days
+    mom_prog = {"m": ["trailing_mean", "mom", 21], "weight": ["ge", "m", 0]}
+    params = {"program": mom_prog}
+    f = market[["SMB", "HML", "Mom"]]
+    assert perturbation_check("composite", params, market["mkt"], 5000, market["rf"], f)

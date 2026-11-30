@@ -1,4 +1,4 @@
-# Local stack: two MCP tool servers, the Quant Lab A2A service, and the desk (run on demand).
+# Local stack: three MCP tool servers, the Quant Lab A2A service, and the desk (run on demand).
 #   docker compose up -d --build            start the services
 #   docker compose run --rm desk qrd run ideas/vol-managed-equity.md
 # Keys come from .env (gitignored). All services share the "qrd-data" volume (ledger, data, results).
@@ -9,9 +9,11 @@ x-common: &common
   environment: &env
     QRD_DATA_MCP_URL: http://data-mcp:8101/mcp
     QRD_BACKTEST_MCP_URL: http://backtest-mcp:8102/mcp
+    QRD_LITERATURE_MCP_URL: http://literature-mcp:8103/mcp
+    QRD_LITERATURE_MODE: ${QRD_LITERATURE_MODE:-live}   # cache: never call arXiv (replays)
     QRD_LAB_CARD_URL: https://lab:8201/.well-known/agent-card.json
     QRD_LAB_PUBLIC_URL: https://lab:8201
-    QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*"
+    QRD_MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,data-mcp:*,backtest-mcp:*,literature-mcp:*"
     QRD_REPLAY_DIR: ${QRD_REPLAY_DIR:-/app/recordings/scripted}
     # live | record | replay. Shell value wins over .env, e.g. to record a run:
     #   $env:QRD_MODEL_MODE="record"; $env:QRD_REPLAY_DIR="/data/recordings/<name>"; docker compose up -d --wait
@@ -29,6 +31,10 @@ services:
     <<: *common
     command: ["python", "-m", "qrd.servers.backtest_mcp"]
     ports: ["127.0.0.1:8102:8102"]
+  literature-mcp:
+    <<: *common
+    command: ["python", "-m", "qrd.servers.literature_mcp"]
+    ports: ["127.0.0.1:8103:8103"]
   lab:
     <<: *common
     command: ["python", "-m", "qrd.lab.server"]
@@ -50,6 +56,7 @@ services:
     depends_on:
       lab: {condition: service_healthy}
       data-mcp: {condition: service_started}
+      literature-mcp: {condition: service_started}
 
 volumes:
   qrd-data:

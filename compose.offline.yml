@@ -5,9 +5,11 @@ x-offline: &offline
   QRD_MODEL_MODE: replay
   QRD_DATA_MODE: synthetic
   QRD_REPLAY_DIR: /app/recordings/scripted
+  QRD_LITERATURE_MODE: cache
 
 services:
   data-mcp: {environment: *offline}
   backtest-mcp: {environment: *offline}
+  literature-mcp: {environment: *offline}
   lab: {environment: *offline}
   desk: {environment: *offline}

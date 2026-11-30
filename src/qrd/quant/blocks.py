@@ -22,7 +22,20 @@ from typing import Any, Callable
 import numpy as np
 import pandas as pd
 
-INPUTS = ("mkt", "rf", "mkt_excess")
+INPUTS = ("mkt", "rf", "mkt_excess", "smb", "hml", "mom",
+          "trading_day_of_month", "trading_days_left_in_month", "month_of_year", "day_of_week")
+FACTOR_INPUTS = {"smb": "SMB", "hml": "HML", "mom": "Mom"}
+
+
+def _calendar(index: pd.DatetimeIndex) -> dict[str, pd.Series]:
+    """Calendar inputs. They use the trading calendar, which is published in advance."""
+    month = index.to_period("M")
+    pos = pd.Series(1, index=index).groupby(month).cumsum()
+    size = pd.Series(1, index=index).groupby(month).transform("sum")
+    return {"trading_day_of_month": pos.astype(float),
+            "trading_days_left_in_month": (size - pos).astype(float),
+            "month_of_year": pd.Series(index.month, index=index, dtype=float),
+            "day_of_week": pd.Series(index.day_of_week, index=index, dtype=float)}
 MAX_NODES = 60
 MAX_WINDOW = {"D": 2520, "M": 240}       # ten years either way
 
@@ -190,7 +203,8 @@ def _apply(op: str, a: list[Any]) -> pd.Series:
     raise ProgramError(f"unknown op {op!r}")      # pragma: no cover  (checked before)
 
 
-def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series) -> pd.Series:
+def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series,
+             factors: pd.DataFrame | None = None) -> pd.Series:
     """Run a program on daily data and return the daily target weight."""
     if not isinstance(program, dict) or not program:
         raise ProgramError("program must be a non-empty object of node_name: [op, args...]")
@@ -199,7 +213,10 @@ def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series) -> pd.Seri
     if "weight" not in program:
         raise ProgramError("program needs a node named 'weight'")
     env: dict[str, pd.Series] = {"mkt": mkt.astype(float), "rf": rf.astype(float),
-                                 "mkt_excess": (mkt - rf).astype(float)}
+                                 "mkt_excess": (mkt - rf).astype(float), **_calendar(mkt.index)}
+    for name, col in FACTOR_INPUTS.items():
+        if factors is not None and col in factors:
+            env[name] = factors[col].reindex(mkt.index).astype(float)
     grid: dict[str, str] = {k: "D" for k in env}
     for name, node in program.items():
         if not isinstance(name, str) or not name.replace("_", "").isalnum() or name in INPUTS:
@@ -260,7 +277,12 @@ def docs() -> dict[str, Any]:
     return {
         "how": __doc__.strip(),
         "inputs": {"mkt": "daily market total return", "rf": "daily T-bill return",
-                   "mkt_excess": "mkt - rf"},
+                   "mkt_excess": "mkt - rf",
+                   "smb": "daily size factor return (signal only; not tradable here)",
+                   "hml": "daily value factor return (signal only)", "mom": "daily momentum factor return (signal only)",
+                   "trading_day_of_month": "1 on the month's first trading day, 2 on the second, ...",
+                   "trading_days_left_in_month": "0 on the month's last trading day, 1 the day before, ...",
+                   "month_of_year": "1 to 12", "day_of_week": "0 Monday to 4 Friday"},
         "ops": {k: {"args": v.args, "doc": v.doc, "grid": v.grid} for k, v in OPS.items()},
         "arg_kinds": {"s": "node or input name", "x": "node name or number", "n": "whole number >= 1",
                       "f": "number"},

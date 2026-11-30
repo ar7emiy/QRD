@@ -10,6 +10,8 @@ roles:
   spec_writer: gemini-3.8-flash
   skeptic: gpt-6.1-terra          # cheapest model passing the eval (2026-11-29: 6/8 caught, 0/4 false, $0.079)
   lab: gemini-3.5-flash-lite
+  scout: gemini-3.8-flash          # reads abstracts and open papers; long context, low price
+  research_lead: gemini-3.8-flash  # chooses among a few tools; cheap is enough
 
 # Candidates compared on the Skeptic test set (evals). Expensive flagships are excluded
 # to stay inside the budget; add them later if no candidate clears the bar.

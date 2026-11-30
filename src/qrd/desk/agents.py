@@ -40,6 +40,8 @@ from qrd.settings import Settings
 
 MAX_ROUNDS = 3
 APPROVAL_NOTE = "auto-approved: owner pre-approved the first end-to-end run (2026-11-29)"
+AUTONOMOUS_APPROVAL = ("auto-approved: owner's standing approval for autonomous research runs within "
+                       "the budget cap (2026-11-30)")
 
 
 def _event(agent: BaseAgent, ctx: InvocationContext, text: str | None = None, *,
@@ -114,6 +116,9 @@ class SpecCheck(BaseAgent):
         try:
             spec = StudySpec.model_validate(extract_json(raw))
             errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
+            want = ctx.session.state.get("expected_idea_id")
+            if want and spec.idea_id != want:
+                errors.append(f"idea_id: must be {want!r}, the id this idea has in the research queue")
             if self.ledger is not None:
                 # Versions count tested designs, which only the ledger knows. Review drafts are not
                 # versions; in the first live run the writer bumped the version each round and then
@@ -188,8 +193,10 @@ class Freezer(BaseAgent):
             return
         spec = StudySpec.model_validate_json(st["spec_json"])
         self.ledger.freeze_spec(spec_hash=st["spec_hash"], run_id=st.get("run_id"), idea_id=spec.idea_id,
-                                version=spec.version, spec_json=st["spec_json"], approval=APPROVAL_NOTE)
-        self.ledger.log("spec_frozen", {"spec_hash": st["spec_hash"], "approval": APPROVAL_NOTE},
+                                version=spec.version, spec_json=st["spec_json"],
+                                approval=st.get("approval_note", APPROVAL_NOTE))
+        self.ledger.log("spec_frozen", {"spec_hash": st["spec_hash"],
+                                        "approval": st.get("approval_note", APPROVAL_NOTE)},
                         run_id=st.get("run_id"))
         yield _event(self, ctx, f"Spec frozen.\nspec_hash: {st['spec_hash']}", state={"frozen": True})
 
@@ -217,7 +224,11 @@ class Reporter(BaseAgent):
         path = report.write(self.settings, self.ledger, run_id=st["run_id"], state=dict(st),
                             lab_text=lab_text, lab_study_id=m.group(1) if m else None,
                             lab_verdict=m.group(2) if m else None)
-        yield _event(self, ctx, f"Report written: {path}", state={"report_path": str(path)})
+        out = {"report_path": str(path)}
+        row = self.ledger.latest_study_for_spec(st["spec_hash"]) if st.get("frozen") else None
+        if row:   # the verdict of record comes from the ledger, not from the lab's reply text
+            out.update(study_id=row["study_id"], verdict=row["verdict"])
+        yield _event(self, ctx, f"Report written: {path}", state=out)
 
 
 def build_desk(settings: Settings, ledger: Ledger) -> SequentialAgent:

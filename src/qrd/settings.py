@@ -29,6 +29,16 @@ class Settings:
     lab_card_url: str
     lab_public_url: str
     budget_usd: float | None  # overrides config/models.yaml when set
+    literature_mcp_url: str = "http://localhost:8103/mcp"
+    literature_mode: str = "live"   # live | cache (cache: never call arXiv, use what is stored)
+
+    @property
+    def literature_dir(self) -> Path:
+        return self.data_dir / "literature"
+
+    @property
+    def ideas_dir(self) -> Path:
+        return self.data_dir / "ideas"
 
     @property
     def ledger_path(self) -> Path:
@@ -63,7 +73,11 @@ def load() -> Settings:
                                     "http://localhost:8201/.well-known/agent-card.json"),
         lab_public_url=os.environ.get("QRD_LAB_PUBLIC_URL", "http://localhost:8201"),
         budget_usd=float(budget) if budget else None,
+        literature_mcp_url=os.environ.get("QRD_LITERATURE_MCP_URL", "http://localhost:8103/mcp"),
+        literature_mode=os.environ.get("QRD_LITERATURE_MODE", "live"),
     )
-    for d in (s.data_dir, s.results_dir, s.datasets_dir):
+    if s.literature_mode not in ("live", "cache"):
+        raise ValueError("QRD_LITERATURE_MODE must be live or cache")
+    for d in (s.data_dir, s.results_dir, s.datasets_dir, s.literature_dir, s.ideas_dir):
         d.mkdir(parents=True, exist_ok=True)
     return s

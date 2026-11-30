@@ -45,14 +45,15 @@ def time_series_momentum(mkt: pd.Series, params: dict) -> pd.Series:
     return (trailing > 0).astype(float).where(trailing.notna())
 
 
-def composite(mkt: pd.Series, params: dict, rf: pd.Series | None = None) -> pd.Series:
+def composite(mkt: pd.Series, params: dict, rf: pd.Series | None = None,
+              factors: pd.DataFrame | None = None) -> pd.Series:
     """A strategy written as a program of building blocks (see qrd.quant.blocks)."""
     from qrd.quant import blocks
     if set(params) != {"program"}:
         raise ValueError("composite trials take exactly one parameter: program")
     if rf is None:
         rf = pd.Series(0.0, index=mkt.index)
-    return blocks.evaluate(params["program"], mkt, rf)
+    return blocks.evaluate(params["program"], mkt, rf, factors)
 
 
 def buy_and_hold(mkt: pd.Series, params: dict) -> pd.Series:
@@ -85,9 +86,10 @@ FAMILY_DOCS: dict[str, dict[str, Any]] = {
 }
 
 
-def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = None) -> pd.Series:
+def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = None,
+            factors: pd.DataFrame | None = None) -> pd.Series:
     if family not in FAMILIES:
         raise ValueError(f"Unknown family {family!r}")
     if family == "composite":
-        return composite(mkt, params, rf)
+        return composite(mkt, params, rf, factors)
     return FAMILIES[family](mkt, params)

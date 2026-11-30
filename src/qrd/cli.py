@@ -4,6 +4,9 @@ qrd smoke                 one tiny call per provider; proves keys, routing and c
 qrd eval-skeptic [--models a,b]   run the Skeptic test set and compare models
 qrd run ideas/<brief>.md  full pipeline: spec loop -> freeze -> lab (A2A) -> report
 qrd costs                 total model spend recorded in the ledger
+qrd scout [--want 3]      Scout searches recent papers and queues testable ideas
+qrd research [--target 3] Research Lead scouts and tests until it has that many new verdicts
+qrd queue [--status s]    show the research queue
 """
 from __future__ import annotations
 
@@ -15,9 +18,6 @@ import sys
 import time
 import uuid
 
-from google.adk.apps import App
-from google.adk.runners import Runner
-from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 from qrd.ledger import Ledger, now
@@ -26,30 +26,7 @@ from qrd.llm.guard import SpendGuard
 from qrd.settings import load
 
 
-async def _run_agent(settings, ledger, agent, state: dict, message: str, verbose: bool = True,
-                     budget: float | None = None) -> dict:
-    runner = Runner(app=App(name="qrd", root_agent=agent,
-                            plugins=[SpendGuard(settings, ledger, budget_usd=budget)]),
-                    session_service=InMemorySessionService())
-    session = await runner.session_service.create_session(app_name="qrd", user_id="owner", state=state)
-    try:
-        async for ev in runner.run_async(user_id="owner", session_id=session.id,
-                                         new_message=types.Content(role="user", parts=[types.Part(text=message)])):
-            if verbose and ev.content and ev.content.parts and not ev.partial:
-                text = " ".join(p.text for p in ev.content.parts if p.text and not p.thought)
-                calls = [p.function_call.name for p in ev.content.parts if p.function_call]
-                if calls:
-                    print(f"[{ev.author}] tool call: {', '.join(calls)}", flush=True)
-                elif text and ev.author not in ("spec_writer", "skeptic"):
-                    print(f"[{ev.author}] {text[:400]}", flush=True)
-                elif text:
-                    print(f"[{ev.author}] replied ({len(text)} chars)", flush=True)
-            if ev.error_message:
-                print(f"[{ev.author}] ERROR {ev.error_code}: {ev.error_message}", flush=True)
-        final = await runner.session_service.get_session(app_name="qrd", user_id="owner", session_id=session.id)
-        return dict(final.state)
-    finally:
-        await runner.close()
+from qrd.runtime import run_agent as _run_agent  # noqa: E402  (shared runner)
 
 
 def cmd_smoke(args) -> int:
@@ -159,7 +136,7 @@ def cmd_eval_skeptic(args) -> int:
 
 
 def cmd_run(args) -> int:
-    from qrd.desk.agents import build_desk
+    from qrd.runtime import run_desk
     s = load()
     ledger = Ledger(s.ledger_path)
     if s.model_mode != "replay":
@@ -167,17 +144,50 @@ def cmd_run(args) -> int:
         if missing := router.missing_keys(need):
             print("Missing API keys in .env: " + ", ".join(missing))
             return 2
-    brief = open(args.brief, encoding="utf-8").read()
-    run_id = args.run_id or f"run-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:4]}"
-    state = {"run_id": run_id, "brief": brief, "today": str(date.today()), "started_at": now(), "round": 0}
-    ledger.log("run_started", {"brief": args.brief, "model_mode": s.model_mode, "data_mode": s.data_mode,
-                               "models": {r: router.model_for_role(r) for r in ("spec_writer", "skeptic", "lab")}},
-               run_id=run_id)
-    t = time.time()
-    final = asyncio.run(_run_agent(s, ledger, build_desk(s, ledger), state, "Research this idea."))
-    ledger.log("run_finished", {"seconds": round(time.time() - t, 1)}, run_id=run_id)
-    print(f"\nRun {run_id} finished in {time.time() - t:.0f}s. Report: {final.get('report_path')}")
+    if args.idea:
+        idea = ledger.get_idea(args.idea)
+        if idea is None:
+            print(f"No idea {args.idea!r} in the research queue")
+            return 2
+        brief, label, expected = idea["brief"], f"queue:{args.idea}", args.idea
+    else:
+        brief, label, expected = open(args.brief, encoding="utf-8").read(), args.brief, None
+    final = asyncio.run(run_desk(s, ledger, brief, label=label, expected_idea_id=expected))
+    print(f"\nRun {final['run_id']} finished in {final['seconds']:.0f}s. Report: {final.get('report_path')}")
     return 0 if final.get("report_path") else 1
+
+
+def cmd_scout(args) -> int:
+    from qrd.research.scout import run_scout
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    if s.model_mode != "replay" and (missing := router.missing_keys([router.model_for_role("scout")])):
+        print("Missing API keys in .env: " + ", ".join(missing))
+        return 2
+    out = asyncio.run(run_scout(s, ledger, want=args.want))
+    print(json.dumps(out, indent=1))
+    return 0 if out["queued"] else 1
+
+
+def cmd_research(args) -> int:
+    from qrd.research.lead import run_research
+    s = load()
+    ledger = Ledger(s.ledger_path)
+    roles = ("research_lead", "scout", "spec_writer", "skeptic")
+    if s.model_mode != "replay" and (missing := router.missing_keys([router.model_for_role(r) for r in roles])):
+        print("Missing API keys in .env: " + ", ".join(missing))
+        return 2
+    out = asyncio.run(run_research(s, ledger, target=args.target))
+    print(json.dumps(out, indent=1))
+    return 0 if len(out["tested"]) >= args.target else 1
+
+
+def cmd_queue(args) -> int:
+    s = load()
+    for i in Ledger(s.ledger_path).ideas(args.status):
+        print(f"{i['status']:8s} {i['score'] or 0:.2f} {i['published'] or '':10s} {i['idea_id']:40s} "
+              f"{(i['verdict'] or ''):10s} {i['title'][:60]}")
+    return 0
 
 
 def cmd_make_scripted(args) -> int:
@@ -199,8 +209,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("smoke"); a.add_argument("--models"); a.set_defaults(fn=cmd_smoke)
     a = sub.add_parser("eval-skeptic"); a.add_argument("--models"); a.set_defaults(fn=cmd_eval_skeptic)
-    a = sub.add_parser("run"); a.add_argument("brief"); a.add_argument("--run-id"); a.set_defaults(fn=cmd_run)
+    a = sub.add_parser("run"); a.add_argument("brief", nargs="?"); a.add_argument("--idea"); a.set_defaults(fn=cmd_run)
     a = sub.add_parser("costs"); a.set_defaults(fn=cmd_costs)
+    a = sub.add_parser("scout"); a.add_argument("--want", type=int, default=3); a.set_defaults(fn=cmd_scout)
+    a = sub.add_parser("research"); a.add_argument("--target", type=int, default=3); a.set_defaults(fn=cmd_research)
+    a = sub.add_parser("queue"); a.add_argument("--status"); a.set_defaults(fn=cmd_queue)
     a = sub.add_parser("make-scripted"); a.set_defaults(fn=cmd_make_scripted)
     args = p.parse_args(argv)
     return args.fn(args)

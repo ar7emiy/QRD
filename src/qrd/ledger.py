@@ -31,6 +31,11 @@ CREATE TABLE IF NOT EXISTS studies (
   study_id TEXT PRIMARY KEY, at TEXT NOT NULL, spec_hash TEXT NOT NULL, idea_id TEXT NOT NULL,
   data_mode TEXT NOT NULL, dataset_sha256 TEXT, verdict TEXT NOT NULL, result_path TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ideas (
+  idea_id TEXT PRIMARY KEY, at TEXT NOT NULL, source TEXT NOT NULL, source_id TEXT NOT NULL,
+  title TEXT NOT NULL, url TEXT, published TEXT, status TEXT NOT NULL, score REAL,
+  brief TEXT NOT NULL, reason TEXT, run_id TEXT, verdict TEXT, updated TEXT
+);
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY, at TEXT NOT NULL, run_id TEXT, kind TEXT NOT NULL, payload TEXT NOT NULL
 );
@@ -128,6 +133,48 @@ class Ledger:
         with self._conn() as c:
             return c.execute("SELECT COUNT(DISTINCT spec_hash) FROM studies WHERE idea_id = ?",
                              (idea_id,)).fetchone()[0]
+
+    # -- idea queue ---------------------------------------------------------------
+    IDEA_STATUSES = ("queued", "running", "tested", "skipped", "failed")
+
+    def add_idea(self, *, idea_id: str, source: str, source_id: str, title: str, url: str | None,
+                 published: str | None, score: float | None, brief: str, reason: str = "") -> bool:
+        """Queue an idea. Returns False if this idea or this source paper is already known."""
+        with self._conn() as c:
+            if c.execute("SELECT 1 FROM ideas WHERE idea_id = ? OR (source = ? AND source_id = ?)",
+                         (idea_id, source, source_id)).fetchone():
+                return False
+            c.execute("INSERT INTO ideas (idea_id, at, source, source_id, title, url, published, status,"
+                      " score, brief, reason, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                      (idea_id, now(), source, source_id, title, url, published, "queued", score, brief,
+                       reason, now()))
+            return True
+
+    def get_idea(self, idea_id: str) -> dict | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM ideas WHERE idea_id = ?", (idea_id,)).fetchone()
+            return dict(row) if row else None
+
+    def ideas(self, status: str | None = None) -> list[dict]:
+        with self._conn() as c:
+            q = "SELECT * FROM ideas" + (" WHERE status = ?" if status else "") + " ORDER BY score DESC, at"
+            return [dict(r) for r in c.execute(q, (status,) if status else ())]
+
+    def source_known(self, source: str, source_id: str) -> bool:
+        with self._conn() as c:
+            return c.execute("SELECT 1 FROM ideas WHERE source = ? AND source_id = ?",
+                             (source, source_id)).fetchone() is not None
+
+    def update_idea(self, idea_id: str, **fields) -> None:
+        allowed = {"status", "reason", "run_id", "verdict", "score"}
+        if not fields or set(fields) - allowed:
+            raise ValueError(f"can only update {sorted(allowed)}")
+        if "status" in fields and fields["status"] not in self.IDEA_STATUSES:
+            raise ValueError(f"status must be one of {self.IDEA_STATUSES}")
+        cols = ", ".join(f"{k} = ?" for k in fields)
+        with self._conn() as c:
+            c.execute(f"UPDATE ideas SET {cols}, updated = ? WHERE idea_id = ?",
+                      (*fields.values(), now(), idea_id))
 
     def latest_study_for_spec(self, spec_hash: str) -> dict | None:
         with self._conn() as c:
