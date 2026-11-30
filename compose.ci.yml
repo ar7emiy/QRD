@@ -1,0 +1,12 @@
+# CI overlay (on top of compose.offline.yml): skips the studio so CI does not build the large
+# video image. The studio is tested by unit tests and by the local acceptance run.
+services:
+  desk:
+    environment:
+      QRD_STUDIO_CARD_URL: ""
+    depends_on: !override
+      lab: {condition: service_healthy}
+      data-mcp: {condition: service_started}
+      literature-mcp: {condition: service_started}
+  studio:
+    profiles: ["video"]       # not started unless asked for
