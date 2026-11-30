@@ -9,6 +9,7 @@ The same manifests as the local cluster, with the `gke` overlay: images from Art
 ```powershell
 winget install --id Google.CloudSDK -e      # the gcloud CLI (you accept Google's terms)
 gcloud auth login                           # sign in in your browser
+gcloud components install gke-gcloud-auth-plugin   # kubectl uses it to sign in to GKE
 ```
 
 ## Steps

@@ -18,7 +18,9 @@ param(
     [switch]$Gke,
     [string]$Project = ""
 )
-$ErrorActionPreference = "Stop"
+# Continue, not Stop: Windows PowerShell 5.1 turns any redirected stderr from docker or kubectl into a
+# terminating error under Stop. Exit codes are checked explicitly where they matter.
+$ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $results = [ordered]@{}

@@ -136,3 +136,21 @@ number checked against the study, charts drawn from the data, narration about 1.
 desk run plus videos completed as a Job (that was the accidental live run).
 
 **Auth.** A per-environment service token on every MCP and A2A service; agent cards stay public.
+
+**Official run, second try.** Fresh project `qrd-official`, recorded: 2 Scout runs, 14 papers read, 4 ideas
+queued, 3 verdicts (all reject), $1.43, about 25 minutes. One explainer was missing: the studio's checker
+rejected three correct drafts ("two-hundred" read as 102, "0.786 across 4 trials" read as a trial count,
+a value stored with 4 decimals missing from the whitelist). Fixed with tests in both directions; the
+explainer re-made.
+
+**Publication check false positive.** The scope name `desk-ewma-trend-following-us-market` contains
+`sk-` followed by 20+ characters, the shape of an OpenAI key. The pattern now requires a word boundary.
+
+**Windows PowerShell 5.1 and `Stop`.** Under `$ErrorActionPreference = "Stop"`, any redirected stderr
+from docker or kubectl becomes a terminating error, so the acceptance script died at its second step.
+The scripts now use `Continue` and check exit codes.
+
+**GKE.** New project billed to the owner's chosen account, $10 budget alert, images in Artifact
+Registry, Autopilot cluster. kubectl could not authenticate until `gke-gcloud-auth-plugin` was installed;
+the winget-installed CLI refuses component installs non-interactively until `CLOUDSDK_PYTHON` points at
+a copy of its bundled Python (`gcloud components copy-bundled-python`).

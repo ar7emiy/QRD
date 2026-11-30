@@ -4,7 +4,8 @@ QRD on Google Kubernetes Engine (Autopilot), step by step. Every step prints wha
 Before the first run (you, once):
   winget install --id Google.CloudSDK -e      install the gcloud CLI (accepts Google's terms)
   gcloud auth login                           sign in (opens a browser)
-  gcloud auth application-default login       not needed by QRD; skip
+  gcloud components install gke-gcloud-auth-plugin   kubectl needs it to talk to GKE (if it refuses to run
+                                              non-interactively, follow the CLOUDSDK_PYTHON hint it prints)
 
 Then:
   .\scripts\gke.ps1 setup   -Project <id>     enable APIs, Artifact Registry repo, $10 budget alert
@@ -22,7 +23,9 @@ param(
     [string]$Cluster = "qrd",
     [int]$BudgetUsd = 10
 )
-$ErrorActionPreference = "Stop"
+# Continue, not Stop: Windows PowerShell 5.1 turns any redirected stderr from docker or kubectl into a
+# terminating error under Stop. Exit codes are checked explicitly where they matter.
+$ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $registry = "$Region-docker.pkg.dev/$Project/qrd"
