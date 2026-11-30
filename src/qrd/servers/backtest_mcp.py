@@ -17,7 +17,7 @@ from qrd.contracts import StudySpec, code_checks
 from qrd.data import datasets
 from qrd.hashing import digest
 from qrd.ledger import Ledger
-from qrd.quant import strategies, study
+from qrd.quant import blocks, strategies, study
 from qrd.quant.gate import load_gate
 from qrd.servers.common import transport_security
 from qrd.settings import load
@@ -29,7 +29,7 @@ server = MCPServer(name="qrd-backtest", instructions="Deterministic validation a
 def list_strategy_families() -> dict:
     """Strategy families, their parameters and the engine's fixed rules."""
     s = load()
-    return {"families": strategies.FAMILY_DOCS,
+    return {"families": strategies.FAMILY_DOCS, "building_blocks": blocks.docs(),
             "engine_rules": {"execution": "signal at close t, trade at close t+lag, lag >= 1",
                              "weights": "between 0 and max_weight <= 1; no leverage, no shorting",
                              "cash": "uninvested capital earns the risk-free rate",
@@ -49,7 +49,10 @@ def validate_spec(spec_json: str) -> dict:
         problems.append(f"unknown dataset {spec.implementation.dataset}")
     for name, params in spec.implementation.trials.items():
         try:
-            strategies.weights(spec.implementation.family, datasets.synthetic_market(years=3)["mkt"], params)
+            probe = datasets.synthetic_market(years=40 if spec.implementation.family == "composite" else 3)
+            w = strategies.weights(spec.implementation.family, probe["mkt"], params, probe["rf"])
+            if spec.implementation.family == "composite" and w.notna().sum() == 0:
+                problems.append(f"trial {name}: the program never produces a weight on 40 years of test data")
         except ValueError as e:
             problems.append(f"trial {name}: {e}")
     return {"valid": not problems, "errors": problems, "spec_hash": digest(spec) if not problems else None}

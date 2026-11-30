@@ -8,7 +8,7 @@ any model writing executable code.
 from __future__ import annotations
 
 from datetime import date
-from typing import Any, Literal
+from typing import Optional, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
@@ -25,7 +25,7 @@ class DataRequirement(Contract):
     missing_data_action: Literal["skip_signal", "freeze_new_risk", "exit_under_existing_plan"]
 
 
-StrategyFamily = Literal["volatility_managed", "time_series_momentum", "buy_and_hold"]
+StrategyFamily = Literal["volatility_managed", "time_series_momentum", "buy_and_hold", "composite"]
 Rebalance = Literal["daily", "weekly", "monthly"]
 
 
@@ -55,6 +55,9 @@ class ResearchIdea(Contract):
     economic_mechanism: str = Field(min_length=30)
     falsification: list[str] = Field(min_length=1)
     source_urls: list[HttpUrl] = Field(min_length=1)
+    publication_date: Optional[date] = Field(
+        default=None, description="When the source first became public (working paper or journal); "
+                                  "used to report results before and after publication separately")
     universe: list[str] = Field(min_length=1, max_length=50)
     data_requirements: list[DataRequirement] = Field(min_length=1)
     signal_rule: str = Field(min_length=20)

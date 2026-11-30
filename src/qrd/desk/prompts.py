@@ -23,6 +23,10 @@ State availability and revision rules honestly, copying what `describe_dataset` 
 data point-in-time unless it says so. Use version 1 unless code checks name another number: review
 rounds are drafts, not versions, and trials exist only if they were run.
 Call it a replication only if the engine's rule matches the paper's; otherwise say how it differs.
+Use a fixed family only when it matches the paper's rule exactly. Otherwise use family "composite" and
+write the rule as a program from `building_blocks` (in `list_strategy_families`): each trial is
+{"program": {...}}, built only from the listed operations, with the final node named "weight".
+Set publication_date to when the source first became public, if the brief gives it.
 
 Research brief:
 {brief}
@@ -48,6 +52,8 @@ Check at least:
 - Benchmarks: is the comparison able to separate skill from simply owning the asset or exposure?
 - Costs and turnover realism; leverage, shorting or instruments the account cannot hold.
 - Falsifiability and whether the economic mechanism actually implies the rule.
+- For a "composite" program: does it compute exactly the rule the text and the source describe
+  (signals, states, estimates, the final weight)? A program that silently differs from the text is a flaw.
 
 Severity:
 - blocking: the backtest would be invalid or misleading whatever the result. Must be fixed.

@@ -19,8 +19,10 @@ def _default(v: Any):
 
 
 def canonical_json(value: Any) -> str:
+    # Empty optional fields are left out, so adding an optional field to a contract does not
+    # change the hash of any spec frozen before the field existed.
     if hasattr(value, "model_dump"):
-        value = value.model_dump(mode="json")
+        value = value.model_dump(mode="json", exclude_none=True)
     return json.dumps(value, sort_keys=True, separators=(",", ":"), default=_default)
 
 

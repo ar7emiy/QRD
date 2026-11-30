@@ -106,7 +106,25 @@ def write(settings: Settings, ledger: Ledger, *, run_id: str, state: dict, lab_t
               f"Factor attribution (in-sample, HAC t-stats): alpha {m['alpha_annual']:.4f}/yr "
               f"(t = {m['alpha_t']:.2f}); betas " +
               ", ".join(f"{k} {a['coef'][k]:.2f}" for k in a["coef"] if k != "alpha") + "."]
-        L += [f"Deflated Sharpe {m['dsr']:.3f}; probabilistic Sharpe vs zero {m['psr_vs_zero']:.3f}.", ""]
+        L += [f"Deflated Sharpe {m['dsr']:.3f}; probabilistic Sharpe vs zero {m['psr_vs_zero']:.3f}."]
+        if m.get("lookahead_checks"):
+            L.append(f"Look-ahead test: passed {m['lookahead_checks']} checks (every trial, three cut points).")
+        L.append("")
+        pub = result.get("publication_split")
+        if pub:
+            def row(label, d):
+                if not d:
+                    return f"| {label} | - | - | - |"
+                f2 = lambda x: "-" if x is None else f"{x:.2f}"
+                return f"| {label} | {d.get('years', 0):.1f} | {f2(d.get('sharpe_annual'))} | {f2(d.get('max_drawdown'))} |"
+            L += ["## Before and after publication (diagnostic, not part of the verdict)", "",
+                  f"Source first public: {pub['date']}. The period after publication overlaps the holdout.", "",
+                  "| Period (primary trial) | Years | Sharpe | Max DD |", "|---|---|---|---|",
+                  row("Before publication", pub["before"]), row("After publication", pub["after"])]
+            if pub.get("buy_and_hold_after"):
+                b = pub["buy_and_hold_after"]
+                L.append(f"| Buy and hold, after publication | - | {b.get('sharpe_annual') or 0:.2f} | {b.get('max_drawdown') or 0:.2f} |")
+            L.append("")
 
     L += ["## Model calls", "", "| Agent | Model | Mode | In tokens | Out tokens | Cost $ | OK |",
           "|---|---|---|---|---|---|---|"]

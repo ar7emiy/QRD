@@ -45,6 +45,16 @@ def time_series_momentum(mkt: pd.Series, params: dict) -> pd.Series:
     return (trailing > 0).astype(float).where(trailing.notna())
 
 
+def composite(mkt: pd.Series, params: dict, rf: pd.Series | None = None) -> pd.Series:
+    """A strategy written as a program of building blocks (see qrd.quant.blocks)."""
+    from qrd.quant import blocks
+    if set(params) != {"program"}:
+        raise ValueError("composite trials take exactly one parameter: program")
+    if rf is None:
+        rf = pd.Series(0.0, index=mkt.index)
+    return blocks.evaluate(params["program"], mkt, rf)
+
+
 def buy_and_hold(mkt: pd.Series, params: dict) -> pd.Series:
     if params:
         raise ValueError("buy_and_hold takes no parameters")
@@ -55,6 +65,7 @@ FAMILIES: dict[str, Callable[[pd.Series, dict], pd.Series]] = {
     "volatility_managed": volatility_managed,
     "time_series_momentum": time_series_momentum,
     "buy_and_hold": buy_and_hold,
+    "composite": composite,
 }
 
 FAMILY_DOCS: dict[str, dict[str, Any]] = {
@@ -67,10 +78,16 @@ FAMILY_DOCS: dict[str, dict[str, Any]] = {
         "params": {"lookback_days": "int 20-504"}, "warmup_days": "lookback_days"},
     "buy_and_hold": {"doc": buy_and_hold.__doc__ or "Always fully invested.", "params": {},
                      "warmup_days": "0"},
+    "composite": {"doc": "Write the rule as a program of building blocks when no fixed family "
+                         "matches the paper. Use the fixed families when one matches exactly.",
+                  "params": {"program": "object of node_name: [op, args...]; see building_blocks"},
+                  "warmup_days": "whatever the program's windows need; data from 1926 is available"},
 }
 
 
-def weights(family: str, mkt: pd.Series, params: dict) -> pd.Series:
+def weights(family: str, mkt: pd.Series, params: dict, rf: pd.Series | None = None) -> pd.Series:
     if family not in FAMILIES:
         raise ValueError(f"Unknown family {family!r}")
+    if family == "composite":
+        return composite(mkt, params, rf)
     return FAMILIES[family](mkt, params)

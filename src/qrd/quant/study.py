@@ -41,7 +41,14 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
     sim = dict(lag=impl.execution_lag_days, cost_bps=impl.cost_bps, rebalance=impl.rebalance,
                max_weight=impl.max_weight)
 
-    targets = {name: strategies.weights(impl.family, mkt, params) for name, params in impl.trials.items()}
+    targets = {name: strategies.weights(impl.family, mkt, params, rf) for name, params in impl.trials.items()}
+    # Second line of defence against look-ahead: every trial must ignore future returns.
+    cuts = [int(len(f) * q) for q in (0.4, 0.7, 0.9)]
+    for name, params in impl.trials.items():
+        bad = [c for c in cuts if not perturbation_check(impl.family, params, mkt, c, rf)]
+        if bad:
+            raise ValueError(f"trial {name} failed the look-ahead test: its signals up to day {bad[0]} "
+                             "change when later returns change")
     # Evaluate only once every trial has a live signal that has reached the book.
     ready = max(t.first_valid_index() for t in targets.values() if t.first_valid_index() is not None)
     pos = f.index.get_loc(ready) + impl.execution_lag_days + 1
@@ -80,9 +87,21 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
         "holdout_exposure_matched_sharpe_annual":
             _diag(benches["exposure_matched"]["excess"][benches["exposure_matched"].index >= split])["sharpe_annual"],
         "holdout_years": float((window >= split).sum() / 252),
-        "pbo": pbo, "selection": "predeclared",
+        "pbo": pbo, "selection": "predeclared", "lookahead_checks": len(cuts) * len(impl.trials),
     }
     gate = evaluate(metrics, gate_cfg)
+
+    publication = None
+    if spec.publication_date is not None:
+        pub = pd.Timestamp(spec.publication_date)
+        ex = primary["excess"]
+        before, after = ex[ex.index < pub], ex[ex.index >= pub]
+        bh = benches["buy_and_hold"]["excess"]
+        publication = {
+            "date": str(pub.date()), "note": "diagnostic only, not part of the verdict",
+            "before": {**_diag(before), "years": len(before) / 252},
+            "after": {**_diag(after), "years": len(after) / 252} if len(after) else None,
+            "buy_and_hold_after": _diag(bh[bh.index >= pub]) if len(after) else None}
 
     design = {"spec_idea": spec.idea_id, "spec_version": spec.version, "dataset": dataset.name,
               "dataset_mode": dataset.mode, "dataset_sha256": dataset.sha256,
@@ -102,23 +121,27 @@ def run(spec: StudySpec, dataset: Dataset, gate_cfg: dict, prior_trial_sharpes: 
                    for n, s in zip(ins, trial_srs)],
         "benchmarks": {n: {"in_sample": _diag(b["excess"][b.index < split]),
                            "holdout": _diag(b["excess"][b.index >= split])} for n, b in benches.items()},
-        "avg_weight": avg_w,
+        "avg_weight": avg_w, "publication_split": publication,
         "annual_turnover": float(primary["turnover"].sum() / (len(window) / 252)),
         "curves": {"primary": _monthly_curve(primary["return"]),
                    "buy_and_hold": _monthly_curve(benches["buy_and_hold"]["return"]),
-                   "exposure_matched": _monthly_curve(benches["exposure_matched"]["return"])},
+                   "exposure_matched": _monthly_curve(benches["exposure_matched"]["return"]),
+                   # month-end weight actually held by the primary trial (for charts and videos)
+                   "primary_weight": {str(k.date()): round(float(x), 4) for k, x in
+                                      primary["weight"].resample("ME").last().items()}},
     }
 
 
-def perturbation_check(family: str, params: dict, mkt: pd.Series, cut: int) -> bool:
+def perturbation_check(family: str, params: dict, mkt: pd.Series, cut: int,
+                       rf: pd.Series | None = None) -> bool:
     """Signals decided at or before day ``cut`` must not change when later returns change.
 
     Later returns are negated and tripled, so any dependence on them shows up. The
     engine's own lag (tested separately) then keeps positions a further day behind.
     """
-    base = strategies.weights(family, mkt, params)
+    base = strategies.weights(family, mkt, params, rf)
     shocked = mkt.copy()
     shocked.iloc[cut + 1:] = -3 * mkt.iloc[cut + 1:]
-    alt = strategies.weights(family, shocked, params)
+    alt = strategies.weights(family, shocked, params, rf)
     a, b = base.iloc[: cut + 1].to_numpy(), alt.iloc[: cut + 1].to_numpy()
     return bool(np.array_equal(np.isnan(a), np.isnan(b)) and np.allclose(a[~np.isnan(a)], b[~np.isnan(b)]))

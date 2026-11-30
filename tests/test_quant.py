@@ -70,3 +70,13 @@ def test_prior_trials_lower_dsr(ds):
     crowded = study.run(spec, ds, gate, prior_trial_sharpes=list(np.linspace(-0.05, 0.05, 40)))["metrics"]
     assert crowded["trials_charged"] == len(spec.implementation.trials) + 40
     assert crowded["dsr"] <= alone
+
+
+def test_publication_split_and_weight_curve(ds):
+    spec = StudySpec.model_validate({**clean_spec(), "publication_date": "2010-06-30"})
+    result = study.run(spec, ds, load_gate(REPO_ROOT / "config"), prior_trial_sharpes=[])
+    pub = result["publication_split"]
+    assert pub["date"] == "2010-06-30" and pub["before"]["years"] > 5 and pub["after"]["years"] > 5
+    w = result["curves"]["primary_weight"]
+    assert len(w) > 100 and all(0 <= x <= 1 for x in w.values())
+    assert result["metrics"]["lookahead_checks"] == 3 * len(spec.implementation.trials)

@@ -39,12 +39,13 @@ only from earlier turning points, does better than a static 12-month trend rule.
   paper makes is part of the study.
 - Historical window from 1990 to the end of 2025; the prospective (paper-forward) period starts after
   today.
-- The engine does not yet report results before and after the publication date (September 2023)
-  separately; do not claim such a split.
+- First public: presented at the AEA meetings in January 2021, journal issue September 2023. Use
+  publication_date 2021-01-03 (the earlier date, so "after publication" is not overstated as unseen).
+  The report shows before and after that date as a diagnostic, not part of the verdict.
 
 **What would count against it:** no factor-adjusted alpha; no improvement over a constant portfolio
 with the same average exposure; the dynamic rule not beating the static 12-month rule; or the effect
 disappearing after costs or in the holdout.
 
-**Engine work needed first:** a `dynamic_trend` strategy family implementing the rule above, with
-the same look-ahead test every family must pass.
+**Implementation:** write the rule as a `composite` program of building blocks (no fixed family matches it),
+which passes the same look-ahead test as every strategy.
