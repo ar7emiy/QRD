@@ -119,3 +119,19 @@ def test_spec_check_enforces_version_from_ledger(tmp_path):
     st = asyncio.run(check(changed))                                 # new design still claiming v1
     assert not st["spec_valid"] and "version: must be 2" in st["spec_errors"][-1]
     assert asyncio.run(check({**changed, "version": 2}))["spec_valid"]
+
+
+def test_prior_trials_count_each_spec_trial_once(tmp_path):
+    ledger = Ledger(tmp_path / "l.sqlite")
+    def study(sid, spec, mode, sharpes):
+        ledger.record_study(study_id=sid, spec_hash=spec, idea_id="idea", data_mode=mode, dataset_sha256=None,
+                            verdict="reject", result_path="x",
+                            trials=[{"name": f"t{i}", "params": {}, "sharpe_per_period": s, "is_primary": i == 0}
+                                    for i, s in enumerate(sharpes)])
+    study("a1", "specA", "french", [0.01, 0.02, 0.03])
+    study("a2", "specA", "french", [0.01, 0.02, 0.03])        # replay of the same frozen spec
+    study("a3", "specA", "french", [0.01, 0.02, 0.03])        # and another
+    study("syn", "specS", "synthetic", [0.5])                 # a synthetic test of the same idea
+    assert sorted(ledger.prior_trial_sharpes("idea", "specB", data_mode="french")) == [0.01, 0.02, 0.03]
+    assert len(ledger.prior_trial_sharpes("idea", "specB")) == 4
+    assert ledger.prior_trial_sharpes("idea", "specA", data_mode="french") == []   # never its own trials

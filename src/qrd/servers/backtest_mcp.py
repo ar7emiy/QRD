@@ -68,7 +68,7 @@ def run_study(spec_hash: str) -> dict:
         return {"error": "Stored spec does not match its hash; refusing to run"}
     ds = datasets.load(spec.implementation.dataset, s.datasets_dir, s.data_mode)
     result = study.run(spec, ds, load_gate(s.config_dir),
-                       ledger.prior_trial_sharpes(spec.idea_id, exclude_spec=spec_hash))
+                       ledger.prior_trial_sharpes(spec.idea_id, exclude_spec=spec_hash, data_mode=ds.mode))
     study_id = f"{spec.idea_id}-{uuid.uuid4().hex[:8]}"
     result.update({"study_id": study_id, "spec_hash": spec_hash})
     path = s.results_dir / f"{study_id}.json"

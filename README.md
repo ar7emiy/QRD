@@ -153,7 +153,8 @@ sound spec, so these cases are no longer unseen.
 | Source | Use here |
 |---|---|
 | Kenneth R. French Data Library | Downloaded at run time for private research; copyrighted, never committed or republished |
-| FRED / ALFRED | Not used: its terms restrict use in connection with software or machine-learning development and caching |
+| FRED / ALFRED | Not used, not even as an aggregator: its terms restrict use in connection with software or machine-learning development and caching |
+| Primary US agencies (BLS, BEA, Federal Reserve Board, Treasury, Census) | The source for any macro data: pulled directly from the issuing agency. Each agency's terms are checked before first use. Point-in-time values must come from the agency's own release archives, because later revisions replace history |
 | Broker or platform market data | Not used in the public repo |
 
 Results built on licensed data stay private unless the rights allow sharing.

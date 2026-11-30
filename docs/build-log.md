@@ -17,7 +17,9 @@ Source material for the build video. Every entry should trace to a commit, a tes
 - Models are chosen per role from `config/models.yaml`; the Skeptic is chosen by a 12-case test set.
 - Spend guard reserves worst-case cost before each call (estimated prompt + 8,192 output tokens) and blocks
   calls that would cross the cap. Recorded cost ignores cache discounts, so it is an upper bound.
-- Ken French data downloaded at run time, never committed. FRED left out over its terms.
+- Ken French data downloaded at run time, never committed. FRED left out over its terms, including as
+  an aggregator: macro data comes straight from the issuing agency (BLS, BEA, Fed Board, Treasury,
+  Census), whose terms are checked one by one (owner decision, 2026-11-29).
 
 **Things that broke, and fixes**
 | Problem | Fix |

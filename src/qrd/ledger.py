@@ -89,12 +89,22 @@ class Ledger:
             row = c.execute("SELECT * FROM specs WHERE spec_hash = ?", (spec_hash,)).fetchone()
             return dict(row) if row else None
 
-    def prior_trial_sharpes(self, idea_id: str, exclude_spec: str) -> list[float]:
-        """Per-period Sharpes of every earlier trial of this idea: all of them count."""
+    def prior_trial_sharpes(self, idea_id: str, exclude_spec: str, data_mode: str | None = None) -> list[float]:
+        """Per-period Sharpes of every earlier trial of this idea: all of them count, each once.
+
+        Re-running a frozen spec (a replay, a reproduction) records its trials again; those are the
+        same trials, not new attempts, so each (spec, trial name) counts once, from its first run.
+        With ``data_mode``, only trials run on that kind of data count (synthetic tests do not
+        count against real-data studies).
+        """
+        sql = ("SELECT t.sharpe_per_period FROM trials t WHERE t.id IN ("
+               " SELECT MIN(t2.id) FROM trials t2 JOIN studies s ON s.study_id = t2.study_id"
+               " WHERE t2.idea_id = ? AND t2.spec_hash != ? AND t2.sharpe_per_period IS NOT NULL"
+               + (" AND s.data_mode = ?" if data_mode else "") +
+               " GROUP BY t2.spec_hash, t2.name)")
+        args = (idea_id, exclude_spec, data_mode) if data_mode else (idea_id, exclude_spec)
         with self._conn() as c:
-            rows = c.execute("SELECT sharpe_per_period FROM trials WHERE idea_id = ? AND spec_hash != ?"
-                             " AND sharpe_per_period IS NOT NULL", (idea_id, exclude_spec))
-            return [float(r[0]) for r in rows]
+            return [float(r[0]) for r in c.execute(sql, args)]
 
     def record_study(self, *, study_id: str, spec_hash: str, idea_id: str, data_mode: str,
                      dataset_sha256: str | None, verdict: str, result_path: str,
