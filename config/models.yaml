@@ -3,7 +3,7 @@
 # OpenAI: developers.openai.com/api/docs/pricing, Claude: Anthropic reference data 2026-11-03).
 # Cost tracking charges every prompt token at the full input price (cache discounts ignored),
 # so recorded cost is an upper bound. Re-check prices before trusting the numbers.
-budget_usd: 10.0            # hard cap across all runs, enforced before every call
+budget_usd: 25.0            # hard cap across all runs, enforced before every call
 max_output_tokens: 8192     # used to reserve worst-case cost before each call
 
 roles:
