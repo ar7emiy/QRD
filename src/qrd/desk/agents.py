@@ -137,7 +137,9 @@ class SpecCheck(BaseAgent):
             spec = StudySpec.model_validate(extract_json(raw))
             errors = code_checks(spec, date.fromisoformat(ctx.session.state["today"]))
             from qrd.quant.strategies import trial_problems
-            errors += trial_problems(spec.implementation.family, spec.implementation.trials)
+            # check the spec exactly as it will be stored and later run: canonical JSON, keys sorted
+            stored = StudySpec.model_validate_json(canonical_json(spec))
+            errors += trial_problems(stored.implementation.family, stored.implementation.trials)
             want = ctx.session.state.get("expected_idea_id")
             if want and spec.idea_id != want:
                 errors.append(f"idea_id: must be {want!r}, the id this idea has in the research queue")

@@ -203,6 +203,32 @@ def _apply(op: str, a: list[Any]) -> pd.Series:
     raise ProgramError(f"unknown op {op!r}")      # pragma: no cover  (checked before)
 
 
+def _dependency_order(program: dict[str, list]) -> list[tuple[str, list]]:
+    """Nodes in an order where every node comes after the nodes it uses.
+
+    Key order cannot be trusted: frozen specs are stored as canonical JSON with sorted keys, so a
+    program comes back alphabetised. (The first live research run froze two programs that then failed
+    in the backtest for exactly this reason.) Ties keep the written order; cycles are an error.
+    """
+    names = list(program)
+    deps = {n: {a for a in (program[n][1:] if isinstance(program[n], list) else [])
+                if isinstance(a, str) and a in program and a != n} for n in names}
+    for n in names:
+        node = program[n]
+        if isinstance(node, list) and any(isinstance(a, str) and a == n for a in node[1:]):
+            raise ProgramError(f"node {n!r} uses itself")
+    done: list[str] = []
+    remaining = list(names)
+    while remaining:
+        ready = [n for n in remaining if deps[n] <= set(done)]
+        if not ready:
+            raise ProgramError(f"nodes depend on each other in a cycle: {sorted(remaining)}")
+        for n in ready:
+            done.append(n)
+            remaining.remove(n)
+    return [(n, program[n]) for n in done]
+
+
 def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series,
              factors: pd.DataFrame | None = None) -> pd.Series:
     """Run a program on daily data and return the daily target weight."""
@@ -218,7 +244,7 @@ def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series,
         if factors is not None and col in factors:
             env[name] = factors[col].reindex(mkt.index).astype(float)
     grid: dict[str, str] = {k: "D" for k in env}
-    for name, node in program.items():
+    for name, node in _dependency_order(program):
         if not isinstance(name, str) or not name.replace("_", "").isalnum() or name in INPUTS:
             raise ProgramError(f"bad node name {name!r}: letters, digits and _ only, not an input name")
         if not isinstance(node, list) or not node or node[0] not in OPS:
@@ -230,7 +256,7 @@ def evaluate(program: dict[str, list], mkt: pd.Series, rf: pd.Series,
         for kind, arg in zip(op.args, args):
             if kind in "sx" and isinstance(arg, str):
                 if arg not in env:
-                    raise ProgramError(f"node {name!r}: {arg!r} is not an input or an earlier node")
+                    raise ProgramError(f"node {name!r}: {arg!r} is not an input or a node of this program")
                 vals.append(env[arg])
                 grids.add(grid[arg])
             elif kind == "x" and _num(arg):

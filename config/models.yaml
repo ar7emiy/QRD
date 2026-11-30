@@ -8,7 +8,7 @@ max_output_tokens: 16384    # cap on every call (thinking included) and the wors
 
 # Gemini reasoning effort per role. Thinking tokens are billed as output, so this is the main cost lever.
 gemini_thinking:
-  spec_writer: medium
+  spec_writer: low       # medium used up the 16,384-token cap thinking and returned nothing (2026-11-30)
   scout: low
   research_lead: low
   scriptwriter: low

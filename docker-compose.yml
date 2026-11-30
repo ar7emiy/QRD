@@ -20,6 +20,7 @@ x-common: &common
     # live | record | replay. Shell value wins over .env, e.g. to record a run:
     #   $env:QRD_MODEL_MODE="record"; $env:QRD_REPLAY_DIR="/data/recordings/<name>"; docker compose up -d --wait
     QRD_MODEL_MODE: ${QRD_MODEL_MODE:-live}
+    QRD_BUDGET_USD: ${QRD_BUDGET_USD:-6}    # this environment's own cap (each Compose project has its own ledger)
   volumes: [qrd-data:/data]
 
 services:

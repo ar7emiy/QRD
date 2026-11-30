@@ -24,9 +24,9 @@ patches:
             requiredDuringSchedulingIgnoredDuringExecution:
               - labelSelector: {matchLabels: {app.kubernetes.io/part-of: qrd}}
                 topologyKey: kubernetes.io/hostname
-  # GKE gets its own model-API cap (its ledger is separate from your laptop's)
+  # GKE gets its own model-API cap (its ledger is separate); the acceptance run there is a $0 replay
   - target: {kind: ConfigMap, name: qrd-config}
     patch: |-
       - op: replace
         path: /data/QRD_BUDGET_USD
-        value: "10"
+        value: "2"

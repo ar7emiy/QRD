@@ -92,3 +92,47 @@ Spend to date: about $0.79 of the $10 cap.
 - Claude models: the Anthropic API account has no credits, so Claude is out of the first runs. Options
   later: buy API credits, call Claude through Vertex AI on Google Cloud (billed to the GCP project), or
   a local CLI route.
+
+## 2026-11-30: autonomy, building blocks, studio, Kubernetes
+
+Owner decisions: build to the acceptance criteria; model-API cap raised to $25 (split per environment,
+since each has its own ledger); GKE with a $10 budget alert and same-day teardown; push to a branch now;
+commits rewritten to the GitHub no-reply address before the first push.
+
+**Building blocks.** Strategies can be programs of backward-looking operations instead of hand-written
+families. Test: a dynamic-trend program built from blocks matches an independent loop written straight
+from the paper (Goulding, Harvey and Mazzoleni) to 0.0 difference over 427 months. A semantic slip found
+on the way: carrying a monthly "no decision" forward to daily days refilled it with last month's weight.
+
+**Look-ahead test on every study.** Each trial is re-run with later returns scrambled at three cut points
+before a study; a trial whose earlier signals change is refused.
+
+**Scout.** First version read 13 full papers in one conversation: about $1 per run, because every turn
+re-sent all earlier text. Split into a screener plus one fresh reader session per paper: about $0.24.
+First runs queued nothing: most recent q-fin papers need data the desk lacks. Two changes: a rule tested
+on another single equity index counts as an out-of-sample US test; and arXiv's terms were read in full
+(they allow using paper content for research, not serving it), so paper text is read regardless of licence
+but never committed or published.
+
+**Bugs found by running it**
+| Problem | Fix |
+|---|---|
+| A frozen program failed in the backtest with "undefined step". First diagnosis (the writer changed the spec after validating) was wrong: frozen specs are stored with sorted keys, and the engine ran steps in key order. It cost the first official research run two of its three ideas | Programs run in dependency order (key order no longer matters, cycles rejected); the desk checks the spec exactly as stored |
+| The Spec Writer returned nothing in four rounds: at "medium" reasoning it spent ~15,700 tokens thinking and hit the 16,384 output cap | Spec Writer reasoning set to "low" |
+| Gemini had no output cap: one turn produced 19,000 tokens, the guard assumed 8,192 | `max_output_tokens` and a reasoning level per Gemini role |
+| The writer called `validate_spec` up to 6 times a round, sending the whole spec each time | At most 3, enforced in a tool callback |
+| A literal `{"program": ...}` in a prompt broke `str.format` | Escaped; a test renders every prompt |
+| Two A2A services would overwrite one TLS certificate | One local CA under a lock; a certificate per service |
+| Recordings collided when several runs share a process | Per-run recording scopes (`desk-<idea>`, `lab-<spec hash>`, `studio-<spec hash>`) |
+| Kubernetes "replay" quietly ran live ($0.48): PowerShell 5.1 strips quotes from JSON arguments, so the ConfigMap patch never applied | Patch from a file; refuse to restart unless the ConfigMap changed |
+| The Kubernetes Secret copied the $25 cap from `.env` | Secret holds only keys; each environment's cap is in its ConfigMap |
+| Videos: text off the edge of the vertical frame, "2,000" year labels, overlapping legend, chart lines not moving with their axes, glyphs misplaced by Manim's centred Paragraph | Fit-to-frame, plain labels, vertical legend, one group per chart, centred lines |
+| An explainer said "nine trials" (the spec's own false claim; 3 were run) | Exact check on trial claims; number words are checked too |
+
+**Studio.** First videos for the volatility run: a 60 s vertical short and a 2.5 min explainer, every
+number checked against the study, charts drawn from the data, narration about 1.5 cents a minute.
+
+**Kubernetes.** All five services as Deployments with probes on Docker Desktop's cluster; a full live
+desk run plus videos completed as a Job (that was the accidental live run).
+
+**Auth.** A per-environment service token on every MCP and A2A service; agent cards stay public.

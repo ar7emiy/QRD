@@ -126,7 +126,8 @@ def test_dynamic_trend_passes_lookahead_test(market):
     ({"weight": ["shift", "mkt", -1]}, "op one of"),
     ({"x": ["trailing_mean", "mkt", 5]}, "named 'weight'"),
     ({"r": ["monthly_return", "mkt"], "weight": ["add", "r", "mkt"]}, "mixes daily and monthly"),
-    ({"weight": ["trailing_mean", "later", 5]}, "earlier node"),
+    ({"weight": ["trailing_mean", "later", 5]}, "node of this program"),
+    ({"a": ["neg", "b"], "b": ["neg", "a"], "weight": ["add", "a", "b"]}, "cycle"),
     ({"weight": ["trailing_mean", "mkt", 99999]}, "exceeds"),
     ({"mkt": ["neg", "rf"], "weight": ["neg", "mkt"]}, "bad node name"),
 ])
@@ -144,3 +145,14 @@ def test_calendar_and_factor_inputs(market):
     params = {"program": mom_prog}
     f = market[["SMB", "HML", "Mom"]]
     assert perturbation_check("composite", params, market["mkt"], 5000, market["rf"], f)
+
+
+def test_key_order_does_not_matter(market):
+    """Frozen specs come back with sorted keys; a program must give the same weights either way."""
+    import json
+    prog = dynamic_trend_program()
+    alphabetical = json.loads(json.dumps(prog, sort_keys=True))
+    assert list(alphabetical) != list(prog)
+    a = blocks.evaluate(prog, market["mkt"], market["rf"])
+    b = blocks.evaluate(alphabetical, market["mkt"], market["rf"])
+    pd.testing.assert_series_equal(a, b)
