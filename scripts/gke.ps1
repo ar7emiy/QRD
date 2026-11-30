@@ -70,7 +70,7 @@ switch ($Action) {
         kubectl --context $ctx -n qrd create secret generic qrd-api-keys --from-env-file=.env --dry-run=client -o yaml |
             kubectl --context $ctx -n qrd apply -f -
         Step "Apply the gke overlay with this project's image names"
-        (kubectl kustomize k8s/overlays/gke) -replace "REGION-docker.pkg.dev/PROJECT/", "$registry/" |
+        (kubectl kustomize k8s/overlays/gke) -replace "REGION-docker.pkg.dev/PROJECT/qrd/", "$registry/" |
             kubectl --context $ctx apply -f -
         foreach ($d in "data-mcp", "backtest-mcp", "literature-mcp", "lab", "studio") {
             kubectl --context $ctx -n qrd rollout status "deployment/$d" --timeout=900s
